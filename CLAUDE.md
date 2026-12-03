@@ -32,6 +32,7 @@ Full stack notes and the `astro.config.mjs` landmines are in `docs/agent/stack-a
 - `npm run preview`: `wrangler dev -c dist/server/wrangler.json`; the only way to exercise the SSR routes and real response headers locally.
 - `npm run deploy`: build, then `wrangler deploy -c dist/server/wrangler.json`. Never a bare `wrangler deploy` (it reads the root `wrangler.jsonc`, every sub-route 404s).
 - Everything else (apply-brand, og, seed, sync-check, free-dist, audits, the Studio-less deploy note) and the dry-run rule for Sanity-writing scripts: `docs/claude/commands.md`. **Every script that writes to Sanity is a dry run unless it gets `--apply` AND `NCS_PRODUCTION_WRITE=yes` in the same command.**
+- Stop every `npm run dev` or `npm run preview` you start before the session ends (note its PID, then `taskkill /PID <pid> /T /F`), and reuse one already on the port rather than starting another. Leftover servers outlive the session and pile up (2026-12-03: 15 in one repo held about 9 GB of RAM).
 
 ## Branch, CI and deploy
 
