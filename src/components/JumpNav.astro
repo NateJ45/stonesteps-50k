@@ -1,0 +1,97 @@
+---
+// Safe to edit by hand
+//
+// "On this page": a row of chips under the page header of a long builder page,
+// each one a plain link to a band's heading anchor. SectionRenderer draws it
+// after the first band when src/lib/jump-nav.ts finds enough headed bands.
+//
+// Plain links, server-rendered, no script: they work with JavaScript off, the
+// browser's own scroll-padding-top keeps the target clear of the sticky header,
+// and the URL gains the #anchor so the jump can be shared.
+//
+// On a phone the row scrolls sideways rather than wrapping into a wall of five
+// lines; from 48rem it wraps. Each chip is at least 44px tall.
+import type { JumpItem } from '@/lib/jump-nav';
+
+interface Props {
+  items: JumpItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <nav class="jump-nav border-b border-border bg-background" aria-label="On this page">
+    <div class="mx-auto w-full max-w-content px-6">
+      <p class="jump-nav__label font-mono text-[0.6875rem] tracking-[0.18em] text-foreground uppercase">
+        On this page
+      </p>
+      <ul class="jump-nav__list">
+        {items.map((item) => (
+          <li>
+            <a class="jump-nav__chip" href={`#${item.id}`}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+)}
+
+<style>
+  .jump-nav {
+    padding-block: 0.9rem 1rem;
+  }
+  .jump-nav__label {
+    margin-bottom: 0.5rem;
+  }
+  .jump-nav__list {
+    display: flex;
+    gap: 0.5rem;
+    /* Phones: one sideways-scrolling row, with room for the chips' shadows. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.15rem 0.35rem 0.45rem 0.1rem;
+    margin-inline: -0.1rem;
+  }
+  .jump-nav__list::-webkit-scrollbar {
+    display: none;
+  }
+  @media (width >= 48rem) {
+    .jump-nav__list {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+  }
+  .jump-nav__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--foreground);
+    border-radius: var(--radius-sm, 4px);
+    background: var(--background);
+    color: var(--foreground);
+    font-weight: 600;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    box-shadow: var(--lift-ground-sm);
+  }
+  .jump-nav__chip:hover {
+    background: var(--muted);
+  }
+  .jump-nav__chip:active {
+    box-shadow: none;
+    translate: 2px 2px;
+  }
+  .jump-nav__chip:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jump-nav__chip:active {
+      translate: none;
+    }
+  }
+</style>

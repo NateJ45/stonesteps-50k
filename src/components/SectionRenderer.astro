@@ -73,6 +73,8 @@ import type {
   ProjectedRecordEntry,
 } from '@/lib/pageBuilder.types';
 import { SECTION_DRAG_FLOW, sectionEditAttr, type EditDoc } from '@/lib/preview-edit-attr';
+import JumpNav from '@/components/JumpNav.astro';
+import { jumpItems } from '@/lib/jump-nav';
 
 interface Props {
   sections?: unknown[];
@@ -147,6 +149,20 @@ const anchorIds =
       )
     : classified.map(({ headingId }) => headingId);
 const rows = classified.map((row, i) => ({ ...row, headingId: anchorIds[i] }));
+// "On this page" chips (src/lib/jump-nav.ts): drawn under the first band when it is
+// the page header and enough later bands have a named anchor. A band is named when
+// its anchor differs from the numbered fallback.
+const jump =
+  anchors === 'named' &&
+  (classified[0]?.block as { _type?: string } | undefined)?._type === 'pageHeaderSection'
+    ? jumpItems(
+        classified.map(({ block, headingId }, i) => ({
+          block,
+          headingId: anchorIds[i],
+          named: anchorIds[i] !== headingId,
+        })),
+      )
+    : [];
 
 // One accent button per page (src/lib/cta-budget.ts, starter card 158). The
 // first section that draws a main button keeps the rust plate; every later one
@@ -670,5 +686,6 @@ const editKeyOf = (block: unknown) => {
         )
       )}
     </Wrap>
+    {rowIndex === 0 && jump.length > 0 && <JumpNav items={jump} />}
   </>
 ))}
