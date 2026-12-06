@@ -608,6 +608,23 @@ export async function getDistanceRefs() {
   );
 }
 
+/**
+ * Every distance's name, RunSignUp event and dated fee tiers: the footer's last
+ * call (one plate per distance, today's price) and the phone bar's "from $X"
+ * (race-cta.ts).
+ */
+export async function getDistanceFees() {
+  return sanityFetch<{
+    name?: string;
+    runSignUpEventId?: number;
+    feeTiers?: { amount?: number; endsOn?: string }[];
+  }>(
+    `*[_type == "distance"] | order(orderRank asc){ name, runSignUpEventId, feeTiers[]{ amount, endsOn } }`,
+    {},
+    [],
+  );
+}
+
 export async function getRace() {
   return sanityFetch(
     `*[_type == "race"][0]{

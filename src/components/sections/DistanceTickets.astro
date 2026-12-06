@@ -20,6 +20,9 @@
 import Provisional from '@/components/race/Provisional.astro';
 import { externalLinkAttrs } from '@/lib/links';
 import type { ProjectedDistanceTicketsSection } from '@/lib/pageBuilder.types';
+import { buildNow } from '@/lib/build-clock';
+import { currentFeeTier, dayAfterLabel, isoDay } from '@/lib/race-cta';
+import { site } from '@/data/site';
 
 type Props = {
   /** The variant the main button draws. SectionRenderer's accent budget (src/lib/cta-budget.ts,
@@ -43,6 +46,10 @@ const {
   headingId = 'distances-heading',
   primaryVariant = 'primary',
 } = Astro.props as Props;
+
+// "YYYY-MM-DD" in the race's zone, the same day the fee tiers' endsOn dates are written in.
+const today = isoDay(buildNow(), site.timeZone);
+const tierNow = (tiers: Parameters<typeof currentFeeTier>[0]) => currentFeeTier(tiers, today);
 
 /** Deep-link to this distance's own event where we know its id. */
 function registerHref(eventId?: number): string | undefined {
@@ -124,16 +131,44 @@ function registerHref(eventId?: number): string | undefined {
                   is where this used to be) could only ever be right for one of
                   them. Each ticket carries its own. */}
               {Array.isArray(d.feeTiers) && d.feeTiers.length > 0 && (
-                <dl class="mt-5 grid gap-1 border-t border-dashed border-current/30 pt-4 text-sm">
-                  {d.feeTiers.map((t) => (
-                    <div class="flex items-baseline justify-between gap-4">
-                      <dt class="ticket-soft font-mono text-[0.6875rem] tracking-[0.14em] uppercase">
-                        {t.label}
-                      </dt>
-                      <dd class="tabular font-bold">${t.amount}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <div class="fee-ladder" data-fee-ladder>
+                  {/* TODAY'S PRICE (UX pass, 2026-12-06). The tier on sale is
+                      marked "Now", the ones that have ended are struck through
+                      (same ink, no opacity: DESIGN.md section 2), and a line
+                      under the ladder says when the price steps up. Worked out
+                      at build time from each tier's endsOn, then re-checked by
+                      the script below, because a static build can be a few
+                      days old on the day the price changes. */}
+                  <dl class="mt-5 grid gap-1 border-t border-dashed border-current/30 pt-4 text-sm">
+                    {d.feeTiers.map((t, i) => {
+                      const now = tierNow(d.feeTiers)?.index === i;
+                      const ended = !!t.endsOn && t.endsOn < today;
+                      return (
+                        <div
+                          class:list={['fee-row', now && 'fee-row--now', ended && 'fee-row--ended']}
+                          data-ends={t.endsOn ?? undefined}
+                          data-amount={t.amount ?? undefined}
+                        >
+                          <dt class="ticket-soft font-mono text-[0.6875rem] tracking-[0.14em] uppercase">
+                            <span class="fee-row__now" aria-hidden={now ? undefined : 'true'}>
+                              Now<span class="sr-only">: </span>
+                            </span>
+                            {t.label}
+                          </dt>
+                          <dd class="tabular font-bold">${t.amount}</dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                  <p
+                    class="fee-step ticket-soft mt-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase"
+                    data-fee-step
+                  >
+                    {tierNow(d.feeTiers)?.next
+                      ? `Goes to $${tierNow(d.feeTiers)?.next?.amount} on ${dayAfterLabel(tierNow(d.feeTiers)!.next!.startsAfter)}`
+                      : ''}
+                  </p>
+                </div>
               )}
             </div>
 
@@ -216,5 +251,46 @@ function registerHref(eventId?: number): string | undefined {
   }
   placePerforations();
   document.addEventListener('astro:page-load', placePerforations);
+
+  // TODAY'S PRICE, RE-CHECKED. The build marked the tier on sale; if the price
+  // has stepped up since the build, move the mark and the step-up line. Same
+  // rule as currentFeeTier() in src/lib/race-cta.ts: the first tier whose
+  // endsOn is today or later. Dates compare as "YYYY-MM-DD" strings in the
+  // race's zone.
+  function markFeeTiers() {
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+    document.querySelectorAll<HTMLElement>('[data-fee-ladder]').forEach((ladder) => {
+      const rows = [...ladder.querySelectorAll<HTMLElement>('.fee-row')];
+      if (!rows.some((r) => r.dataset.ends)) return;
+      const nowIdx = rows.findIndex((r) => !r.dataset.ends || r.dataset.ends >= today);
+      rows.forEach((r, i) => {
+        r.classList.toggle('fee-row--now', i === nowIdx);
+        r.classList.toggle('fee-row--ended', !!r.dataset.ends && r.dataset.ends < today);
+        r.querySelector('.fee-row__now')?.toggleAttribute('aria-hidden', i !== nowIdx);
+      });
+      const step = ladder.querySelector<HTMLElement>('[data-fee-step]');
+      const cur = rows[nowIdx];
+      const next = rows[nowIdx + 1];
+      if (!step) return;
+      if (cur?.dataset.ends && next?.dataset.amount && next.dataset.amount !== cur.dataset.amount) {
+        const [y, m, d] = cur.dataset.ends.split('-').map(Number);
+        const day = new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: 'numeric',
+          timeZone: 'UTC',
+        }).format(new Date(Date.UTC(y, m - 1, d + 1, 12)));
+        step.textContent = `Goes to $${next.dataset.amount} on ${day}`;
+      } else {
+        step.textContent = '';
+      }
+    });
+  }
+  markFeeTiers();
+  document.addEventListener('astro:page-load', markFeeTiers);
   if (!ro) window.addEventListener('resize', placePerforations);
 </script>

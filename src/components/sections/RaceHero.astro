@@ -26,11 +26,6 @@ import Topo from '@/components/race/Topo.astro';
 import Countdown from '@/components/race/Countdown.astro';
 import type { ProjectedRaceHeroSection } from '@/lib/pageBuilder.types';
 import { displayWords } from '@/lib/display-words';
-// 24 -> "24th". SHARED with the numbers row's derived edition figure: this used
-// to be a local helper here, and the moment a second place on the page needed
-// the same answer, two copies of it was how a hero saying "24th year" ends up
-// over a band saying "24nd".
-import { ordinal } from '@/lib/stat-sources';
 
 type Props = {
   /** The variant the main button draws. SectionRenderer's accent budget (src/lib/cta-budget.ts,
@@ -245,10 +240,11 @@ const isDistanceToken = (w: string, i: number) => i === words.length - 1 && /^\d
             second line of the wordmark leaves the corner empty. */
           claim && (
             <p class="claim-stamp">
+              {/* The edition line ("24th year") came off the stamp in the UX pass
+                  (2026-12-06): the numbers row directly under the hero says
+                  "24th edition" in the same glance, so the stamp now carries the
+                  claim alone. */}
               <span class="claim-stamp__line">{claim}</span>
-              {typeof race?.editionNumber === 'number' && (
-                <span class="claim-stamp__edition">{ordinal(race.editionNumber)} year</span>
-              )}
             </p>
           )
         }

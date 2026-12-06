@@ -48,7 +48,8 @@ import CopyEmailButton from '@/components/CopyEmailButton';
 import { externalLinkAttrs } from '@/lib/links';
 import Countdown from '@/components/race/Countdown.astro';
 import { buildNow } from '@/lib/build-clock';
-import { getRace } from '@/lib/queries';
+import { getDistanceFees, getRace } from '@/lib/queries';
+import { currentFeeTier, dayAfterLabel, isoDay, raceActionBar } from '@/lib/race-cta';
 // THE SVG, NOT THE PNG. The .png files in src/assets were the REID DESIGN
 // wordmark, inherited from the repo this project was forked from, and this
 // footer was still importing them: another client's logo sat at the bottom of
@@ -78,6 +79,33 @@ const race = await getRace().catch(() => null);
 const raceDate = race?.raceDate ? new Date(race.raceDate) : null;
 const raceDateLabel = raceDate ? formatDate(race?.raceDate, RACE_DATE_LABEL, site.timeZone) : null;
 const raceIsUpcoming = raceDate ? raceDate.getTime() > buildNow() : false;
+
+// THE LAST CALL (UX pass, 2026-12-06). The race band below is the final ask on
+// every page, so it carries one plate per distance with the price on sale
+// today and the day it steps up, worked out from the fee tiers the tickets
+// read (race-cta.ts). Only fetched while race day is ahead, because the band
+// hides itself after that.
+const today = isoDay(buildNow(), site.timeZone);
+const distanceFees = raceIsUpcoming ? await getDistanceFees().catch(() => []) : [];
+const lastCall = distanceFees
+  .filter((d) => d.name)
+  .map((d) => ({
+    name: d.name as string,
+    tier: currentFeeTier(d.feeTiers, today),
+    href: race?.registerUrl
+      ? d.runSignUpEventId
+        ? `${race.registerUrl}?eventId=${d.runSignUpEventId}`
+        : race.registerUrl
+      : null,
+  }));
+const onSale = lastCall
+  .map((d) => d.tier?.amount)
+  .filter((n): n is number => typeof n === 'number');
+// Every distance steps up on the same day here; say it once when that is true.
+const stepDays = [
+  ...new Set(lastCall.map((d) => d.tier?.next?.startsAfter).filter(Boolean)),
+] as string[];
+const stepLine = stepDays.length === 1 ? `Prices go up ${dayAfterLabel(stepDays[0])}` : null;
 /** "23rd" without a lookup table, and correct for 11th/12th/13th. */
 function ordinal(n: number): string {
   const rem100 = n % 100;
@@ -209,9 +237,31 @@ const rowClass = (label: string) =>
 
 // The phone action bar (starter card 191): one line and one button docked to the foot of a phone
 // screen once the page heading has scrolled away ("Register" before race day, "Results" after).
-// Set in Site setup > Navigation > Phone action bar; nothing is drawn while that list is empty.
+// Set in Site setup > Navigation > Phone action bar. When that list has no bar for this page, the
+// race's own bar stands in (race-cta.ts): the date, the cheapest entry on sale and Register before
+// race day, the results after it. That way the most important button on a phone is never 1,100px
+// down the home page just because nobody filled in a settings box (UX pass, 2026-12-06).
 // The live path, so the draft preview draws the bar of the page it previews.
-const actionBar = pickActionBar(siteSettings?.actionBars, publicPath(Astro.url.pathname));
+const herePath = publicPath(Astro.url.pathname);
+const editorBar = pickActionBar(siteSettings?.actionBars, herePath);
+const actionBar =
+  editorBar ??
+  raceActionBar(
+    {
+      upcoming: raceIsUpcoming,
+      shortDate: raceDate
+        ? formatDate(
+            race?.raceDate,
+            { weekday: 'short', month: 'short', day: 'numeric' },
+            site.timeZone,
+          )
+        : null,
+      year: raceDate ? Number(isoDay(raceDate.getTime(), site.timeZone).slice(0, 4)) : null,
+      registerUrl: race?.registerUrl ?? null,
+      fromAmount: onSale.length ? Math.min(...onSale) : null,
+    },
+    herePath,
+  );
 ---
 
 {/* THE BOARD. Its ground is a literal one step deeper than the page's, set in
@@ -254,17 +304,50 @@ const actionBar = pickActionBar(siteSettings?.actionBars, publicPath(Astro.url.p
         {race?.raceDate && (
           <Countdown target={race.raceDate} label="Gun time in" variant="inline" />
         )}
-        {race?.registerUrl && (
-          <a
-            class="btn-plate btn-plate--cream"
-            href={race.registerUrl}
-            {...externalLinkAttrs(race.registerUrl)}
-          >
-            Register
-            <span class="btn-plate__arrow" aria-hidden="true">
-              &rarr;
-            </span>
-          </a>
+        {/* One plate per distance, today's price on it, deep-linked to that
+              distance's RunSignUp event. The first is rust: this is the page's
+              closing ask, outside the page builder's accent budget. With no
+              distances on record it falls back to the one Register plate. */}
+        {lastCall.some((d) => d.href) ? (
+          <div class="flex flex-col items-start gap-3">
+            <div class="flex flex-wrap gap-3">
+              {lastCall
+                .filter((d) => d.href)
+                .map((d, i) => (
+                  <a
+                    class:list={['btn-plate', i > 0 && 'btn-plate--cream']}
+                    href={d.href as string}
+                    {...externalLinkAttrs(d.href)}
+                  >
+                    <span class="whitespace-nowrap">
+                      <span class="lc">{d.name}</span>
+                      {d.tier && <span class="tabular"> · ${d.tier.amount}</span>}
+                    </span>
+                    <span class="btn-plate__arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </a>
+                ))}
+            </div>
+            {stepLine && (
+              <p class="font-mono text-[0.75rem] tracking-[0.14em] text-foreground uppercase">
+                {stepLine}
+              </p>
+            )}
+          </div>
+        ) : (
+          race?.registerUrl && (
+            <a
+              class="btn-plate btn-plate--cream"
+              href={race.registerUrl}
+              {...externalLinkAttrs(race.registerUrl)}
+            >
+              Register
+              <span class="btn-plate__arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+          )
         )}
       </div>
     </div>
@@ -458,7 +541,8 @@ const actionBar = pickActionBar(siteSettings?.actionBars, publicPath(Astro.url.p
     </div>
   </div>
 
-  {/* The phone action bar (card 191): nothing unless this page has a bar in Site settings. Only
-      rendered when there is a bar, so a page without one carries none of its script. */}
+  {/* The phone action bar (card 191): the page's bar from Site settings, else the race's own
+      (race-cta.ts). Only rendered when there is a bar, so a page without one carries none of
+      its script. */}
   {actionBar && <ActionBar bar={actionBar} />}
 </footer>

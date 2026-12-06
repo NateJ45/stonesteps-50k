@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 // Drives /styleguide/wayfinding/ (src/pages/styleguide/wayfinding.astro), the chrome with fixed
 // Site settings that switch on the phone action bar, the one wayfinding piece this site takes: phones
 // only, after the heading, gone while the footer shows, above the safe area, passes axe, fits 320px;
-// and a page with nothing set carrying none of it.
+// and a page with nothing set falling back to the race's own bar (Register, or See results after race day).
 // =============================================================================
 
 const ROUTE = '/styleguide/wayfinding/';
@@ -70,9 +70,14 @@ test.describe('wayfinding', () => {
     expect(bar!.width).toBeLessThanOrEqual(320);
   });
 
-  test('a page with nothing set carries none of it', async ({ page }) => {
+  // With no editor bar in Site settings, the footer falls back to the race's own bar
+  // (src/lib/race-cta.ts raceActionBar): Register before race day, See results after.
+  test('a page with nothing set gets the race bar', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/privacy/', { waitUntil: 'load' });
-    await expect(page.locator('div[data-action-bar]')).toHaveCount(0);
+    const bar = page.locator('div[data-action-bar]');
+    await expect(bar).toHaveCount(1);
+    // The bar is `hidden` until the heading scrolls away, so read the link's text, not its role.
+    await expect(bar.locator('a.action-bar__button')).toHaveText(/^\s*(Register|See results)\s*$/);
   });
 });

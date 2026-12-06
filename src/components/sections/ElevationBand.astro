@@ -40,7 +40,7 @@ const surfaceClass = surface === 'muted' ? 'band-torn bg-muted' : 'band-torn bg-
   needs `overflow: visible` so its torn top edge (`.band-torn`, drawn as a
   ::before sitting 15px ABOVE the box) is not cut off; the topo still has to be
   clipped to the band. Same result, one level down. -->
-<section class={`relative py-section-lg ${surfaceClass}`} aria-labelledby={headingId}>
+<section class={`relative py-section-md ${surfaceClass}`} aria-labelledby={headingId}>
   <div class="pointer-events-none absolute inset-0 overflow-hidden">
     <Topo seed={29} lines={10} opacity={0.35} />
     {/* THE BAND'S BACKGROUND IS THE BAND'S SUBJECT. The same profile, from the

@@ -228,6 +228,26 @@ function isGroupActive(items: { href: string }[]) {
       </a>
     )}
 
+    {/* THE PHONE REGISTER PLATE (UX pass, 2026-12-06). Below lg the header was
+        the logo and Menu only, and the first Register on a phone sat about
+        1,100px down the home page. The sign's left slot is empty whenever the
+        availability pill is (it always is here), so the header's own button
+        takes it, as a compact plate. Server-rendered like the desktop nav
+        (rule 4). Hidden on the narrowest phones, where the centred logo leaves
+        no room and the phone action bar carries Register instead. */}
+    {headerCta.show && !availability && (
+      <a
+        href={headerCta.href}
+        {...externalLinkAttrs(headerCta.href)}
+        class:list={[
+          'btn-plate btn-plate--xs absolute top-1/2 left-m -translate-y-1/2 lg:hidden',
+          isActive(headerCta.href) && 'btn-plate--is-current',
+        ]}
+      >
+        {headerCta.label}
+      </a>
+    )}
+
     <a
       href="/"
       class="inline-flex items-center transition-opacity hover:opacity-80"
