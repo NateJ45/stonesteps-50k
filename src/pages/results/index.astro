@@ -25,6 +25,7 @@ import PageHeader from '@/components/sections/PageHeader.astro';
 import { getAllResults, getDistanceRefs, getSiteSettings } from '@/lib/queries';
 import { summariseEditions, type ResultRow, type DistanceRef } from '@/lib/editions';
 import { formatRaceTime } from '@/lib/race-time';
+import RunnerSearch from '@/components/RunnerSearch.astro';
 
 const [results, distances, siteSettings] = await Promise.all([
   getAllResults(),
@@ -102,6 +103,11 @@ const lede =
           from RunSignUp.
         </p>
       )}
+
+      {/* FIND A RUNNER (2026-12-06). Most people open the archive looking for one
+          name, their own or a friend's, not a year. The box sits above the list
+          so that person never has to guess which running to open. */}
+      {ran.length > 0 && <RunnerSearch class="mb-l" />}
 
       {/* THE COLUMN HEADS. They exist once, at the top, instead of the words
           "Men's win" and "Women's win" being repeated forty-six times down the

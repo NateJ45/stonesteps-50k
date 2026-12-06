@@ -1,0 +1,279 @@
+---
+// Safe to edit by hand
+//
+// "Find a runner": type part of a name, get links to that runner's page.
+//
+// WHY. Every runner page (/runners/<slug>/) is noindex, so Google will never
+// send anyone to one, and until this box the only way in was to already know
+// the year someone ran and find them in that year's table. The runner index
+// query (getRunnerIndex) was written for exactly this search in September and
+// never had a caller.
+//
+// HOW IT STAYS LIGHT. The name list is a static file (/runners.json, built by
+// src/pages/runners.json.ts) fetched the first time the field gets focus, not on
+// page load. Plain script, no React island: it is one input and a list of links.
+//
+// ACCESSIBILITY. The matches are ordinary links in a list, so Tab and a screen
+// reader's link list both reach them with no combobox semantics to get wrong. A
+// polite live region says how many matched. Arrow Down from the field jumps to
+// the first match; Escape clears. Without JavaScript a note under the field points
+// at the year pages, so nothing is a dead end.
+//
+// MATCHING. Accents and case are ignored, and every word typed must start a word
+// in the name ("ka ruh" finds Katie Ruhlman). Exact first-word hits sort first.
+
+interface Props {
+  /** Visible label above the field. */
+  label?: string;
+  /** id prefix, so two boxes on one page would not clash. */
+  id?: string;
+  class?: string;
+}
+
+const { label = 'Find a runner', id = 'runner-search', class: className } = Astro.props;
+---
+
+<div class:list={['runner-search', className]} data-runner-search data-pagefind-ignore="all">
+  <label
+    for={`${id}-input`}
+    class="block font-mono text-[0.6875rem] tracking-[0.18em] text-foreground uppercase"
+  >
+    {label}
+  </label>
+  <div class="runner-search__field mt-2">
+    <svg
+      class="runner-search__icon"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input
+      id={`${id}-input`}
+      type="search"
+      inputmode="search"
+      autocomplete="off"
+      autocapitalize="words"
+      spellcheck="false"
+      placeholder="Start typing a name"
+      aria-describedby={`${id}-status`}
+      class="runner-search__input"
+    />
+  </div>
+  <p
+    id={`${id}-status`}
+    class="runner-search__status mt-2 text-sm text-muted-foreground"
+    aria-live="polite"
+  ></p>
+  <ul class="runner-search__results" hidden></ul>
+  <noscript>
+    <p class="mt-2 text-sm text-muted-foreground">
+      Search needs JavaScript. Every runner is also linked from the year they ran.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  type Row = { n: string; s: string; c: number };
+
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  const MAX = 8;
+  let list: { row: Row; words: string[] }[] | null = null;
+  let loading: Promise<void> | null = null;
+
+  function load(): Promise<void> {
+    loading ??= fetch('/runners.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows: Row[]) => {
+        list = rows.map((row) => ({
+          row,
+          words: fold(row.n)
+            .split(/[\s'.-]+/)
+            .filter(Boolean),
+        }));
+      })
+      .catch(() => {
+        list = [];
+      });
+    return loading;
+  }
+
+  function search(q: string): Row[] {
+    const terms = fold(q).split(/\s+/).filter(Boolean);
+    if (!terms.length || !list) return [];
+    const hits: { row: Row; score: number }[] = [];
+    for (const { row, words } of list) {
+      if (!terms.every((t) => words.some((w) => w.startsWith(t)))) continue;
+      // First word typed matching the first name sorts first, then more finishes.
+      const score = (words[0].startsWith(terms[0]) ? 1000 : 0) + row.c;
+      hits.push({ row, score });
+    }
+    hits.sort((a, b) => b.score - a.score || a.row.n.localeCompare(b.row.n));
+    return hits.slice(0, MAX).map((h) => h.row);
+  }
+
+  function wire(box: HTMLElement) {
+    const input = box.querySelector<HTMLInputElement>('input');
+    const status = box.querySelector<HTMLElement>('.runner-search__status');
+    const results = box.querySelector<HTMLUListElement>('.runner-search__results');
+    if (!input || !status || !results || box.dataset.wired) return;
+    box.dataset.wired = '';
+
+    const render = async () => {
+      const q = input.value.trim();
+      if (!q) {
+        results.hidden = true;
+        results.replaceChildren();
+        status.textContent = '';
+        return;
+      }
+      if (!list) {
+        status.textContent = 'Loading names…';
+        await load();
+        if (input.value.trim() !== q) return; // the person kept typing
+      }
+      const rows = search(q);
+      results.replaceChildren(
+        ...rows.map((r) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `/runners/${r.s}/`;
+          a.className = 'runner-search__hit';
+          const name = document.createElement('span');
+          name.textContent = r.n;
+          const count = document.createElement('span');
+          count.className = 'runner-search__count';
+          count.textContent = `${r.c} ${r.c === 1 ? 'finish' : 'finishes'}`;
+          a.append(name, count);
+          li.append(a);
+          return li;
+        }),
+      );
+      results.hidden = rows.length === 0;
+      status.textContent =
+        rows.length === 0
+          ? `No runner on file matches “${q}”.`
+          : rows.length === MAX
+            ? `Showing the first ${MAX}. Type more of the name to narrow it.`
+            : `${rows.length} ${rows.length === 1 ? 'runner matches' : 'runners match'}.`;
+    };
+
+    input.addEventListener('focus', () => void load(), { once: true });
+    input.addEventListener('input', () => void render());
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        const first = results.querySelector<HTMLAnchorElement>('a');
+        if (first) {
+          e.preventDefault();
+          first.focus();
+        }
+      } else if (e.key === 'Escape' && input.value) {
+        input.value = '';
+        void render();
+      }
+    });
+    results.addEventListener('keydown', (e) => {
+      const links = [...results.querySelectorAll<HTMLAnchorElement>('a')];
+      const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+      if (i < 0) return;
+      if (e.key === 'ArrowDown' && i < links.length - 1) {
+        e.preventDefault();
+        links[i + 1].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        (i === 0 ? input : links[i - 1]).focus();
+      } else if (e.key === 'Escape') {
+        input.focus();
+      }
+    });
+  }
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-runner-search]').forEach(wire);
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  /* The match rows are built by the script, so they carry no scoped-style
+     attribute: their rules go through :global() under the scoped list. */
+  .runner-search {
+    max-width: 32rem;
+  }
+  .runner-search__field {
+    position: relative;
+  }
+  .runner-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 0.85rem;
+    translate: 0 -50%;
+    color: var(--foreground);
+    pointer-events: none;
+  }
+  .runner-search__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.9rem 0.65rem 2.6rem;
+    border: 2px solid var(--foreground);
+    border-radius: var(--radius-sm, 4px);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 1rem; /* 16px stops iOS zooming the page on focus */
+    box-shadow: var(--lift-ground-sm);
+  }
+  .runner-search__input::placeholder {
+    color: var(--muted-foreground);
+  }
+  .runner-search__input:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .runner-search__status:empty {
+    display: none;
+  }
+  .runner-search__results {
+    margin-top: 0.5rem;
+    border: 2px solid var(--foreground);
+    border-radius: var(--radius-sm, 4px);
+    background: var(--background);
+    box-shadow: var(--lift-ground-sm);
+  }
+  .runner-search__results :global(li + li) {
+    border-top: 1px solid var(--border);
+  }
+  .runner-search__results :global(.runner-search__hit) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .runner-search__results :global(.runner-search__hit:hover) {
+    background: var(--muted);
+  }
+  .runner-search__results :global(.runner-search__hit:focus-visible) {
+    outline: 3px solid var(--ring);
+    outline-offset: -3px;
+    background: var(--muted);
+  }
+  .runner-search__results :global(.runner-search__count) {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

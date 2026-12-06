@@ -17,13 +17,10 @@
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Topo from '@/components/race/Topo.astro';
-import { getNotFoundPage, getRace, getSiteSettings } from '@/lib/queries';
+import RunnerSearch from '@/components/RunnerSearch.astro';
+import { getNotFoundPage, getSiteSettings } from '@/lib/queries';
 
-const [notFoundPage, siteSettings, race] = await Promise.all([
-  getNotFoundPage(),
-  getSiteSettings(),
-  getRace(),
-]);
+const [notFoundPage, siteSettings] = await Promise.all([getNotFoundPage(), getSiteSettings()]);
 
 const seoTitle = notFoundPage?.seoTitle ?? 'Wrong turn';
 const seoDescription =
@@ -40,8 +37,8 @@ const links = [
   { label: 'The Race', href: '/' },
   { label: 'Course', href: '/course/' },
   { label: 'Records', href: '/records/' },
+  { label: 'Results', href: '/results/' },
   { label: 'Contact', href: '/contact/' },
-  ...(race?.resultsUrl ? [{ label: 'Results', href: race.resultsUrl }] : []),
 ];
 
 /** Long enough to fill a rotated strip at any viewport width. */
@@ -79,6 +76,10 @@ const repeat = (phrase: string) => Array.from({ length: 18 }, () => phrase).join
           </a>
         ))}
       </nav>
+
+      {/* An old results link or a mistyped runner page lands here more than
+          anything else, so the runner search is offered right where they are lost. */}
+      <RunnerSearch class="mt-10" label="Looking for a runner?" id="lost-runner" />
 
       <a class="btn-plate mt-10" href="/">
         Back to the start

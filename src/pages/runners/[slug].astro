@@ -15,7 +15,7 @@
 // private individual's name and home city, is a real escalation in findability
 // over a results table, and the benefit to the race of indexing them is close
 // to zero. So they are built, linked from the results a runner is already
-// looking at, and reachable by search on /records, but they are kept out of
+// looking at, and reachable by "Find a runner" on /results, but they are kept out of
 // Google and out of the sitemap. That is the cautious default and it is one
 // line to reverse if the race wants them indexed.
 //
@@ -27,6 +27,8 @@ import PageHeader from '@/components/sections/PageHeader.astro';
 import { getRunner, getSiteSettings } from '@/lib/queries';
 import { formatRaceTime } from '@/lib/race-time';
 import { BRACKET_BY_ID } from '@/lib/age-brackets';
+import RunnerSearch from '@/components/RunnerSearch.astro';
+import { runnerTotals } from '@/lib/runner-totals';
 
 // RENDERED ON DEMAND, not at build time.
 //
@@ -83,6 +85,10 @@ const years = results.map((r) => r.year).filter(Boolean) as number[];
 const span = years.length ? `${Math.min(...years)} to ${Math.max(...years)}` : null;
 const where = [runner.city, runner.region].filter(Boolean).join(', ');
 
+// THE TOTALS TILES (2026-12-06). Three numbers a runner looks for first: how many
+// times, since when, and how far in all. Derived from the rows below, never typed.
+const totals = runnerTotals(results);
+
 const title = `${runner.name} | Stone Steps 50K results`;
 const description = `Every Stone Steps 50K and 27K finish on file for ${runner.name}.`;
 
@@ -113,6 +119,25 @@ const lede =
   {/* No aria-labelledby here: see the note on /results. One region per page. */}
   <section class="bg-background py-section-lg">
     <div class="mx-auto w-full max-w-content px-6">
+      {totals && (
+        <ul class="mb-10 grid grid-cols-3 gap-4 sm:gap-6" aria-label="Totals">
+          <li class="stat-tile">
+            <p class="stat-tile__label">Finishes</p>
+            <p class="stat-tile__value tabular">{totals.finishes}</p>
+          </li>
+          <li class="stat-tile">
+            <p class="stat-tile__label">First ran</p>
+            <p class="stat-tile__value tabular">{totals.firstYear}</p>
+          </li>
+          {totals.miles > 0 && (
+            <li class="stat-tile">
+              <p class="stat-tile__label">Miles here</p>
+              <p class="stat-tile__value tabular">{totals.miles.toLocaleString()}</p>
+            </li>
+          )}
+        </ul>
+      )}
+
       {bests.size > 0 && (
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[...bests.values()].map((b) => (
@@ -223,6 +248,8 @@ const lede =
         </div>
       )}
 
+      <RunnerSearch class="mt-12" label="Find another runner" />
+
       <div class="mt-12 flex flex-wrap gap-4">
         <a class="btn-plate btn-plate--cream" href="/records/">
           All-time records
@@ -234,3 +261,27 @@ const lede =
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .stat-tile {
+    border: 2px solid var(--foreground);
+    border-radius: var(--radius-sm, 4px);
+    padding: 0.75rem 0.85rem;
+    background: var(--background);
+    box-shadow: var(--lift-ground-sm);
+  }
+  .stat-tile__label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+  .stat-tile__value {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    line-height: 1;
+    color: var(--foreground);
+  }
+</style>

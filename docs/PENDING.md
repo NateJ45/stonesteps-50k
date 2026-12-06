@@ -25,9 +25,10 @@ state: the bar says "The 2026 results are in", every price is struck through, an
 is hidden. Nothing is broken; it switches back to Register the day Dave enters the 2027 date and
 the new tiers (with `endsOn` dates) in the Studio and the site rebuilds. Blocked on Dave.
 
-**Open from the same pass, waiting on Nathan's go:** the per-page audit (runner search across
-the archive, records filter tabs, course page jump links, a more helpful 404) is written up in
-the PR and the session; nothing of it is built yet.
+The per-page follow-up from the same pass is built (2026-12-06): "Find a runner" on /results/,
+on every runner page and on the 404; "On this page" chips on long builder pages (/course/); and
+totals tiles on runner pages. Results filter tabs were left out on purpose: each year page has
+two short distance tables, and tabs would hide one of them.
 
 ### 1w. The e2e job is pinned to ubuntu-24.04 (2026-10-30)
 

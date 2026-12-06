@@ -34,3 +34,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
+
+# The runner lookup list for "Find a runner". The runner pages are noindex, so
+# their name list is too.
+/runners.json
+  X-Robots-Tag: noindex
