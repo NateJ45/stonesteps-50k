@@ -2201,6 +2201,16 @@ html {
   transform: translate(2px, 3px) skewX(var(--plate-skew));
   box-shadow: 0 0 0 rgb(0 0 0 / 0.55);
 }
+/* KEYBOARD FOCUS (UX pass, 2026-12-06). CtaLink's focus utilities draw a ring
+   with box-shadow, and this unlayered rule's own box-shadow (the hard lift)
+   beats the utilities layer, so the ring never painted: a tabbed-to plate showed
+   only the base layer's 1px half-alpha outline. An outline cannot collide with
+   the lift. Offset onto the page ground, where --ring is rust on paper and gold
+   on bark, and it follows the plate's lean. */
+.btn-plate:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
 /* A direct quote of the "Trail Run" badge: cream face, dark lettering. */
 /* THE CREAM BUTTON DOES NOT FOLLOW THE PLATE TOKENS, deliberately. It is small
    and carries a 2px black border, so it never had the figure/ground problem the
@@ -2703,21 +2713,6 @@ html {
   font-size: 1.3rem;
   line-height: 1.05;
   letter-spacing: 0.02em;
-}
-.claim-stamp__edition {
-  font-family: var(--font-mono);
-  /* The edition shipped at 0.625rem with 0.24em of tracking and whatever
-     weight the mono face defaults to, which on a rotated mark over a
-     photograph was the least readable thing in the hero. Bigger, bolder, and
-     less tracking: a stamp's second impression should still be a stamp, but
-     the letters have to touch each other enough to form words. */
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  /* A rule above it, so the edition reads as the stamp's second impression
-     rather than as a third line of the claim. */
-  border-top: 1px solid currentcolor;
-  padding-top: 0.4rem;
 }
 /* THE STAMP STAYS OUT OF THE FLOW AT EVERY DESKTOP WIDTH, AND MOVES INSTEAD.
    It goes absolute at 64rem, and from there to about 1300px it used to land on
@@ -3253,6 +3248,24 @@ a:focus-visible > .sign-badge {
   gap: 0.5rem;
 }
 
+/* The phone header's Register (UX pass, 2026-12-06): the sign's left slot is
+   about a third of a 375px row, so the plate drops to the 11px-floor-safe 0.8rem
+   and the shadow steps down to --lift-sm. min-height keeps the 44px target
+   through the padding rather than through a taller plate. Off below 340px,
+   where the centred logo would collide with it; the action bar covers those. */
+.btn-plate--xs {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  box-shadow: var(--lift-ground-sm);
+}
+@media (max-width: 339px) {
+  .btn-plate--xs {
+    display: none;
+  }
+}
+
 /* You are already on the page it points at, so it stops shouting. */
 .btn-plate--is-current {
   background: var(--accent-dark, var(--primary));
@@ -3378,6 +3391,43 @@ main > .band-torn:first-child::before {
 }
 .ticket-soft {
   color: var(--ticket-ink-soft);
+}
+
+/* THE FEE LADDER'S "NOW" (UX pass, 2026-12-06). The tier on sale reads first:
+   its label and price take the full ticket ink, a small outlined "Now" tag sits
+   in front of the label, and the price steps up a size. Ended tiers are struck
+   through in the SAME ink rather than dimmed (DESIGN.md: never dilute with
+   opacity). The tag is outlined in currentColor so it is right on the cream
+   ticket and the forest one without a colour of its own. */
+.fee-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.fee-row__now {
+  display: none;
+}
+.fee-row--now .fee-row__now {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0.1em 0.45em 0.05em;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  letter-spacing: 0.16em;
+}
+.fee-row--now dt {
+  color: inherit;
+}
+.fee-row--now dd {
+  font-size: 1.125rem;
+}
+.fee-row--ended :is(dt, dd) {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.fee-step:empty {
+  display: none;
 }
 
 /* The featured entry is a DIFFERENT OBJECT, not the same ticket with a flag on
@@ -4350,7 +4400,9 @@ html.motion [data-reveal].is-visible .wx__year {
   .hero-photo {
     order: 1;
     margin-top: 0;
-    height: min(50vh, 24rem);
+    /* Shorter on phones (UX pass, 2026-12-06): the subhead and Register sit
+       under the picture, and at 50vh they started below an 812px screen. */
+    height: min(36vh, 17rem);
   }
   .hero-copy--b {
     order: 2;

@@ -16,6 +16,19 @@ sequence).
 
 ## Waiting on a human
 
+### 1x. The 2027 race date and fee tiers are not in yet (2026-12-06)
+
+The UX pass made the date and the fee tiers drive the conversion pieces: the phone action bar,
+the tickets' "Now" price and the footer's last call (`src/lib/race-cta.ts`). While The Race still
+says Sunday, October 25, 2026 and every tier's `endsOn` is in 2026, the site is in its after-race
+state: the bar says "The 2026 results are in", every price is struck through, and the footer band
+is hidden. Nothing is broken; it switches back to Register the day Dave enters the 2027 date and
+the new tiers (with `endsOn` dates) in the Studio and the site rebuilds. Blocked on Dave.
+
+**Open from the same pass, waiting on Nathan's go:** the per-page audit (runner search across
+the archive, records filter tabs, course page jump links, a more helpful 404) is written up in
+the PR and the session; nothing of it is built yet.
+
 ### 1w. The e2e job is pinned to ubuntu-24.04 (2026-10-30)
 
 `ubuntu-latest` moved to 26.04, where Playwright's WebKit will not launch, so every
