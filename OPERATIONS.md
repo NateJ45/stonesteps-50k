@@ -226,8 +226,10 @@ Each piece that needs a setting says so in the Studio and keeps working without 
 Home's Visitors card reads Cloudflare Web Analytics through `/api/studio/visitors/` (signed-in Studio members only).
 Until the Worker has three settings, the card says "Not set up yet". Once:
 
-1. **Turn on Web Analytics** for stonesteps50k.com if it is not already (Cloudflare dashboard, Analytics & Logs, Web
-   Analytics). Choose the manual beacon (not automatic setup) and put its token in the `PUBLIC_CF_ANALYTICS_TOKEN`
+1. **Done 2026-12-14:** Web Analytics for stonesteps50k.com is on with the manual JS snippet (not automatic setup) and
+   `PUBLIC_CF_ANALYTICS_TOKEN` is set as a repo variable, so the site renders its own beacon (it skips automated
+   browsers and local addresses, starter card 239). For a new site: turn on Web Analytics (Cloudflare dashboard,
+   Analytics & Logs, Web Analytics). Choose the manual beacon (not automatic setup) and put its token in the `PUBLIC_CF_ANALYTICS_TOKEN`
    repo variable: the site then adds the beacon itself, and the privacy page names Cloudflare Web Analytics only when
    that variable is set, so the two always agree. The beacon token is NOT the site tag.
 2. **Find the site tag.** Open the site in Web Analytics: the address bar ends in `siteTag~in=<32 characters>`.
@@ -349,7 +351,7 @@ The items below apply to any project built on this starter. Replace the angle-br
 
 - [ ] Web3Forms: create a form, set the access key in the contact form component
 - [ ] Calendly: set `PUBLIC_CALENDLY_URL` env var to the real booking URL
-- [ ] Cloudflare Web Analytics: create a site, add the token to `wrangler.jsonc`
+- [x] Cloudflare Web Analytics: on since 2026-12-14 (manual JS snippet; `PUBLIC_CF_ANALYTICS_TOKEN` repo variable read by `deploy.yml`, not `wrangler.jsonc`)
 
 **Seed + populate content:**
 
