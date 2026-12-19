@@ -55,6 +55,7 @@ export const redirect = defineType({
             if (typeof value !== 'string') return 'Required';
             const ok = value.startsWith('/') || /^https?:\/\//.test(value);
             if (!ok) return 'Use an address like "/contact" or a full https:// link.';
+            if (/\s/.test(value)) return 'No spaces. Use dashes, like "/open-house".';
             const from = (context.document as { from?: string } | undefined)?.from;
             if (from && from === value) return 'The old and new addresses are the same.';
             return true;
