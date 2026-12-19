@@ -13,6 +13,7 @@ import { ClientRouter } from 'astro:transitions';
 // Preloaded, not merely imported. See the <link rel="preload"> below.
 import staatlichesWoff2 from '@fontsource/staatliches/files/staatliches-latin-400-normal.woff2?url';
 import { site } from '@/data/site';
+import { pageTitle } from '@/lib/page-title';
 // Site layout slots (starter PORTS.md card 72). Header, hero, density and cards are at their
 // defaults (they emit nothing); motion is 'fade' (card 192), so <html data-motion="fade">.
 import { layout } from '@/data/layout';
@@ -118,22 +119,11 @@ const globalOg = ogUrlFromImage(siteSettings?.seoImage);
 const resolvedOg = ogImage ?? perPageOg ?? globalOg ?? ogPathForRoute(Astro.url.pathname);
 const absOg = resolvedOg.startsWith('http') ? resolvedOg : new URL(resolvedOg, site.url).toString();
 
-// Build the document title. If the editor-supplied seoTitle already contains
-// the brand name anywhere, use it verbatim. Otherwise append " | {site.name}"
-// so the tab + search-result line carries the brand (a pipe, never an
-// em-dash). Strips a trailing suffix once before evaluating, in either the
-// current or the legacy em-dash form, so a pre-baked suffix is handled.
-const brandSuffix = ` | ${site.name}`;
-const legacySuffix = ` — ${site.name}`;
-const cleanTitle = title.endsWith(brandSuffix)
-  ? title.slice(0, -brandSuffix.length)
-  : title.endsWith(legacySuffix)
-    ? title.slice(0, -legacySuffix.length)
-    : title;
-const hasBrandInline = cleanTitle.toLowerCase().includes(site.name.toLowerCase());
-const fullTitle = cleanTitle === site.name || hasBrandInline
-  ? cleanTitle
-  : `${cleanTitle}${brandSuffix}`;
+// Build the document title (src/lib/page-title.ts, card 246). If the editor-supplied title
+// already contains the brand name anywhere, it is used as it is. Otherwise " | {site.name}" is
+// added so the tab and the search-result line carry the brand (a pipe, never an em-dash). A
+// suffix typed in either form is tidied first, and a missing title gives the site's name.
+const { full: fullTitle } = pageTitle(title, site.name, '|');
 
 // Auto-inject LocalBusiness on every page when siteSettings is available.
 // Pages can still pass their own additional schemas (Service, FAQPage, BreadcrumbList).

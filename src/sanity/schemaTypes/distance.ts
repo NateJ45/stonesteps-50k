@@ -9,7 +9,7 @@
 import { defineType, defineArrayMember, defineField } from 'sanity';
 import { orderRankField } from '@sanity/orderable-document-list';
 import { confirmedField } from './_confirmedField';
-import { plainSlug } from './_slugRule';
+import { addressRule } from '../addressRule';
 
 export const distance = defineType({
   name: 'distance',
@@ -29,7 +29,7 @@ export const distance = defineType({
       type: 'slug',
       description: 'Lowercase identifier used in results queries. Examples: "50k", "27k".',
       options: { source: 'name', maxLength: 96 },
-      validation: (Rule) => Rule.required().custom(plainSlug),
+      validation: addressRule(),
     }),
     defineField({
       name: 'kicker',

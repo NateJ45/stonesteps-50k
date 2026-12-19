@@ -26,6 +26,9 @@
 
 import type { KitConfig } from './kit/types';
 import { genericRules } from '../lib/studio-checkup';
+import { addressRules } from '../lib/studio-checkup-addresses';
+import { RESERVED_SLUGS } from '../lib/reservedSlugs';
+import { site } from '../data/site';
 import {
   guides,
   GUIDE_CATEGORIES,
@@ -542,6 +545,13 @@ export const kitConfig: KitConfig = {
       // The race's own checks: the date, the prices, "Not confirmed", the
       // results, the trekkers, sponsors' logos, the elevation chart.
       ...raceRules,
+      // Card 245: redirects the build had to leave out, and untidy addresses. Runner pages are
+      // built on request, so only custom pages need a route here.
+      ...addressRules({
+        reserved: RESERVED_SLUGS,
+        routes: { page: (slug) => `/${slug}` },
+        timeZone: site.timeZone,
+      }),
     ],
     // Not athletes: results point at them, and the broken-link rule would then
     // flag every result. Race days are the weather script's own bookkeeping.

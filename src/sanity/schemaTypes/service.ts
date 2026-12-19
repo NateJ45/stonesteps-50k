@@ -3,7 +3,7 @@
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { orderRankField } from '@sanity/orderable-document-list';
-import { plainSlug } from './_slugRule';
+import { addressRule } from '../addressRule';
 
 export const service = defineType({
   name: 'service',
@@ -23,7 +23,7 @@ export const service = defineType({
       type: 'slug',
       description: 'URL-friendly version (auto-generated from name).',
       options: { source: 'name', maxLength: 96 },
-      validation: (Rule) => Rule.required().custom(plainSlug),
+      validation: addressRule(),
     }),
     defineField({
       name: 'price',
