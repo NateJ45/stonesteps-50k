@@ -509,6 +509,7 @@ export const guides: Guide[] = [
           'Tap the button at the bottom. It is published straight away.',
         ],
       },
+      { kind: 'shot', key: 'quick-update-tiles' },
       { kind: 'h', text: 'Which job shows when' },
       {
         kind: 'table',
@@ -789,7 +790,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open `Distances and fees`, then the 50K or the 27K.',
-          'Under `Entry fee tiers`, click a row to change its label, its amount or the day it ends. `Add` makes another.',
+          'Under `Entry fee tiers`, click a row to change its label, its amount or the day it ends. `Add item` makes another.',
           'Press `Publish`.',
           'Do the same for the other distance. Each has its own prices.',
         ],
@@ -1584,7 +1585,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'Stop a link early' },
       {
         kind: 'p',
-        text: 'Open `Share a preview` on the same page. Under `Links for this page that still work`, click `Stop this link`.',
+        text: 'Choose `Share a preview` from the same three dots. Under `Links for this page that still work`, click `Stop this link`.',
       },
       { kind: 'seealso', items: ['publish-a-change', 'page-templates'] },
     ],
