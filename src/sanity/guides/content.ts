@@ -1591,7 +1591,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page.',
-          'In the row of small icons at its top right, click the first one, `Share a preview`.',
+          'Click the three dots beside the `Publish` button at the bottom right and choose `Share a preview`.',
           'Pick how long the link should work, from 1 to 14 days.',
           'Click `Make the link`, then `Copy`, and paste it into an email or a message.',
         ],
@@ -1605,7 +1605,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'Stop a link early' },
       {
         kind: 'p',
-        text: 'Open `Share a preview` on the same page. Under `Links for this page that still work`, click `Stop this link`.',
+        text: 'Choose `Share a preview` from the same three dots. Under `Links for this page that still work`, click `Stop this link`.',
       },
       { kind: 'seealso', items: ['publish-a-change', 'page-templates'] },
     ],
