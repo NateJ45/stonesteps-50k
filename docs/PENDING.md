@@ -526,7 +526,7 @@ Drop it during a slop sweep (card 16) if it is still unused then.
 
 ### 4. The adapter and wrangler pins are tighter than the bug requires
 
-`@astrojs/cloudflare` is pinned exact at 14.3.4 (was 14.2.4 until 2026-10-13) and `wrangler` at
+`@astrojs/cloudflare` is pinned exact at 14.4.11 since 2026-12-18 (card 240); before that 14.3 to 14.4 (was 14.2.4 until 2026-10-13) and `wrangler` at
 `~4.149.0` (was `~4.110.0`). Verified 2026-08-28 that 14.2.4 does **not** emit `legacy_env` into the generated config, so card
 14's original failure does not reproduce here; the pin holds the pair together because
 14.2.5 peers `wrangler ^4.125.0`, one minor from the version that rejects the field.

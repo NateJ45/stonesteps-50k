@@ -11,7 +11,7 @@
 [![CI](https://github.com/NateJ45/stonesteps-50k/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NateJ45/stonesteps-50k/actions/workflows/ci.yml)
 [![Live site](https://img.shields.io/badge/live-stonesteps50k.com-a8391f)](https://stonesteps50k.com)
 ![Astro 7](https://img.shields.io/badge/Astro-7-ff5d01?logo=astro&logoColor=white)
-![Sanity](https://img.shields.io/badge/Sanity-v6-f03e2f?logo=sanity&logoColor=white)
+![Sanity](https://img.shields.io/badge/Sanity-v7-f03e2f?logo=sanity&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Tailwind 4](https://img.shields.io/badge/Tailwind-4-06b6d4?logo=tailwindcss&logoColor=white)
@@ -39,7 +39,7 @@
 
 ## Stack
 
-Astro 7 (static output, a few SSR routes) and TypeScript strict, Sanity v6, Tailwind 4, React 19 islands, Cloudflare Workers (with D1, Email Sending and R2), Playwright, Lighthouse CI, GitHub Actions.
+Astro 7 (static output, a few SSR routes) and TypeScript strict, Sanity v7, Tailwind 4, React 19 islands, Cloudflare Workers (with D1, Email Sending and R2), Playwright, Lighthouse CI, GitHub Actions.
 
 ## More screenshots
 
@@ -78,7 +78,7 @@ Extracted and genericized from a finished client build, and hardened across ever
 ## Stack
 
 - **Astro 7** (static output plus a few SSR preview routes) + TypeScript strict mode
-- **Sanity v6** headless CMS, Studio embedded at `/studio` (schemas in `src/sanity/schemaTypes/`)
+- **Sanity v7** headless CMS, Studio embedded at `/studio` (schemas in `src/sanity/schemaTypes/`)
 - **Tailwind 4** via `@tailwindcss/vite` (brand tokens in `src/styles/globals.css`)
 - **React 19** islands for interactivity; Astro components for everything static
 - **shadcn/ui** primitives; **Cloudflare Workers** hosting via `npm run deploy`
