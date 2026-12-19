@@ -75,7 +75,7 @@ staff view once the race director's id is in `kitConfig.staff`.
 one says "not set up yet" or keeps its old behaviour. The settings, each once, are the table in OPERATIONS.md "The
 Studio kit": `GITHUB_DEPLOY_TOKEN` (failed-deploy line and Try again), Cloudflare Web Analytics (beacon on since 2026-12-14) and its three Worker
 settings (Visitors), the `message_status` migration on `stonesteps-contact` (Messages statuses), the
-`SANITY_API_WRITE_TOKEN` repo secret and the `publish-due.yml` schedule (both done 2026-10-30), the
+`SANITY_API_WRITE_TOKEN` repo secret (done 2026-10-30; the publish-due schedule it was first made for is gone, card 247), the
 `change-note.yml` schedule (morning change note), `"studioWeek"` and `"previewShare"` in the publish webhook's
 deny-list, and the race director's Sanity user id in `staff` (`src/sanity/kit.config.ts`).
 
@@ -131,15 +131,15 @@ and the deploy bakes before every build. First live run: the mornings after 2026
 If it has not produced a 2026 bar on /course by early November, run the import workflow
 by hand and read its "Bake race-day weather" step.
 
-### 1q. Two scheduled workflows write without the production second factor
+### 1q. A scheduled workflow writes without the production second factor
 
 2026-10-13 (PORTS.md card 86). Every write script now needs its write flag plus
 `NCS_PRODUCTION_WRITE=yes` (`scripts/lib/write-gate.mjs`, `.claude/rules/data-scripts.md`),
-except that three scripts keep writing as before inside GitHub Actions, because their
-unattended workflows could not be edited in that change: `results-import.yml` runs
-`import-results.mjs` bare and `weather-sync.mjs --record`, and `publish-due.yml` runs
-`publish-due.mjs --apply`. To close it: give those steps `--apply` (import-results) and
-`NCS_PRODUCTION_WRITE: yes` in their `env:`, then drop `ci`/`ciBare` from the three
+except that two scripts keep writing as before inside GitHub Actions, because their
+unattended workflow could not be edited in that change: `results-import.yml` runs
+`import-results.mjs` bare and `weather-sync.mjs --record`. (A third, `publish-due.mjs`, went with
+scheduled publishing, card 247.) To close it: give those steps `--apply` (import-results) and
+`NCS_PRODUCTION_WRITE: yes` in their `env:`, then drop `ci`/`ciBare` from the two
 `writeGate` calls. Needs a workflow edit, so Nathan decides.
 
 ### 1p. The map poster pipeline has no caller

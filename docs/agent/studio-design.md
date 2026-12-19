@@ -133,7 +133,7 @@ The figures and dates in the sketch are examples; the next race date is not set 
 | NEEDS YOU  2                                | last fetched, Fetch now       |
 | messages, fixes, unpublished changes        +------------------------------+
 +----------------------+----------------------+ THIS WEEK'S VISITS            |
-| COMING UP            | RECENT EDITS         | visits, Google, top page      |
+| RECENT EDITS         |                      | visits, Google, top page      |
 +----------------------+----------------------+------------------------------+
 | Site Guide - Email for help - Show me around - What's new - staff view      |
 +----------------------------------------------------------------------------+
@@ -164,7 +164,7 @@ The figures and dates in the sketch are examples; the next race date is not set 
    not repeated here.
 6. **Your website**, **Race results** (the existing card, race-only), **visits**. The visits card keeps its "not set up
    yet" line until the Worker has its keys.
-7. **Coming up.** Scheduled pages and downloads, notices that start or end, the next price step. Four rows.
+7. **Coming up.** Taken out on 2026-12-19 (card 247): it listed scheduled pages and downloads, and scheduled publishing is gone. Home no longer draws it, and the cards after it move up.
 8. **Recent edits.** Five, without the nightly import's rows (`recentIgnoreTypes`).
 9. **Foot.** Everything in today's foot, plus "Watch how it is done". "Your pages" becomes All content.
 
@@ -172,22 +172,22 @@ The figures and dates in the sketch are examples; the next race date is not set 
 distance, parking, the notice now showing and when it ends), Needs you, website, then the rest. The same card, small,
 sits at the foot of the menu on a desk all year. One look answers "what does the website say right now?"
 
-**The other phases on a phone:** sign, quick actions, checklist, Needs you, website, results, coming up, recent, visits.
+**The other phases on a phone:** sign, quick actions, checklist, Needs you, website, results, recent, visits.
 
 ## 6. Tables
 
-| List                      | Columns                                        | Filters and tabs                       | Opens sorted by | Note                                                 |
-| ------------------------- | ---------------------------------------------- | -------------------------------------- | --------------- | ---------------------------------------------------- |
-| Distances and fees        | Name, miles, start, cap, price now, confirmed  | none (two rows)                        | site order      | Price now uses `currentFeeTier()` from `race-cta.ts` |
-| Race-day schedule         | Time, what happens, detail, confirmed          | All, Not confirmed                     | site order      |                                                      |
-| Course features           | Title, first line, confirmed                   | All, Not confirmed                     | site order      |                                                      |
-| Sponsors                  | Logo, name, website                            | All, Needs a logo                      | site order      | Replaces "Sponsors as a table"                       |
-| Race notices              | Message, style, showing from and until, state  | Showing, Waiting, Ended, Off, All      | newest end      | Trash allowed                                        |
-| Results                   | Place, runner, distance, time, age, trekker    | **Year**, distance, Trekkers           | fastest first   | Opens on the latest year; read only                  |
-| Runners                   | Name, city, races run, last year               | search                                 | name            | Row menu: View on the website (`/runners/<slug>/`)   |
-| Pages                     | Title and address, in the menu, updated, state | All, Live, Drafts, Scheduled, Archived | title           | New opens the templates                              |
-| Downloads                 | Title, group, date, take down after, state     | All, Live, Ended                       | newest          | Trash allowed                                        |
-| Saved sections, Redirects | Name, kind / From, to, permanent               | none                                   | name            |                                                      |
+| List                      | Columns                                        | Filters and tabs                  | Opens sorted by | Note                                                 |
+| ------------------------- | ---------------------------------------------- | --------------------------------- | --------------- | ---------------------------------------------------- |
+| Distances and fees        | Name, miles, start, cap, price now, confirmed  | none (two rows)                   | site order      | Price now uses `currentFeeTier()` from `race-cta.ts` |
+| Race-day schedule         | Time, what happens, detail, confirmed          | All, Not confirmed                | site order      |                                                      |
+| Course features           | Title, first line, confirmed                   | All, Not confirmed                | site order      |                                                      |
+| Sponsors                  | Logo, name, website                            | All, Needs a logo                 | site order      | Replaces "Sponsors as a table"                       |
+| Race notices              | Message, style, showing from and until, state  | Showing, Waiting, Ended, Off, All | newest end      | Trash allowed                                        |
+| Results                   | Place, runner, distance, time, age, trekker    | **Year**, distance, Trekkers      | fastest first   | Opens on the latest year; read only                  |
+| Runners                   | Name, city, races run, last year               | search                            | name            | Row menu: View on the website (`/runners/<slug>/`)   |
+| Pages                     | Title and address, in the menu, updated, state | All, Live, Drafts, Archived       | title           | New opens the templates                              |
+| Downloads                 | Title, group, date, take down after, state     | All, Live, Ended                  | newest          | Trash allowed                                        |
+| Saved sections, Redirects | Name, kind / From, to, permanent               | none                              | name            |                                                      |
 
 Four rules this site needs and Auburn did not:
 
@@ -210,12 +210,12 @@ One bar at the top (back to the list, title, state, Publish), the writing at the
 | Race day                                                                                     | The five tabs as now (Basics, Where, Links, Entry fees, People)      | State: confirmed. Race day: the date in words, days to go                                                     |
 | Distance                                                                                     | Name, kicker, loops, miles, description, what is included, fee tiers | State: confirmed. On race day: start, trekker start. Entry: cap, RunSignUp event. Web address: slug, featured |
 | Race notice                                                                                  | Internal name, message, link                                         | State: on or off. When: from, until. Style                                                                    |
-| Page                                                                                         | Sections (the full-width section editor)                             | State: publish at. Web address. Menu: archived. Google and sharing                                            |
-| Download                                                                                     | Title, file, note                                                    | State: publish at, take down after. Group and date                                                            |
+| Page                                                                                         | Sections (the full-width section editor)                             | State: Web address. Menu: archived. Google and sharing                                                        |
+| Download                                                                                     | Title, file, note                                                    | State: take down after. Group and date                                                                        |
 | Result                                                                                       | Runner, distance, year, time (read only)                             | Trekker: the one box a person ticks. Note on the source                                                       |
 | Home, Site settings, schedule line, course feature, sponsor, runner, redirect, saved section | One column, one sheet                                                | The bar and state only                                                                                        |
 
-- **"Not confirmed" is a state of its own**, amber, beside Live, Changes, Draft, Scheduled, Ended, Archived. The public
+- **"Not confirmed" is a state of its own**, amber, beside Live, Changes, Draft, Ended, Archived. The public
   page shows the same marker, so the two must use the same words.
 - `confirmed` on the race document has no tab today, so it shows only under "All fields". Phase 2 puts it on Basics
   (presentation only; no data changes; `npm run typegen` after).
@@ -254,7 +254,6 @@ screen region, everything else flat with a hairline.
 | ------------------------- | --------- | ----------------------------------------------------------------------------------- | ------------------------ |
 | Needs you                 | Steps     | "Nothing needs you. The website is looking after itself."                           | none                     |
 | Race notices, Showing     | Megaphone | "No notice is up. Runners see the normal page."                                     | Put up a race notice     |
-| Coming up                 | Stopwatch | "Nothing is scheduled."                                                             | none                     |
 | Results, a year with none | Board     | "No results for this year yet. They arrive the morning after the timer posts them." | Fetch the latest results |
 | Downloads                 | Pine      | "No downloads yet. Course maps and the waiver go here."                             | Add a download           |
 | Messages                  | Runner    | "No messages. The contact form lands here."                                         | none                     |
@@ -304,7 +303,7 @@ State pills, words always shown, never color alone:
 | Good: Live, Done, Showing         | `#24462D` on `#DCE8DB` | 8.35  | `#9DC2A8` on `#1F3526` | 6.72  |
 | Look: Changes, Not confirmed      | `#6B4A0C` on `#FBE7BE` | 6.62  | `#FED89B` on `#3D3016` | 9.50  |
 | Alert: Needs a fix, Update failed | `#FFEBBB` on `#A83C26` | 5.35  | the same               | 5.35  |
-| Info: New message, Scheduled      | `#1A1712` on `#E3D6B8` | 12.40 | `#FFEBBB` on `#3A3128` | 10.82 |
+| Info: New message                 | `#1A1712` on `#E3D6B8` | 12.40 | `#FFEBBB` on `#3A3128` | 10.82 |
 | Quiet: Ended, Off, Archived       | `#5C513B` on `#F4EBD6` | 6.57  | `#C9B98F` on `#2E2820` | 7.51  |
 
 A quiet pill on the ground color has no edge of its own, so every pill carries a 1px line in its ink at low strength.
@@ -335,7 +334,7 @@ order-tracking screen), and milestone rows that carry their own tick (a roadmap 
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | This Sunday, Rota, Church accounts                        | Church tools. The race-day card is this site's answer to the first                       |
 | Inbox and Contacts                                        | One contact form. Messages already does the job                                          |
-| Requests, Calendar                                        | One editor and one date a year. Coming up and the mile posts cover it                    |
+| Requests, Calendar                                        | One editor and one date a year. The mile posts cover it                                  |
 | Newsletter, RSVPs, Post a photo, Earlier versions         | Off today, and they stay off: they need Cloudflare set-up this work must not do          |
 | A setup checklist                                         | The race checklist and the race-year list are that, and they repeat every year           |
 | Volunteers as a list of people                            | Volunteers sign up on RunSignUp; the site holds only the call for them                   |

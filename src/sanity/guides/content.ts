@@ -171,7 +171,6 @@ export const guides: Guide[] = [
             '`Race results`',
             'When results last came in from RunSignUp, and a button to [fetch them now](guide:fetch-the-results).',
           ],
-          ['`Coming up`', 'Pages set to publish by themselves, soonest first.'],
           ['`Recent edits`', 'The last things anyone changed. Click one to open it again.'],
           ['**Your pages**', 'Every page and list you can change, one click each.'],
         ],
@@ -317,7 +316,6 @@ export const guides: Guide[] = [
           ['`Live`', 'On the website, with nothing waiting.'],
           ['`Changes`', 'On the website, but your newest changes are not.'],
           ['`Draft`', 'Never published. Runners cannot see it.'],
-          ['`Scheduled`', 'A page that publishes itself at the time you set.'],
         ],
       },
       {
@@ -333,29 +331,11 @@ export const guides: Guide[] = [
       },
       {
         kind: 'fold',
-        title: 'There is another Publish button at the bottom',
+        title: 'Where is the Publish button?',
         body: [
           {
             kind: 'p',
-            text: 'It does the same thing. The three dots beside it hold the less common jobs, like `Discard changes` and `Move to Trash`.',
-          },
-        ],
-      },
-      {
-        kind: 'fold',
-        title: 'Publish a page later, by itself',
-        body: [
-          {
-            kind: 'steps',
-            items: [
-              'Open the page and click its `Publishing` tab.',
-              'Under `Publish automatically at`, pick the day and time.',
-              'Leave it there. Do not press `Publish`, which would publish it now.',
-            ],
-          },
-          {
-            kind: 'p',
-            text: 'It goes out within about half an hour of that time. To call it off, empty the box before then. Only pages can do this.',
+            text: 'On a computer it is in the bar at the top. On a phone it is at the bottom. The three dots at the bottom right hold the less common jobs, like `Discard changes` and `Move to Trash`.',
           },
         ],
       },
@@ -1378,7 +1358,7 @@ export const guides: Guide[] = [
         body: [
           {
             kind: 'p',
-            text: 'Click the three dots beside the `Publish` button at the bottom right and choose `Undo last change`. It steps back one change at a time.',
+            text: 'Click the three dots at the bottom right and choose `Undo last change`. It steps back one change at a time.',
           },
         ],
       },
@@ -1515,7 +1495,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page that has the section you like.',
-          'Click the three dots beside the `Publish` button at the bottom right, and choose `Save a section as preset...`.',
+          'Click the three dots at the bottom right, and choose `Save a section as preset...`.',
           'Pick the section and give it a name you will know later.',
           'Click `Save section`.',
         ],
@@ -1590,7 +1570,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page.',
-          'In the row of small icons at its top right, click the first one, `Share a preview`.',
+          'Click the three dots at the bottom right and choose `Share a preview`.',
           'Pick how long the link should work, from 1 to 14 days.',
           'Click `Make the link`, then `Copy`, and paste it into an email or a message.',
         ],
@@ -1834,7 +1814,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'You have not published it' },
       {
         kind: 'p',
-        text: 'Runners have seen nothing. Click the three dots beside the `Publish` button at the bottom right and choose `Discard changes`. It goes back to what is on the website now. On a page, `Undo last change` in the same menu steps back one change at a time.',
+        text: 'Runners have seen nothing. Click the three dots at the bottom right and choose `Discard changes`. It goes back to what is on the website now. On a page, `Undo last change` in the same menu steps back one change at a time.',
       },
       { kind: 'h', text: 'You published it in the last three days' },
       {
@@ -2187,7 +2167,6 @@ export const GUIDE_FOR_FIELD: FieldGuideMap = {
     trekker: { guide: 'mark-a-trekker' },
     startDate: { guide: 'race-notices', section: 'Showing it later' },
     endDate: { guide: 'race-notices', section: 'When it comes down' },
-    publishAt: { guide: 'publish-a-change' },
     navItems: { guide: 'menus-and-footer' },
     alt: { guide: 'change-a-photo', section: 'What alt text is' },
   },

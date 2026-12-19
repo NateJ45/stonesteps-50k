@@ -175,17 +175,14 @@ The site has a section visibility system that lets you launch now and finish sec
 
 **Why this is useful:** lets you launch the site while a section is still being built, without pressure to finish everything at once.
 
-### Scheduled publishing
+### No scheduled publishing
 
-The Studio has no Sanity "Schedule publish" (that is a Growth-plan feature). Instead a page carries **Publish
-automatically at** under its Publishing tab: the editor sets a time and leaves the page as a draft, and
-`.github/workflows/publish-due.yml` publishes it within the half hour, then starts `deploy.yml` so the change goes
-live. Home's **Coming up** card lists what is waiting.
-
-The workflow's schedule is on (every half hour, since 2026-10-30). It needs the `SANITY_API_WRITE_TOKEN` repo secret (a
-Sanity token with the Editor role; not `SANITY_AUTH_TOKEN`, which the backup reads with) and the `SANITY_PROJECT_ID`
-repo variable, and skips with a warning if either goes missing. By hand:
-`NCS_PRODUCTION_WRITE=yes node scripts/publish-due.mjs --apply` (card 114's write gate).
+Nothing on this site publishes on a timer (card 247, 2026-12-19). "Publish automatically at" and its workflow
+(`publish-due.yml`) are gone: the job ran about every 8 hours, not every half hour, so the time an editor picked meant
+little. To put something out on a day, leave it as a draft and press Publish that day. `Show from` and the end date on
+notices and the end date on downloads stay: the website reads those, and nothing is published. Sanity's own Schedule
+Publish is switched off too (`scheduledDrafts: { enabled: false }` in `sanity.config.ts`). `src/lib/no-scheduled-publishing.test.ts`
+fails if the field, its guide or the job comes back.
 
 ### The Studio kit (PORTS.md cards 106 to 120)
 
@@ -220,7 +217,7 @@ Each piece that needs a setting says so in the Studio and keeps working without 
 | `CF_ANALYTICS_TOKEN`, `CF_ACCOUNT_ID`, `CF_WEB_ANALYTICS_SITE_TAG`       | secret, and `wrangler.jsonc` `vars`                            | Home's Visitors card (card 115), see below                                                              |
 | `PUBLIC_CF_ANALYTICS_TOKEN` (the beacon token)                           | repo variable, read by `deploy.yml`                            | The Cloudflare beacon, and its line on the privacy page                                                 |
 | `message_status` table                                                   | `npx wrangler d1 migrations apply stonesteps-contact --remote` | Messages remembers New / Replied / Spam (card 117)                                                      |
-| `SANITY_API_WRITE_TOKEN` (done, schedule on)                             | repo secret, `publish-due.yml`                                 | Publish automatically at (above)                                                                        |
+| `SANITY_API_WRITE_TOKEN` (done)                                          | repo secret                                                    | The weekly link check, and "put it back the way it was"                                                 |
 | `PUBLIC_STUDIO_HELP_EMAIL` (done)                                        | repo variable, read by `deploy.yml`                            | The email button on the Studio's Ask card                                                               |
 | Uncomment the schedule                                                   | `change-note.yml` (uses `SANITY_AUTH_TOKEN`)                   | The morning "What changed" issue (card 117)                                                             |
 | Add `"studioWeek"` and `"previewShare"` to the deny-list                 | the publish webhook's filter (above)                           | A checklist tick or a new preview link does not rebuild the site                                        |

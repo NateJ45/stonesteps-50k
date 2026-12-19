@@ -172,8 +172,8 @@ export default defineConfig({
   // the day there is a reason to stage a set of changes together.
   releases: { enabled: false },
   // SCHEDULED DRAFTS OFF too. `releases` alone does not hide it, and on the
-  // Free plan the tool only opens an upgrade page. The race schedules a page
-  // with its own Publish at date (publish-due, card 114), so nothing is lost.
+  // Free plan the tool only opens an upgrade page. Nothing on this site publishes on a
+  // timer (card 247): an editor presses Publish on the day.
   scheduledDrafts: { enabled: false },
   // TASKS OFF (card 241): one editor, so nobody to assign one to. Comments stay ON: OPERATIONS.md
   // tells people to leave a note on a field with them.
