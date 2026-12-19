@@ -529,6 +529,7 @@ export const guides: Guide[] = [
           'Tap the button at the bottom. It is published straight away.',
         ],
       },
+      { kind: 'shot', key: 'quick-update-tiles' },
       { kind: 'h', text: 'Which job shows when' },
       {
         kind: 'table',

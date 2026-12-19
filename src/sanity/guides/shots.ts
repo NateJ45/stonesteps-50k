@@ -26,6 +26,20 @@
 
 import type { GuideShotData } from '../../lib/studio-look.ts';
 
-// Empty on purpose since 2026-12-19: the old pictures showed the Studio before its new
-// interface. New ones are taken on the test bench (docs/PENDING.md 1y).
-export const GUIDE_SHOTS: Record<string, GuideShotData> = {};
+// Taken 2026-12-19 on the test bench, light, at 390 wide with the clock set to race week.
+// The pictures of the Studio before its new interface are gone; the ones still wanted are in
+// docs/PENDING.md 1y.
+export const GUIDE_SHOTS: Record<string, GuideShotData> = {
+  'quick-update-tiles': {
+    src: '/guide-shots/quick-update-tiles.webp',
+    alt: 'Quick update on a phone in race week: big buttons for a race-week notice, an urgent change on race day, and changing the start time or parking.',
+    width: 390,
+    height: 482,
+    marks: [
+      { kind: 'ring', x: 4.1, y: 1.5, w: 91.8, h: 31.4 },
+      { kind: 'stone', x: 5.4, y: 2.7, label: 'Race week: parking, bib pickup, the weather.' },
+      { kind: 'ring', x: 4.1, y: 62.2, w: 91.8, h: 36.6 },
+      { kind: 'stone', x: 5.4, y: 63.4, label: 'The start time or the parking moved.' },
+    ],
+  },
+};
