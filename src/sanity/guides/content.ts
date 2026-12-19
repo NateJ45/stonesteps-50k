@@ -809,7 +809,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open `Distances and fees`, then the 50K or the 27K.',
-          'Under `Entry fee tiers`, click a row to change its label, its amount or the day it ends. `Add` makes another.',
+          'Under `Entry fee tiers`, click a row to change its label, its amount or the day it ends. `Add item` makes another.',
           'Press `Publish`.',
           'Do the same for the other distance. Each has its own prices.',
         ],
