@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/with-workerd.mjs astro build && node scripts/finish-share-cards.mjs",
+    "build": "node scripts/with-workerd.mjs astro build && node scripts/finish-share-cards.mjs && node --experimental-strip-types scripts/check-deploy-files.mjs",
     "build:full": "npm run typegen && npm run build",
     "preview": "wrangler dev -c dist/server/wrangler.json",
     "astro": "astro",
@@ -46,6 +46,7 @@
     "gen:studio-banner": "node scripts/gen-studio-banner.mjs",
     "test:unit": "node --experimental-strip-types --test src/lib/*.test.ts && npm run test:scripts",
     "test:scripts": "node --test scripts/lib/*.test.mjs",
+    "test:awkward": "node --experimental-strip-types scripts/awkward-build.mjs",
     "serve:dist": "node scripts/serve-dist.mjs --port 4321",
     "check:links": "linkinator ./dist/client --recurse --skip \"^https?://(?!(localhost|127[.]0[.]0[.]1)[:/])\" --skip \"/studio\" --skip \"/preview\" --skip \"/runners\" --skip \"/api/\"",
     "test:visual": "playwright test -c playwright.visual.config.ts",

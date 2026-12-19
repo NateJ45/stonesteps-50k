@@ -142,7 +142,6 @@ const GATED = [
   ['scripts/import-results.mjs', '--apply'],
   ['scripts/import-results-html.mjs', '--apply'],
   ['scripts/repair-athletes.mjs', '--apply'],
-  ['scripts/publish-due.mjs', '--apply'],
   ['scripts/seed-core.mjs', '--apply'],
   ['scripts/seed-pages.mjs', '--apply'],
   ['scripts/seed-race.mjs', '--apply'],

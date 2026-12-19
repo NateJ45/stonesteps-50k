@@ -15,7 +15,7 @@ import { defineType, defineField } from 'sanity';
 import { DocumentsIcon } from '@sanity/icons/Documents';
 import { SECTION_TYPES, sectionArrayOptions } from './sections';
 import { RESERVED_SLUGS } from '../../lib/reservedSlugs';
-import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
+import { addressRule } from '../addressRule';
 import { seoFields } from './_seoFields';
 import { pageBuilderAuthoring } from '../pageBuilderAuthoring';
 
@@ -39,7 +39,6 @@ export const page = defineType({
     { name: 'extra', title: 'Extra sections' },
     { name: 'menu', title: 'Archive' },
     { name: 'seo', title: 'Search & sharing' },
-    PUBLISH_AT_GROUP,
   ],
   fields: [
     defineField({
@@ -59,15 +58,7 @@ export const page = defineType({
       description:
         'The end of the address, like "volunteers" for stonesteps50k.com/volunteers. Click Generate to make one from the title.',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) =>
-        Rule.required().custom((slug) => {
-          const v = slug?.current;
-          if (!v) return 'Add a web address (click Generate).';
-          if (RESERVED_SLUGS.has(v))
-            return `"${v}" is already used by a built-in page. Pick a different address.`;
-          if (!/^[a-z0-9-]+$/.test(v)) return 'Use only lowercase letters, numbers, and dashes.';
-          return true;
-        }),
+      validation: addressRule({ reserved: RESERVED_SLUGS }),
     }),
     defineField({
       name: 'pageBuilder',
@@ -193,10 +184,6 @@ export const page = defineType({
         }),
       },
     }),
-
-    // ── Publishing ────────────────────────────────────────────────────────────
-    // Free-tier scheduled publishing; see ./_publishAt.ts.
-    publishAtField(),
   ],
   preview: {
     select: {

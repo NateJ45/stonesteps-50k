@@ -5,7 +5,7 @@
 // Registered in index.ts and surfaced under Content in structure.ts.
 
 import { defineType, defineField } from 'sanity';
-import { plainSlug } from './_slugRule';
+import { addressRule } from '../addressRule';
 
 export const faqCategory = defineType({
   name: 'faqCategory',
@@ -26,7 +26,7 @@ export const faqCategory = defineType({
       type: 'slug',
       description: 'URL-friendly identifier. Optional, for deep-linking to a category.',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) => Rule.custom(plainSlug),
+      validation: addressRule({ optional: true }),
     }),
     defineField({
       name: 'displayOrder',

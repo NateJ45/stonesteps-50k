@@ -230,9 +230,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     arrangement: 'board',
     greeting: 'plain',
     actions: [{ title: 'All quick updates', target: { tool: 'quick-update' }, icon: BoltGlyph }],
-    cards: [
-      [RaceSign, 'week', 'needs', 'website', 'rail', 'coming', 'recent', 'visitors', 'pages'],
-    ],
+    cards: [[RaceSign, 'week', 'needs', 'website', 'rail', 'recent', 'visitors', 'pages']],
   },
 
   content: {
@@ -379,13 +377,11 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       },
       announcement: {
         cards: { status: ['enabled'], organize: ['startDate', 'endDate', 'style'] },
-        publishAtField: 'startDate',
         endsAtField: 'endDate',
       },
       raceResult: { cards: { status: ['trekker'], organize: ['sourceNote', 'timeSource'] } },
       libraryDocument: {
-        cards: { status: ['publishAt', 'expires'], organize: ['category', 'date'] },
-        publishAtField: 'publishAt',
+        cards: { status: ['expires'], organize: ['category', 'date'] },
         endsAtField: 'expires',
       },
     },

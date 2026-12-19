@@ -8,6 +8,7 @@
 
 import { sanityFetch } from './sanity';
 import { buildNow } from './build-clock';
+import { buildableAddress } from './web-address';
 
 // Common Portable Text + image projection shorthand
 export const IMAGE_PROJECTION = `{
@@ -1064,7 +1065,8 @@ export async function getAllPageSlugs(): Promise<string[]> {
     {},
     [],
   );
-  return list.map((p) => p.slug).filter(Boolean);
+  // One odd address leaves that page out instead of stopping the build (card 245).
+  return list.map((p) => p.slug).filter(buildableAddress);
 }
 
 // Custom pages flagged to appear in the main nav and/or footer. Header.astro

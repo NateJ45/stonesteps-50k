@@ -14,6 +14,7 @@
 // Registered in index.ts, listed under "The Race" in structure.ts.
 
 import { defineType, defineField } from 'sanity';
+import { addressRule } from '../addressRule';
 
 export const athlete = defineType({
   name: 'athlete',
@@ -36,7 +37,7 @@ export const athlete = defineType({
       options: { source: 'name', maxLength: 96 },
       // The import matches on it; a hand edit splits one runner into two.
       readOnly: true,
-      validation: (Rule) => Rule.required(),
+      validation: addressRule(),
     }),
     defineField({
       name: 'city',
