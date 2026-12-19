@@ -1,0 +1,13 @@
+{
+  "race": "structure/this-years-race;race",
+  "distances": "structure/this-years-race;orderable-distance",
+  "raceyear": "structure/this-years-race;race-year",
+  "notices": "structure/announcement",
+  "results": "structure/results-and-records;results;all-results",
+  "runners": "structure/results-and-records;athlete",
+  "pages": "structure/pages;page",
+  "editor": "structure/pages;page;page-course",
+  "distance": "structure/this-years-race;orderable-distance;distance-50k",
+  "quick": "quick-update",
+  "messages": "messages"
+}

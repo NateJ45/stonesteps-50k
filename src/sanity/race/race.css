@@ -1,0 +1,467 @@
+/* Safe to edit by hand
+   =============================================================================
+   race.css: what makes the Studio this race's (docs/agent/studio-design.md)
+   =============================================================================
+   Three things: the race-day sign on Home, the race card and lockup in the menu,
+   and a few touches on the shared frame (the painted trail blaze, cream counts).
+   The shared CSS is drawn by src/sanity/interface and is never edited here; the
+   overrides below say [data-si-shell] so they win without !important.
+
+   One raised object per region: the bib plate and the first job carry the race's
+   hard offset shadow, nothing else does.
+   ============================================================================= */
+
+:root {
+  --rs-forest: #24462d;
+  --rs-cut: #1a3321;
+  --rs-cream: #ffebbb;
+  --rs-soft: #d3c6aa;
+  --rs-gold: #fed89b;
+  --rs-rust: #a83c26;
+  --rs-rust-deep: #8f3323;
+  --rs-bark: #1a1712;
+  --rs-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+/* ---- The menu: a painted trail sign --------------------------------------- */
+[data-si-shell] .ash-rail,
+.ash-nav--drawer {
+  --ash-title: var(--rs-soft);
+  --ash-muted: color-mix(in srgb, var(--rs-cream) 88%, var(--rs-forest));
+  --ash-selected: var(--rs-cut);
+}
+/* The trail blaze: a short gold bar, the way one is painted on a tree. */
+[data-si-shell] .ash-item[aria-current='page'],
+.ash-nav--drawer .ash-item[aria-current='page'] {
+  position: relative;
+  box-shadow: none;
+}
+[data-si-shell] .ash-item[aria-current='page']::before,
+.ash-nav--drawer .ash-item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: calc(50% - 8px);
+  width: 4px;
+  height: 16px;
+  background: var(--rs-gold);
+}
+[data-si-shell] .ash-group__title,
+.ash-nav--drawer .ash-group__title {
+  font-family: var(--rs-mono);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+/* Counts are cream plates: rust on forest is only 1.7 to 1. */
+[data-si-shell] .ash-badge--alert,
+.ash-nav--drawer .ash-badge--alert,
+[data-si-shell] .ash-item[aria-current='page'] .ash-badge,
+.ash-nav--drawer .ash-item[aria-current='page'] .ash-badge {
+  border-radius: 4px;
+  background: var(--rs-cream);
+  color: var(--rs-bark);
+}
+
+.rs-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 10px;
+  color: var(--rs-cream);
+}
+.rs-lockup > span {
+  display: grid;
+}
+.rs-lockup__name {
+  padding-bottom: 4px;
+  font-family: var(--si-display);
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rs-lockup__sub {
+  font-family: var(--rs-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--rs-gold);
+  white-space: nowrap;
+}
+
+.rs-card {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--rs-cream) 24%, transparent);
+  border-radius: 6px;
+  background: var(--rs-cut);
+  color: var(--rs-cream);
+  font: 12px/1.45 var(--rs-mono);
+  text-decoration: none;
+}
+.rs-card:hover {
+  border-color: var(--rs-gold);
+}
+.rs-card:focus-visible {
+  outline: 2px solid var(--rs-gold);
+  outline-offset: 2px;
+}
+.rs-card__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+.rs-card b {
+  color: var(--rs-gold);
+  font-weight: 600;
+}
+.rs-card__notice {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--si-body);
+  font-size: 13px;
+}
+
+/* ---- The race-day sign ----------------------------------------------------- */
+.rs-sign {
+  /* First on a phone and full width on a desk, whatever the grid does. */
+  order: -1 !important;
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--si-r-md);
+  /* The contours at a third of their strength: they are ground, and words sit on them. */
+  background:
+    linear-gradient(rgb(36 70 45 / 68%), rgb(36 70 45 / 68%)),
+    var(--rs-forest) url('/studio-art/topo-tile.svg') center / 420px;
+  color: var(--rs-cream);
+  font-family: var(--si-body);
+}
+.rs-sign a:focus-visible {
+  outline: 3px solid var(--rs-gold);
+  outline-offset: 3px;
+}
+.rs-sign__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 28px 32px 8px;
+}
+.rs-sign__words {
+  min-width: 0;
+}
+.rs-sign p {
+  margin: 0;
+}
+.rs-sign__eyebrow {
+  font: 600 13px/1.4 var(--rs-mono);
+  color: var(--rs-gold);
+}
+.rs-sign__big {
+  margin: 6px 0 8px;
+  font-family: var(--si-display);
+  font-size: clamp(38px, 6.2cqi, 76px);
+  font-weight: 400;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.rs-sign__next {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* The bib: cream stock, four pin holes, the race's hard shadow. */
+.rs-bib {
+  flex: none;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 176px;
+  padding: 16px 26px 14px;
+  border-radius: 8px;
+  background: var(--rs-cream);
+  box-shadow: 4px 5px 0 var(--rs-bark);
+  color: var(--rs-bark);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.rs-bib:hover {
+  transform: translate(-1px, -2px);
+}
+.rs-bib__pins {
+  --pin: radial-gradient(circle, var(--rs-forest) 3px, transparent 3.5px);
+  position: absolute;
+  inset: 7px;
+  background:
+    var(--pin) 0 0 / 8px 8px no-repeat,
+    var(--pin) 100% 0 / 8px 8px no-repeat,
+    var(--pin) 0 100% / 8px 8px no-repeat,
+    var(--pin) 100% 100% / 8px 8px no-repeat;
+}
+.rs-bib__top {
+  font: 600 12px/1.4 var(--rs-mono);
+}
+.rs-bib__date {
+  font-family: var(--si-display);
+  font-size: 46px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.rs-bib__foot {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--rs-rust-deep);
+}
+.rs-sign[data-phase='after'] .rs-bib__foot {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The mile posts. */
+.rs-posts {
+  position: relative;
+  display: flex;
+  margin: 18px 32px 0;
+  padding: 0;
+  list-style: none;
+}
+.rs-posts li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  padding: 24px 10px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.rs-posts li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 16px;
+  right: 0;
+  border-top: 2px dashed color-mix(in srgb, var(--rs-cream) 45%, transparent);
+}
+.rs-posts li[data-state='passed']::before {
+  border-top: 2px solid var(--rs-gold);
+}
+.rs-posts__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--rs-cream);
+  border-radius: 50%;
+  background: var(--rs-forest);
+}
+[data-state='passed'] > .rs-posts__dot {
+  border-color: var(--rs-gold);
+  background: var(--rs-gold);
+}
+[data-state='next'] > .rs-posts__dot {
+  top: -3px;
+  left: 0;
+  width: 14px;
+  height: 22px;
+  border-color: var(--rs-cream);
+  border-radius: 2px;
+  background: var(--rs-rust);
+}
+[data-state='unset'] > .rs-posts__dot {
+  border-style: dashed;
+}
+.rs-posts__label {
+  font-weight: 600;
+}
+.rs-posts__when {
+  font: 12.5px/1.4 var(--rs-mono);
+  color: var(--rs-soft);
+}
+[data-state='next'] > .rs-posts__when {
+  color: var(--rs-gold);
+}
+
+/* The 50K's own elevation, seven loops out of The Oval. */
+.rs-strip {
+  height: 76px;
+  margin-top: 14px;
+  background: url('/studio-banner/course-profile.svg') bottom center / 100% 100% no-repeat;
+}
+
+/* The season's jobs, on the ground under the sign. */
+.rs-jobs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 32px 20px;
+  background: var(--rs-cut);
+}
+.rs-job {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--rs-cream) 34%, transparent);
+  border-radius: 6px;
+  color: var(--rs-cream);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.rs-job svg {
+  flex: none;
+  font-size: 22px;
+  color: var(--rs-gold);
+}
+.rs-job:hover {
+  border-color: var(--rs-gold);
+  background: var(--rs-forest);
+}
+/* The lean of the race's sign plate, on this one button only. */
+.rs-job--first {
+  position: relative;
+  z-index: 0;
+  border-color: transparent;
+}
+.rs-job--first::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 5px;
+  background: var(--rs-rust);
+  box-shadow: 3px 4px 0 var(--rs-bark);
+  transform: skewX(-7deg);
+}
+.rs-job--first:hover {
+  border-color: transparent;
+  background: none;
+}
+.rs-job--first:hover::before {
+  background: var(--rs-rust-deep);
+}
+
+.rs-sign__facts {
+  padding: 0 32px 22px;
+  background: var(--rs-cut);
+}
+.rs-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--rs-cream) 24%, transparent);
+}
+.rs-facts dt {
+  font: 600 12px/1.5 var(--rs-mono);
+  color: var(--rs-gold);
+}
+.rs-facts dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.rs-facts a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--rs-cream) 45%, transparent);
+}
+.rs-hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Loading keeps the height it will have, so nothing under it jumps. */
+.rs-sign[data-loading] .rs-sign__top {
+  min-height: 118px;
+}
+.rs-sign[data-loading] .rs-strip {
+  margin-top: 76px;
+}
+
+@container (max-width: 900px) {
+  .rs-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rs-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* A phone: the mile posts become the one sentence above them. */
+@container (max-width: 640px) {
+  .rs-posts {
+    display: none;
+  }
+  .rs-sign__top {
+    padding: 20px 18px 4px;
+    gap: 16px;
+  }
+  .rs-bib {
+    min-width: 0;
+    padding: 14px 18px 12px;
+  }
+  .rs-bib__date {
+    font-size: 32px;
+  }
+  .rs-strip {
+    height: 48px;
+    margin-top: 10px;
+    background-image: url('/studio-banner/course-profile-phone.svg');
+  }
+  .rs-jobs {
+    gap: 10px;
+    padding: 14px 18px 18px;
+  }
+  .rs-sign__facts {
+    padding: 0 18px 18px;
+  }
+  .rs-sign[data-loading] .rs-strip {
+    margin-top: 10px;
+  }
+}
+@container (max-width: 420px) {
+  .rs-sign__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rs-jobs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-bib {
+    transition: none;
+  }
+  .rs-bib:hover {
+    transform: none;
+  }
+}
+
+/* ---- Home's cards under the sign ------------------------------------------- */
+/* The checklist and "Needs you" are lists of sentences: two columns wide where there are three. */
+@container (min-width: 1060px) {
+  .ahm-cols[data-arrangement='board'] .ahm-col > [data-tour='home-this-week'],
+  .ahm-cols[data-arrangement='board'] .ahm-col > .ahm-needs {
+    grid-column: span 2;
+  }
+}

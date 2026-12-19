@@ -26,7 +26,7 @@ export const TOURS: TourDef[] = [
         title: 'This is Home',
         short: 'Home',
         meaning: 'home',
-        body: 'The Studio opens here every time. It shows what needs doing for the race, and whether your last change is on the website yet.',
+        body: 'The Studio opens here every time. The green sign says how far off race day is and puts this season’s jobs first.',
       },
       {
         anchor: 'home-this-week',
@@ -36,21 +36,21 @@ export const TOURS: TourDef[] = [
         body: 'It ticks itself as things get done, and race-week jobs only appear in race week. All ticked means there is nothing to do.',
       },
       {
-        anchor: 'tool:quick-update',
+        anchor: 'tool-quick-update',
         title: 'Quick update',
         short: 'Quick update',
         meaning: 'notice',
         body: 'The jobs you do from your phone, laid out for the time of year: a race-week notice, a change on race morning, the results, a sponsor.',
       },
       {
-        anchor: 'tool:structure',
+        anchor: 'tool-structure',
         title: 'Content',
         short: 'Content',
         meaning: 'content',
-        body: 'Everything else. This year’s race holds the date, the distances, the schedule and the sponsors. Pages holds the pages.',
+        body: 'Every list on the website, one card each. The race’s own lists have rows of their own above it, so most days you will not need this.',
       },
       {
-        anchor: 'tool:presentation',
+        anchor: 'tool-presentation',
         title: 'Live preview',
         short: 'Preview',
         meaning: 'preview',
@@ -79,21 +79,21 @@ export const TOURS: TourDef[] = [
         body: 'The race director’s starting point. Checklist, live status and the jobs by season.',
       },
       {
-        anchor: 'tool:checkup',
+        anchor: 'tool-checkup',
         title: 'Checkup',
         short: 'Checkup',
         meaning: 'checkup',
         body: 'The race rules (date, prices, records, trekkers) and the generic ones, each with a link to the fix.',
       },
       {
-        anchor: 'tool:media',
+        anchor: 'tool-media',
         title: 'Media',
         short: 'Media',
         meaning: 'image',
         body: 'Every uploaded image. Not in the race director’s view, so nobody deletes a picture a page still uses.',
       },
       {
-        anchor: 'tool:structure',
+        anchor: 'tool-structure',
         title: 'Hidden panes',
         short: 'Content',
         meaning: 'content',
@@ -155,11 +155,11 @@ export const TOURS: TourDef[] = [
     title: 'Editing and publishing',
     steps: [
       {
-        anchor: 'tool:structure',
+        anchor: 'tool-structure',
         title: 'Open anything to change it',
         short: 'Open',
         meaning: 'content',
-        body: 'Pick a page or a list in Content. Every change saves itself as you type, privately. Nobody sees it yet.',
+        body: 'Pick a list in the menu, or open Content to see them all. Every change saves itself as you type, privately. Nobody sees it yet.',
       },
       {
         goTo: { doc: 'race', type: 'race' },
@@ -229,6 +229,18 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'A new desk for the race',
+    items: [
+      'Everything is in the green menu on the left: this year’s race, the results, the website. On a phone, tap the menu button.',
+      'Home opens on the race year: how long to race day, what comes next, and the four jobs for the season.',
+      'Race notices, pages and downloads are tables now. You can search them and see which notices are showing.',
+      'When you open something, Publish is at the top, with a short list of what is still missing.',
+      'Press Ctrl and K (Command and K on a Mac) to jump to anything by name.',
+    ],
+    tour: 'first-visit',
+  },
   {
     date: '2026-10-19',
     title: 'Quick update follows the race year',

@@ -45,6 +45,8 @@ import './src/sanity/studioFonts.css';
 // The race's own art on the kit's surfaces: the banner's display type with the
 // rust echo, the blaze eyebrow, the stamp and the plate buttons (card 128 round).
 import './src/sanity/studioArt.css';
+// The race-day sign, the menu's card and the trail-sign touches (card 241).
+import './src/sanity/race/race.css';
 import brand from './brand/brand.config.json';
 import { CharacterCountInput } from './src/sanity/components/CharacterCountInput';
 import { documentBadges } from './src/sanity/components/documentBadges';
@@ -60,7 +62,12 @@ import { CheckPageAction } from './src/sanity/actions/checkPage';
 import { UndoAction, RedoAction, undoRedoShortcuts } from './src/sanity/components/UndoRedo';
 import { PAGE_BUILDER_TYPES } from './src/sanity/pageBuilderConfig';
 import { ncsStudioKit } from './src/sanity/kit';
-import { kitConfig } from './src/sanity/kit.config';
+import { kitConfig as siteKit } from './src/sanity/kit.config';
+// The interface around all of it: side menu, Home, tables, focused editor (card 241). This
+// site's choices are in studioInterface.config.ts.
+import { studioInterface } from './src/sanity/interface';
+import { archivePageActionWithPublish } from './src/sanity/interface/editor/archiveAction';
+import { studioInterfaceConfig } from './src/sanity/studioInterface.config';
 import { ncsWorkflowTools } from './src/sanity/workflow';
 import { brandIcons, typeIcon, withBrandPreviews } from './src/sanity/brandIcons';
 
@@ -83,8 +90,40 @@ const DISPLAY_STACK = '"Staatliches", "Arial Narrow", system-ui, sans-serif';
 const BODY_STACK = '"Archivo Variable", system-ui, -apple-system, sans-serif';
 const STUDIO_FONTS = { display: DISPLAY_STACK, body: BODY_STACK };
 
-const studioTheme = buildStudioTheme(STUDIO_FONTS);
 seedLightScheme();
+
+// Singleton document types - one instance each, not duplicable.
+const SINGLETON_TYPES = new Set<string>([
+  'race',
+  'siteSettings',
+  'businessInfo',
+  'homePage',
+  'aboutPage',
+  'processPage',
+  'servicesPage',
+  'faqPage',
+  'contactPage',
+  'journalPage',
+  'notFoundPage',
+  'privacyPage',
+  'studioGuide',
+  'studioNotes',
+  'studioPlaybook',
+]);
+
+// The Studio's interface (card 241, docs/agent/studio-interface.md). Each `studio.*` below goes
+// in one place, and every one is what it was before when the interface is switched off
+// (`enabled: false` in studioInterface.config.ts, or ?studio-look=off on localhost).
+const studio = studioInterface(studioInterfaceConfig, {
+  kit: siteKit,
+  desk: deskStructure,
+  theme: buildStudioTheme(STUDIO_FONTS),
+  singletons: SINGLETON_TYPES,
+  navbar: StudioWordmarkNavbar,
+  navigator: PreviewNavigator,
+  archive: { from: archivePageAction, to: archivePageActionWithPublish },
+});
+const kitConfig = studio.kit;
 
 // The Studio tab's title and icons come from the site's own /studio page
 // (src/pages/studio/index.astro, card 120).
@@ -108,10 +147,10 @@ export default defineConfig({
   // The line under the name on the sign-in card (card 120).
   subtitle: wording.subtitle,
   // The race's words on Sanity's screens: signed-out notice, user menu.
-  i18n: { bundles: wording.bundles },
-  // The wordmark beside the icon. At the ROOT on purpose: the root's middleware
-  // sits innermost, right around Sanity's bar (see StudioLook.tsx).
-  studio: { components: { navbar: StudioWordmarkNavbar } },
+  i18n: { bundles: [...wording.bundles, ...studio.bundles] },
+  // The top bar (and, with the interface off, the wordmark beside the icon). At the ROOT on
+  // purpose: the root's middleware sits innermost, right around Sanity's bar (StudioLook.tsx).
+  studio: { components: { navbar: studio.navbar } },
 
   // Always sign in by token, never by cookie. The kit's /api/studio/* routes
   // (Messages, Visitors, Earlier versions, deploy status) are sent the session
@@ -124,7 +163,7 @@ export default defineConfig({
     envVal('SANITY_STUDIO_PROJECT_ID', 'PUBLIC_SANITY_PROJECT_ID') || 'placeholder-project-id',
   dataset: envVal('SANITY_STUDIO_DATASET', 'PUBLIC_SANITY_DATASET') || 'production',
 
-  theme: studioTheme,
+  theme: studio.theme,
 
   // RELEASES OFF. Sanity 6 ships a Releases tool in the top bar for bundling
   // document changes into a scheduled publish. This site has one editor and a
@@ -136,6 +175,9 @@ export default defineConfig({
   // Free plan the tool only opens an upgrade page. The race schedules a page
   // with its own Publish at date (publish-due, card 114), so nothing is lost.
   scheduledDrafts: { enabled: false },
+  // TASKS OFF (card 241): one editor, so nobody to assign one to. Comments stay ON: OPERATIONS.md
+  // tells people to leave a note on a field with them.
+  tasks: { enabled: false },
 
   // Global form customization. Registering the character-count input once here
   // applies it to every capped text field across all schemas. The component
@@ -149,8 +191,10 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      structure: deskStructure,
+      structure: studio.structure,
     }),
+    // The focused editor: before presentationTool, so the preview's form gets it too.
+    ...studio.editorPlugins,
     // Click-to-edit live preview against the Studio-only /preview/* routes
     // (never the real public pages: see src/sanity/resolve.ts and the site's
     // src/pages/preview/). previewMode only sets `enable`, because `disable` is
@@ -167,15 +211,8 @@ export default defineConfig({
         initial: '/preview',
         previewMode: { enable: '/api/draft-mode/enable/' },
       },
-      // The Squarespace-style page list beside the preview: click a page, the
-      // preview jumps there and the edit panel follows.
-      components: {
-        unstable_navigator: {
-          component: PreviewNavigator,
-          minWidth: 160,
-          maxWidth: 280,
-        },
-      },
+      // The page list and outline beside the preview, and the preview's own bar.
+      components: studio.preview,
     }),
     // Unsplash plugin - adds an "Unsplash" tab to every image picker. The
     // package's correct registration is via the plugins array (not
@@ -200,21 +237,25 @@ export default defineConfig({
     // Before the kit, so the kit's tool order and staff view place "messages".
     // The types whose own page /preview renders.
     ncsWorkflowTools({ shareTypes: ['homePage', 'page'] }),
+    // "Ready to publish", the desk's focus and the section editor (card 241).
+    ...studio.beforeKit,
     // The Studio kit (src/sanity/kit/, settings in src/sanity/kit.config.ts):
     // Home, Quick update, Site Guide and Checkup tools, plain tool names, the
     // staff view, Trash instead of Delete, the note after Publish and the
-    // first-run tour. KEEP IT LAST but for brandIcons: its tools reducer has to
+    // first-run tour. KEEP IT LAST but for the two below: its tools reducer has to
     // see every other plugin's tools. See docs/agent/studio-kit.md.
     ncsStudioKit(kitConfig),
     // Icons by meaning on every tool, and on plugin-registered types (card 119,
     // src/sanity/brandIcons.tsx). After the kit so its tools get icons too.
     brandIcons(),
+    // The frame itself: LAST, because it has to see every tool (card 241).
+    ...studio.last,
   ],
 
   schema: {
     // Portable Text styles drawn in the race's fonts (StudioLook.tsx, card 116).
     // Every document type gets its icon and a picture in list rows (card 119).
-    types: withBrandPreviews(withEditorTypography(schemaTypes, STUDIO_FONTS)),
+    types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, STUDIO_FONTS))),
     // Page templates (the authoring kit, PORTS.md card 109): the starting
     // points offered when the race director makes a new page (race week, a
     // volunteer call, the recap, the sponsor thank-you and more). The list is
@@ -239,6 +280,8 @@ export default defineConfig({
   // Singleton enforcement: hide these from the global "+" create menu so editors
   // can't make duplicates. Reusable content types stay available.
   document: {
+    // "Ready to publish" heads the panel beside Publish (card 241).
+    inspectors: (prev) => studio.inspectors(prev),
     // Custom at-a-glance status badges (Featured / Needs a photo / Add SEO)
     // rendered next to the publish status. Keep Sanity's built-in badges and
     // append ours.
@@ -295,32 +338,13 @@ export default defineConfig({
         ? [SaveSectionPresetAction, CheckPageAction, UndoAction, RedoAction]
         : [];
 
-      return [
+      return studio.actions([
         ...base,
         duplicatePageAction,
         archivePageAction,
         ...pageHelpers,
         shareDraftLinkAction,
-      ];
+      ]);
     },
   },
 });
-
-// Singleton document types - one instance each, not duplicable.
-const SINGLETON_TYPES = new Set<string>([
-  'race',
-  'siteSettings',
-  'businessInfo',
-  'homePage',
-  'aboutPage',
-  'processPage',
-  'servicesPage',
-  'faqPage',
-  'contactPage',
-  'journalPage',
-  'notFoundPage',
-  'privacyPage',
-  'studioGuide',
-  'studioNotes',
-  'studioPlaybook',
-]);
