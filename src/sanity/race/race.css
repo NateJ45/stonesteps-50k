@@ -296,8 +296,9 @@
 
 /* The 50K's own elevation, seven loops out of The Oval. */
 .rs-strip {
-  height: 76px;
-  margin-top: 14px;
+  /* The drawing's own shape, so it runs edge to edge and is never cropped. */
+  aspect-ratio: 1200 / 92;
+  margin-top: 8px;
   background: url('/studio-banner/course-profile.svg') bottom center / 100% 100% no-repeat;
 }
 
@@ -332,6 +333,10 @@
 .rs-job:hover {
   border-color: var(--rs-gold);
   background: var(--rs-forest);
+}
+/* Holds the buttons' place while the race loads. */
+.rs-job--wait {
+  opacity: 0.5;
 }
 /* The lean of the race's sign plate, on this one button only. */
 .rs-job--first {
@@ -424,7 +429,7 @@
     font-size: 32px;
   }
   .rs-strip {
-    height: 48px;
+    aspect-ratio: 390 / 64;
     margin-top: 10px;
     background-image: url('/studio-banner/course-profile-phone.svg');
   }
@@ -458,10 +463,51 @@
 }
 
 /* ---- Home's cards under the sign ------------------------------------------- */
-/* The checklist and "Needs you" are lists of sentences: two columns wide where there are three. */
+/* One warm plate per screen: the race's first job. This button stays quiet. */
+.ahm-act.ahm-act--main {
+  background: var(--si-card);
+  border-color: var(--si-rule);
+  color: var(--si-ink);
+}
+.ahm-act.ahm-act--main svg {
+  color: var(--si-accent);
+}
+.ahm-act.ahm-act--main:hover {
+  background: var(--si-ground);
+  border-color: var(--si-accent);
+  color: var(--si-ink);
+}
+/* The checklist and "Needs you" are lists of sentences, so two columns wide where there are three. */
 @container (min-width: 1060px) {
-  .ahm-cols[data-arrangement='board'] .ahm-col > [data-tour='home-this-week'],
-  .ahm-cols[data-arrangement='board'] .ahm-col > .ahm-needs {
+  .ahm-cols[data-arrangement='board'] .ahm-col {
+    grid-auto-flow: row dense;
+  }
+  .ahm-cols[data-arrangement='board'] .ahm-col > :has(> [data-tour='home-this-week']),
+  .ahm-cols[data-arrangement='board'] .ahm-col > .ahm-needs,
+  .ahm-cols[data-arrangement='board'] .ahm-col > .ahm-recent {
     grid-column: span 2;
   }
+  .ahm-cols[data-arrangement='board'] .ahm-col > :has(> [data-tour='home-videos']) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Sanity's own lists and forms, in the race's colors ---------------------- */
+/* Help text under a field: the race's brown, not Sanity's slate blue. */
+[data-si-shell] [data-ui='fieldHeaderContentBox'] [data-ui='Text']:not(label) {
+  color: var(--si-muted);
+}
+/* The open row in a list: forest in both schemes. Rust is for the thing to press. */
+[data-si-shell] [data-testid='structure-tool-list-pane'] a[data-ui='PreviewCard'][data-selected],
+[data-si-shell] [data-testid='structure-tool-list-pane'] a[data-ui='PreviewCard'][data-pressed] {
+  --card-bg-color: var(--rs-forest) !important;
+  --card-fg-color: var(--rs-cream) !important;
+  --card-muted-fg-color: var(--rs-soft) !important;
+  --card-icon-color: var(--rs-cream) !important;
+  background-color: var(--rs-forest) !important;
+  color: var(--rs-cream) !important;
+}
+/* Card titles on bark are cream like the rest; the kit's dark heading is a salmon. */
+:root[data-si-scheme='dark'] .ncs-ui {
+  --ui-heading: var(--rs-cream) !important;
 }

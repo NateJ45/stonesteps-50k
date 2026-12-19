@@ -193,7 +193,11 @@ export function RaceSign() {
       <div className="rs-strip" aria-hidden />
 
       <nav className="rs-jobs" aria-label="This season's jobs">
-        {raceJobs(moment).map((id, i) => {
+        {/* No jobs until the race has loaded: the wrong season's would be worse than none. */}
+        {!ready && !failed
+          ? [0, 1, 2, 3].map((i) => <span key={i} className="rs-job rs-job--wait" aria-hidden />)
+          : null}
+        {(ready || failed ? raceJobs(moment) : []).map((id, i) => {
           const job = JOBS[id];
           const inForm = kitConfig.quickUpdate?.some(
             (f) => f.id === job.form && inSeason(f.when, new Date(now)),
