@@ -1019,8 +1019,8 @@ guides.push(
         kind: 'steps',
         items: [
           'Open the page (the home page, usually) and scroll to its sections.',
-          'Click `Insert a saved section` under the list.',
-          'Pick one and click `Add a copy`. It goes at the bottom of the page; drag it where you want it.',
+          'Click `Add a section` under the list, or `Add a section here` between two sections to put it there.',
+          'Choose `Saved sections`, pick one and click `Add a copy`.',
           'Replace the "Example:" lines and publish.',
         ],
       },
@@ -1041,7 +1041,7 @@ guides.push(
       },
       {
         kind: 'p',
-        text: '_The `+ Add item` menu opens on pictures of every kind of section. Type in its search box to find one by name, or switch it to a plain list with the buttons at the top._',
+        text: '_`Add a section` opens on pictures of every kind of section, starting with the ones that suit the page. Type in its search box to find one, or pick a group._',
       },
       { kind: 'seealso', items: ['Keep a section the same on every page'] },
     ],
@@ -1063,7 +1063,7 @@ guides.push(
         kind: 'steps',
         items: [
           'Fill in the saved section and publish it first: a synced section only shows a published one.',
-          'Open a page and click `Insert a saved section` under its sections.',
+          'Open a page, click `Add a section` under its sections and choose `Saved sections`.',
           'Pick the saved section and click `Add synced`.',
           'In the sections list it shows as **Synced:** and the saved section name.',
         ],
