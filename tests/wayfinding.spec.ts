@@ -20,6 +20,22 @@ const barShown = (page: Page) =>
   });
 
 test.describe('wayfinding', () => {
+  // The phone plate once stayed on at desktop widths, behind the logo.
+  test('header: the compact Register plate shows on phones only', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    const plate = page.locator('header .btn-plate--xs');
+    for (const [width, shown] of [
+      [320, false],
+      [375, true],
+      [1023, true],
+      [1024, false],
+      [1440, false],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(plate, `at ${width}px`).toBeVisible({ visible: shown });
+    }
+  });
+
   test('action bar: shows past the heading on a phone, gives way to the footer', async ({
     page,
   }) => {
