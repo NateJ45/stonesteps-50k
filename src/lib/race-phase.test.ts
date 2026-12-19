@@ -64,6 +64,9 @@ test('mile posts while building up: price steps fall the day after a tier ends',
     ],
   );
   assert.equal(nextPostLine(posts), 'Next: price goes up, Oct 1.');
+  // On the day itself "Next: race day" would be silly.
+  const day = [{ id: 'day', label: 'Race day', when: 'Oct 24', state: 'next' as const }];
+  assert.match(nextPostLine(day, true), /^What runners see right now/);
 });
 
 test('mile posts after the race: the next date is the post to reach, never a guess', () => {

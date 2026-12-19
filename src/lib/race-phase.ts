@@ -144,9 +144,12 @@ export function milePosts({ moment, latestResultYear, tiers, today }: MilePostIn
 }
 
 /** The whole line in one sentence, for a phone: "Next: price goes up, Feb 1." */
-export function nextPostLine(posts: MilePost[]): string {
+export function nextPostLine(posts: MilePost[], raceDay = false): string {
   const next = posts.find((p) => p.state === 'next');
   if (!next) return '';
+  if (next.id === 'day' && posts.every((p) => p === next || p.state === 'passed') && raceDay) {
+    return 'What runners see right now is at the bottom of this sign.';
+  }
   if (next.id === 'results') {
     const year =
       next.label.match(/\d{4}/)?.[0] ?? posts.find((p) => p.id === 'raced')?.label.slice(0, 4);

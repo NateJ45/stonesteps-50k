@@ -154,7 +154,7 @@ export function RaceSign() {
             {failed
               ? 'Everything in the menu still works. Reload the page to try again.'
               : ready
-                ? nextPostLine(posts)
+                ? nextPostLine(posts, phase === 'day')
                 : '\u00a0'}
           </p>
         </div>
