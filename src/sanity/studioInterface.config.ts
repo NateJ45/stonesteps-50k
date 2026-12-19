@@ -231,18 +231,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     greeting: 'plain',
     actions: [{ title: 'All quick updates', target: { tool: 'quick-update' }, icon: BoltGlyph }],
     cards: [
-      [
-        RaceSign,
-        'week',
-        'needs',
-        'website',
-        'rail',
-        'coming',
-        'recent',
-        'visitors',
-        'videos',
-        'pages',
-      ],
+      [RaceSign, 'week', 'needs', 'website', 'rail', 'coming', 'recent', 'visitors', 'pages'],
     ],
   },
 

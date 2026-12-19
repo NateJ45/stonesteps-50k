@@ -485,8 +485,7 @@
     grid-auto-flow: row dense;
   }
   .ahm-cols[data-arrangement='board'] .ahm-col > :has(> [data-tour='home-this-week']),
-  .ahm-cols[data-arrangement='board'] .ahm-col > .ahm-needs,
-  .ahm-cols[data-arrangement='board'] .ahm-col > :has(> [data-tour='home-videos']) {
+  .ahm-cols[data-arrangement='board'] .ahm-col > .ahm-needs {
     grid-column: 1 / -1;
   }
 }

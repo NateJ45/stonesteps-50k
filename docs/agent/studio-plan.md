@@ -3,7 +3,7 @@
 Written 2026-10-19 (studio-complete). The map from the race director's real jobs to the Studio surface that serves
 each one. When a job changes, change this file, then the surface, then its guide. Settings live in
 `src/sanity/kit.config.ts`; the guides in `src/sanity/guides/content.ts`; the pictures in `src/sanity/guides/shots.ts`;
-the tours, welcome and What's new in `src/sanity/studio-tours.ts`; the video scripts in `docs/agent/studio-videos.md`.
+the tours, welcome and What's new in `src/sanity/studio-tours.ts`.
 
 ## Who edits
 
