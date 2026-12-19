@@ -14,7 +14,6 @@
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
 import { site } from '../data/site';
 import { BRAND_ICON_ART } from './brandIconArt';
-import { PAGE_TEMPLATES } from './pageTemplates';
 import { Lockup } from './race/Lockup';
 import { RaceDayCard } from './race/RaceDayCard';
 import { RaceSign } from './race/RaceSign';
@@ -52,13 +51,6 @@ const STARTED = '(!defined(startDate) || dateTime(startDate) <= dateTime(now()))
 const NOT_ENDED = '(!defined(endDate) || dateTime(endDate) >= dateTime(now()))';
 
 const IMPORTED = 'They come in from RunSignUp by themselves.';
-
-/** "Race week: what to know" is "Page: Race week" in the New menu. */
-const pageStarts = PAGE_TEMPLATES.map((t) => ({
-  title: `Page: ${t.title.split(':')[0]}`,
-  to: { create: 'page', template: t.id },
-  icon: PageGlyph,
-}));
 
 export const studioInterfaceConfig: StudioInterfaceConfig = {
   timeZone: site.timeZone,
@@ -262,7 +254,8 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       { type: 'announcement', title: 'Race notice' },
       { type: 'sponsor', title: 'Sponsor' },
       { type: 'libraryDocument', title: 'Download' },
-      ...pageStarts,
+      // Asks which of the race's page starts to begin from (pageTemplates.ts).
+      { type: 'page', title: 'Page' },
     ],
     overview: [
       'distance',
@@ -329,7 +322,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         noun: 'pages',
         newLabel: 'New page',
         explain:
-          'The course, the records, contact, and any page you add. New, at the top, has ready-made starts.',
+          'The course, the records, contact, and any page you add. A new one can start from a ready-made one.',
       },
       libraryDocument: {
         title: 'Downloads',

@@ -16,11 +16,15 @@ sequence).
 
 ## In progress
 
-### 1y. The new Studio interface (2026-12-18)
+### 1y. The new Studio interface: what is left (2026-12-19)
 
-Designed in `docs/agent/studio-design.md`, not built. It waits on the shared Studio code landing in
-`ncs-astro-sanity-starter`; then copy those files in, fill in this site's config to match the design, and update the
-tours, guides and `docs/agent/studio-kit.md` references in the same PR.
+Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left over:
+
+- The guide pictures and the two clips on Home still show the old top bar. Retake them with `tools/guide-shots` and
+  `tools/tutorial-videos`, which need a signed-in Studio.
+- The menu's mark is the stone steps from the favicon. The race's new logo goes in `src/sanity/race/Lockup.tsx` when it
+  arrives.
+- Visitor numbers on Home stay off until the Worker has its Cloudflare keys.
 
 ---
 

@@ -511,3 +511,7 @@
 :root[data-si-scheme='dark'] .ncs-ui {
   --ui-heading: var(--rs-cream) !important;
 }
+/* The Results row opens a list of years, which the menu counts as 0 documents. */
+.ash-item[href*='results-and-records'][href$='results'] .ash-item__time {
+  display: none;
+}

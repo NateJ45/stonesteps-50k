@@ -1,7 +1,8 @@
 # The Studio's design: a race director's desk
 
-Written 2026-12-18. **Status: design only, nothing here is built yet.** The shared interface (side menu, Home, tables,
-focused editor) comes from `ncs-astro-sanity-starter`; this file says what Stone Steps puts in it and how it looks.
+Written 2026-12-18, built 2026-12-19 (starter card 241). The shared interface (side menu, Home, tables, focused editor)
+comes from `ncs-astro-sanity-starter`; this file says what Stone Steps puts in it and how it looks. It is built in
+`src/sanity/studioInterface.config.ts` and `src/sanity/race/`. **Section 12 lists what was built differently.**
 Who edits and which job happens when is in `studio-plan.md`; this file does not repeat it. Colors and type come from
 `DESIGN.md` and `brand/brand.config.json`.
 
@@ -357,3 +358,18 @@ In order of need. If the shared version cannot do one, the fallback is what this
 | An extra state (Not confirmed)                                     | The existing "Not confirmed" badge, beside the pill        |
 | Quick actions that open one Quick update form directly             | They open Quick update, where the season's forms are first |
 | Card titles and checklist rules per type in the editor             | The shared card names                                      |
+
+## 12. Built differently from the design
+
+| The design said                                            | What was built, and why                                                                                                              |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| The sign holds the greeting                                | The shared greeting sits above the sign. A site cannot replace it                                                                    |
+| Results and Runners as tables with a Year filter           | Sanity's own lists, results still by year. A shared table reads every row at once, and there are thousands                           |
+| Ordered tables for distances, schedule, features, sponsors | The drag lists, as before. The order matters on the website                                                                          |
+| Built-in pages, records and race days in a table's header  | Built-in pages are there. Records and race days stay in the "Results and records" list, still hidden in the staff view               |
+| Each job opens its own Quick update form                   | Quick update opens on its tiles, so a job goes there only while its form is in season, and to the matching list the rest of the year |
+| Rust as the accent in dark mode                            | Gold. Rust words do not read on bark. The first job on the sign is rust in both                                                      |
+| "All content"                                              | "Content", the name it always had in the guides                                                                                      |
+| A "Not confirmed" pill                                     | The badge that was already there                                                                                                     |
+| The bell shows the website's last update and new messages  | The shared bell's own list                                                                                                           |
+| Comments and tasks                                         | Sanity's Tasks are off. Comments stay on, because `OPERATIONS.md` tells people to leave notes with them                              |
