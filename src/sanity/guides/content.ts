@@ -593,7 +593,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Click `Live preview` in the bar at the top of the Studio.',
+          'Click `Live preview` in the menu.',
           'Pick the page on the left. The real page appears beside it.',
           'Click any words on the page to jump to the box that holds them.',
           'Type. The page updates as you go.',
@@ -1393,7 +1393,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'The Report is for administrators, and it appears in the bar at the top of the Studio only when it has been switched on for the site.',
+        text: 'The Report is for administrators, and it appears in the menu only when it has been switched on for the site.',
       },
       { kind: 'h', text: 'Choosing a period' },
       {
