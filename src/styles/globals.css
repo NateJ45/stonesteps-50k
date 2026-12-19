@@ -3252,7 +3252,11 @@ a:focus-visible > .sign-badge {
    about a third of a 375px row, so the plate drops to the 11px-floor-safe 0.8rem
    and the shadow steps down to --lift-sm. min-height keeps the 44px target
    through the padding rather than through a taller plate. Off below 340px,
-   where the centred logo would collide with it; the action bar covers those. */
+   where the centred logo would collide with it; the action bar covers those.
+   Off from lg too, where the logo takes the left slot and the nav row has its
+   own Register. Both switches live HERE because `.btn-plate` sets display
+   outside any cascade layer, so a Tailwind `lg:hidden` on the link loses to it
+   (it did: the plate sat behind the desktop logo until 2026-12-19). */
 .btn-plate--xs {
   min-height: 44px;
   padding: 0.45rem 0.85rem;
@@ -3260,7 +3264,7 @@ a:focus-visible > .sign-badge {
   letter-spacing: 0.06em;
   box-shadow: var(--lift-ground-sm);
 }
-@media (max-width: 339px) {
+@media (max-width: 339px), (min-width: 64rem) {
   .btn-plate--xs {
     display: none;
   }

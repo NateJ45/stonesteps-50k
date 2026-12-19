@@ -234,13 +234,15 @@ function isGroupActive(items: { href: string }[]) {
         availability pill is (it always is here), so the header's own button
         takes it, as a compact plate. Server-rendered like the desktop nav
         (rule 4). Hidden on the narrowest phones, where the centred logo leaves
-        no room and the phone action bar carries Register instead. */}
+        no room and the phone action bar carries Register instead. The hiding
+        (those phones, and lg up) is in `.btn-plate--xs` in globals.css: a
+        `lg:hidden` here would lose to `.btn-plate`'s unlayered display. */}
     {headerCta.show && !availability && (
       <a
         href={headerCta.href}
         {...externalLinkAttrs(headerCta.href)}
         class:list={[
-          'btn-plate btn-plate--xs absolute top-1/2 left-m -translate-y-1/2 lg:hidden',
+          'btn-plate btn-plate--xs absolute top-1/2 left-m -translate-y-1/2',
           isActive(headerCta.href) && 'btn-plate--is-current',
         ]}
       >
