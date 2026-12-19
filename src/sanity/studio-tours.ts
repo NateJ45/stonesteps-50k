@@ -61,7 +61,7 @@ export const TOURS: TourDef[] = [
         title: 'Help, any time',
         short: 'Help',
         meaning: 'help',
-        body: 'The Site Guide has a page for every job, with pictures and short videos. A "How to" beside a field opens the part that explains it.',
+        body: 'The Site Guide has a page for every job, with pictures. A "How to" beside a field opens the part that explains it.',
       },
     ],
   },

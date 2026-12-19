@@ -74,13 +74,6 @@ export interface Guide {
   lead: string;
   diy: DiyLevel;
   body: GuideBlock[];
-  /**
-   * Optional short clip of the job being done (PORTS.md card 115). Shows under
-   * "Watch how it is done" on Home and in the Site Guide; with no clips anywhere
-   * the row hides itself. A file in public/ ("/guides/<slug>.mp4") or a YouTube
-   * (unlisted is fine) or Vimeo link. Keep clips under two minutes.
-   */
-  video?: string;
 }
 
 export const guides: Guide[] = [
@@ -793,7 +786,6 @@ guides.push(
     icon: 'bolt',
     lead: 'The jobs of the race year, each a few taps on a phone.',
     diy: 'self',
-    video: 'race-week-notice',
     body: [
       {
         kind: 'p',
@@ -1217,7 +1209,6 @@ guides.push(
     icon: 'times',
     lead: 'What runners ask that week, and the button that answers each one.',
     diy: 'self',
-    video: 'urgent-change',
     body: [
       {
         kind: 'p',

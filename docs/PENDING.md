@@ -20,8 +20,9 @@ sequence).
 
 Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left over:
 
-- The guide pictures and the two clips on Home still show the old top bar. Retake them with `tools/guide-shots` and
-  `tools/tutorial-videos`, which need a signed-in Studio.
+- The guides: the clips are gone (2026-12-19); the written guides and their pictures are to be rewritten from
+  `docs/agent/guide-audit.md`, once the starter's wiki layout for guides is in. Pictures are retaken on the test bench
+  (`tools/studio-bench/shoot.mjs`, no sign-in).
 - The menu's mark is the stone steps from the favicon. The race's new logo goes in `src/sanity/race/Lockup.tsx` when it
   arrives.
 - Visitor numbers on Home stay off until the Worker has its Cloudflare keys.
@@ -61,9 +62,8 @@ The eight blocks, the grouped templates and the three new saved sections are bui
 ### 1t. Studio complete, phase B (2026-10-19): race-week pass in, the rest queued
 
 In: tours, welcome and What's new wired from `src/sanity/studio-tours.ts`; Quick update by season with edit, pick and
-link jobs (`docs/agent/studio-plan.md`); the phone Quick update picture cropped to three tiles; the race-week video.
-Left: the other five scripts in `docs/agent/studio-videos.md` (record one at a time under the build lock, with the
-music from `_assets/video-music`, then `checkframes.mjs`); a signed-in check of the tours' anchors and the new Quick
+link jobs (`docs/agent/studio-plan.md`); the phone Quick update picture cropped to three tiles. (The clips were dropped on 2026-12-19.)
+Left: a signed-in check of the tours' anchors and the new Quick
 update tiles; the `datetime` "How to" chip on `raceDate` (kit, starter PENDING 32); recapture the guide pictures as the
 staff view once the race director's id is in `kitConfig.staff`.
 
