@@ -24,8 +24,9 @@
 }
 
 /* ---- The menu: a painted trail sign --------------------------------------- */
+/* The doubled class beats the shared drawer rule, whose titles are too faint on forest. */
 [data-si-shell] .ash-rail,
-.ash-nav--drawer {
+.ash-nav--drawer.ash-nav--drawer {
   --ash-title: var(--rs-soft);
   --ash-muted: color-mix(in srgb, var(--rs-cream) 88%, var(--rs-forest));
   --ash-selected: var(--rs-cut);
