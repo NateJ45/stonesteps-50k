@@ -20,9 +20,9 @@ sequence).
 
 Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left over:
 
-- The guides: the clips are gone (2026-12-19); the written guides and their pictures are to be rewritten from
-  `docs/agent/guide-audit.md`, once the starter's wiki layout for guides is in. Pictures are retaken on the test bench
-  (`tools/studio-bench/shoot.mjs`, no sign-in).
+- The written guides are rewritten as a wiki (`docs/agent/studio-guides.md`). Written from the code and still to be
+  followed signed in, because the test bench never finished loading them: the Race day form, a page's editor, Menus and
+  footer, and Live preview.
 - The menu's mark is the stone steps from the favicon. The race's new logo goes in `src/sanity/race/Lockup.tsx` when it
   arrives.
 - Visitor numbers on Home stay off until the Worker has its Cloudflare keys.

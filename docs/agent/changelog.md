@@ -1,6 +1,8 @@
 # Change history
 
-_2026-12-19: Guide clips removed._ The two recorded clips in the Site Guide showed the old Studio, so the files, their scripts and the script list (`studio-videos.md`) are gone and `GUIDE_VIDEOS` is empty on purpose; the shared player stays until the starter retires it. What is out of date in the written guides and tours, and the new page tree: `docs/agent/guide-audit.md`.
+_2026-12-19: The Site Guide is a wiki, and every guide is rewritten (starter card 242)._ The layout (contents on the left, search, fold-outs, "Something's wrong?") is the starter's; the words are this site's: `src/sanity/guides/content.ts`, one job per page, in eight sections, checked against the Studio's own names by `guide-wording.test.ts`. Old slugs are kept. New pages: finding anything, publishing, course features, fetching the results, sections, downloads, the menus, a change that is not showing, the Trash, redirects, the Checkup, working in a list, the Studio on a phone. The "Start a new race year" links and the tour stops now open the right screen, the Quick update tour says what to do about a job that is out of season, and the pictures were retaken on the test bench. The old video player and scripts are gone with the starter's.
+
+_2026-12-19: Guide clips removed._ The two recorded clips in the Site Guide showed the old Studio, so the files, their scripts and the script list (`studio-videos.md`) are gone and `GUIDE_VIDEOS` is empty on purpose; the shared player stays until the starter retires it.
 
 _2026-12-19: The phone Register plate no longer shows behind the desktop logo._ `lg:hidden` on the link lost to `.btn-plate`, which sets `display` outside any cascade layer. `.btn-plate--xs` now hides itself from 1024px as well as below 340px (`globals.css`); `tests/wayfinding.spec.ts` checks both edges.
 

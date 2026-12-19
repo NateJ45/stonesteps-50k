@@ -52,6 +52,7 @@ Read these on demand. They are NOT auto-loaded, and they are referenced as plain
 | Cross-repo registry                                                                         | `PORTS.md`                                                                               |
 | New-project setup                                                                           | `docs/bootstrap/NEW-PROJECT.md`                                                          |
 | Change history                                                                              | `docs/agent/changelog.md`                                                                |
+| The Site Guide: how to write a guide, the blocks, the wording test                          | `docs/agent/studio-guides.md`                                                            |
 | GA4 events; the Report tool (card 218, `src/config/board.ts`, switch `PUBLIC_BOARD_REPORT`) | `docs/agent/analytics.md`, `docs/agent/studio-kit.md` ("The Report", the starter's text) |
 
 Path-scoped rules (load automatically in `.claude/rules/`): `live-preview.md`, `dependencies-and-deploy.md`, `sanity-schema.md`, `brand-reskin.md`, `baked-assets-and-scripts.md`, `data-scripts.md`, `foundation-files.md`, `ui-verification.md`, `copy-and-voice.md`.
