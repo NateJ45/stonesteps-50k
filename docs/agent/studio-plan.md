@@ -51,11 +51,11 @@ off-season list stays short.
 | Price ladder and caps                                         | Once, registration day | Home quick action, Distances                                | `entry-fees`                                        |
 | Start a new race year                                         | Once, winter           | Content, Start a new race year                              | `yearly-checklist`, `quiet-months`                  |
 | Sponsor logos, order                                          | Build-up               | Content, Sponsors                                           | `sponsors`                                          |
-| Course features and "Not confirmed" markers                   | Build-up               | Content, This year's race                                   | `the-not-confirmed-marker`                          |
+| Course features and "Not confirmed" markers                   | Build-up               | Content, This year's race                                   | `course-features`, `the-not-confirmed-marker`       |
 | Change a photo, a page's words                                | Any                    | Live preview, Content, Pages                                | `edit-a-page`, `change-a-photo`                     |
 | A volunteer page or a race recap                              | Build-up, after        | Pages, page templates                                       | `page-templates`, `ask-for-volunteers`              |
 | Fix a runner's name, remove a runner                          | Rare                   | Content, Runners                                            | `fix-a-runners-name`, `a-runner-asks-to-be-removed` |
-| Undo something from earlier in the week                       | Rare                   | Earlier versions, Trash, ask the helper                     | `undo-earlier`                                      |
+| Undo something from earlier in the week                       | Rare                   | History, Trash, ask the helper                              | `undo-earlier`                                      |
 
 Results are never typed: `scripts/import-results.mjs` brings them in nightly through October and November and weekly
 otherwise, and keeps a trekker tick that was made by hand.
@@ -95,7 +95,7 @@ plain: a short race-week notice always takes the top of the page while it runs.
 - Guide text now uses the fields' real labels (`Race day`, `Which edition is this?`, `Register (RunSignUp)`).
 - "How to" chips (card 134) on the fields that get typed wrong: race day, edition, Register link, fee tiers, entry cap,
   "Confirmed", trekker, a notice's show-from and hide-after, alt text.
-- "Help for this page" lists the new guides on the race, notices, results, schedule and sponsors.
+- "Help for this page" lists the guides that go with each kind of page (`GUIDES_FOR_TYPE`).
 
 ## Bigger ideas (not built)
 

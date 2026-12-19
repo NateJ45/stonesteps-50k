@@ -201,6 +201,8 @@ async function declaredPanes() {
   }
   // A plain document-type list takes the type as its id.
   for (const m of src.matchAll(/documentTypeListItem\('([^']+)'\)/g)) declared.add(m[1]);
+  // The kit's Trash keeps the id 'trash' (src/sanity/kit/trash.tsx, trashListItem).
+  if (/trashListItem\(S,/.test(src)) declared.add('trash');
   // Singletons are named after their document: see singletonWithPreview.
   for (const m of src.matchAll(/singletonWithPreview\(S, '([^']+)'/g)) declared.add(m[1]);
   return declared;

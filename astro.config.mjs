@@ -17,6 +17,7 @@ import {
   prependRedirectLines,
 } from './src/lib/redirects.ts';
 import { dropRedirectsOverLivePages } from './src/lib/redirect-guard.ts';
+import { leaveOutSpacedRedirects } from './src/lib/redirect-spaces.ts';
 import { launchRedirects } from './src/lib/launch-redirects.ts';
 import { fixSanityDedupeAlias } from './src/lib/sanity-dedupe-alias.ts';
 import { studioConfigModule } from './src/lib/studio-route.ts';
@@ -99,8 +100,18 @@ const redirectRead = await cmsQuery(
   }`.replace('$types', JSON.stringify(Object.keys(LIVE_PATH_BY_TYPE))),
   { redirects: [], live: [] },
 );
+// A space in an address breaks its _redirects line, and Cloudflare then refuses
+// the whole upload: leave that one entry out and name it (src/lib/redirect-spaces.ts).
+const { usable: usableRedirects, skipped: spacedRedirects } = leaveOutSpacedRedirects(
+  Array.isArray(redirectRead?.redirects) ? redirectRead.redirects : [],
+);
+if (spacedRedirects.length) {
+  console.warn(
+    `[redirects] skipped ${spacedRedirects.length} redirect(s) with a space in the address: ${spacedRedirects.join(', ')}`,
+  );
+}
 const guarded = dropRedirectsOverLivePages(
-  buildRedirectMap(Array.isArray(redirectRead?.redirects) ? redirectRead.redirects : []),
+  buildRedirectMap(usableRedirects),
   (Array.isArray(redirectRead?.live) ? redirectRead.live : []).map(
     (/** @type {{ _type: string; slug: string }} */ doc) =>
       LIVE_PATH_BY_TYPE[doc._type]?.(doc.slug) ?? null,

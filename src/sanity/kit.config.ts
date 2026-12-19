@@ -26,7 +26,13 @@
 
 import type { KitConfig } from './kit/types';
 import { genericRules } from '../lib/studio-checkup';
-import { guides, GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE } from './guides/content';
+import {
+  guides,
+  GUIDE_CATEGORIES,
+  GUIDE_FOR_FIELD,
+  GUIDES_FOR_TYPE,
+  GUIDES_TO_START,
+} from './guides/content';
 import { makeGuideView } from './components/GuideView';
 import { envVal } from './urls';
 import { boardConfig } from '../config/board';
@@ -551,6 +557,8 @@ export const kitConfig: KitConfig = {
     guides,
     categories: GUIDE_CATEGORIES,
     view: makeGuideView,
+    // "Start here" on the guides home (card 242): the pages to read first, in order.
+    start: GUIDES_TO_START,
     // "Help for this page" (card 110): which guides each document type shows.
     forType: GUIDES_FOR_TYPE,
     // The quiet "How to" chip after a field's description (card 134).
@@ -585,7 +593,7 @@ export const kitConfig: KitConfig = {
         { title: 'Course features', target: { pane: 'this-years-race;orderable-courseFeature' } },
         { title: 'Sponsors', target: { pane: 'this-years-race;orderable-sponsor' } },
         { title: 'Race notices', target: { pane: 'announcement' } },
-        { title: 'Start a new race year', target: { pane: 'race-year' } },
+        { title: 'Start a new race year', target: { pane: 'this-years-race;race-year' } },
       ],
     },
     {
@@ -631,7 +639,7 @@ export const kitConfig: KitConfig = {
     {
       title: 'Start a new race year',
       detail: 'The once-a-year list, with what is already done ticked off.',
-      target: { pane: 'race-year' },
+      target: { pane: 'this-years-race;race-year' },
       icon: CalendarIcon,
     },
   ],
