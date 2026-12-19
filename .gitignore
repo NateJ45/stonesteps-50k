@@ -68,6 +68,8 @@ design/
 # Studio media tools (card 137): locks, scratch frames and the music bed stay out of the repo
 tools/.studio-media.lock/
 tools/tutorial-videos/work/
+# Pictures from tools/studio-bench/shoot.mjs
+.studio-shots/
 tools/tutorial-videos/chk/
 tools/**/*.mp3
 tools/**/*.wav

@@ -545,7 +545,7 @@ export const kitConfig: KitConfig = {
   // Home's Recent edits and Pick up skip the results the nightly import writes
   // (card 129): dozens of identical rows a night that are not Dave's work. The
   // Checkup still checks them.
-  recentIgnoreTypes: ['raceResult'],
+  recentIgnoreTypes: ['raceResult', 'athlete'],
 
   guide: {
     guides,

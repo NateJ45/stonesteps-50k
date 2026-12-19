@@ -166,26 +166,26 @@ export const guides: Guide[] = [
     category: 'Start here',
     title: 'Content and Live preview: two ways in',
     icon: 'arrow',
-    lead: 'The tabs along the top are two doors into the same content. Here is which one to use when.',
+    lead: 'Two rows in the side menu are doors into the same content. Here is which one to use when.',
     diy: 'self',
     body: [
-      { kind: 'h', text: 'The tabs along the top' },
+      { kind: 'h', text: 'The menu down the side' },
       {
         kind: 'p',
-        text: 'Across the very top of the Studio there is a row of words: **Home**, **Quick update**, **Content**, **Live preview**, **Messages**, **Site Guide**, **Checkup** and **Media**. They are not sections of the website. Most are helpers; the two you edit in are **Content** and **Live preview**, and they are two ways of looking at the same thing.',
+        text: 'The green menu on the left has everything in it (on a phone, tap the menu button at the top). **This year’s race** is the part that changes every year: the race day, the prices, the schedule, the sponsors and the notices. **Results** and **The website** are below it. **Upkeep** at the bottom is closed until you click it. Two rows need a word of their own, because they are two ways of looking at the same thing: **Content** and **Live preview**.',
       },
       {
         kind: 'bullets',
         items: [
-          '**Content** is the filing cabinet. Everything the website knows, listed in the menu down the left.',
+          '**Content** is the filing cabinet. Every list the website has, one card each. The rows above it in the menu are the drawers you open most.',
           '**Live preview** is the website itself, with the words switched on so you can click them.',
-          '**Media** is every photograph that has ever been uploaded, in one place.',
+          '**Media**, under Upkeep, is every photograph that has ever been uploaded, in one place.',
         ],
       },
       { kind: 'h', text: 'Content: when you know what you are looking for' },
       {
         kind: 'p',
-        text: 'The menu on the left of Content is a filing cabinet: `This year’s race`, `Results and records`, `Pages`, `Race notices`, `Site setup`. You open a drawer, you open the thing inside it, you edit the boxes, you publish.',
+        text: 'Click the list in the menu, or click `Content` to see all of them. You open a drawer, you open the thing inside it, you edit the boxes, you publish.',
       },
       {
         kind: 'p',
@@ -199,7 +199,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Click `Live preview` at the top.',
+          'Click `Live preview` in the side menu.',
           'Pick a page from the list on the left.',
           'Make sure the `Edit` switch in the toolbar is on. It is on by default.',
           'Click the words on the page you want to change. The boxes for them open on the right.',
@@ -712,11 +712,13 @@ guides.push(
       {
         kind: 'bullets',
         items: [
-          '**The big buttons**: the jobs that come round every year. The race date, the entry fees, a race notice, and the once-a-year list.',
+          '**The green sign**: how long to race day, what comes next in the race year, and four jobs for this season. The date on the bib opens the race itself.',
           '**Race checklist**: the things that should be true whenever a runner looks. Most check themselves when the website can see they are done; the RunSignUp one you check yourself, because the website cannot see inside RunSignUp. Ticks start fresh every Monday.',
           '**Coming up**: pages set to publish by themselves, soonest first, with the time in plain words.',
-          '**Fix-it list**: the things the Checkup found, by name, like a schedule line still marked "Not confirmed" or a picture with no description. `Edit` opens it at the right spot. `See the whole list` opens the Checkup.',
-          '**Visitors**: how many people visited in the last 7 days against the week before, a small chart of the last four weeks, the most-read pages and how people found the website.',
+          '**Needs you**: new messages, changes you have not published yet, and the things the Checkup found, like a picture with no description. Click one to open it at the right spot.',
+          '**Your website**: whether your last change is on the website yet, with a small picture of it.',
+          '**Race results**: when the results last came in from RunSignUp, and a button to fetch them now.',
+          '**Visits**: how many people came in the last 7 days against the week before, and the most-read page.',
           '**Your pages**: every page and list you can change, in groups, one click each. Pages you build yourself are added to it automatically.',
         ],
       },
@@ -742,7 +744,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'Under the top bar there is a thin line that says how the website is doing. It reads the same thing as the **Is it live?** card on Home, so the two always agree.',
+        text: 'Under the top bar there is a thin line that says how the website is doing. It reads the same thing as the **Your website** card on Home, so the two always agree.',
       },
       {
         kind: 'bullets',
@@ -912,7 +914,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'Click `Messages` in the top bar. Every message from the contact form lands here as well as in the race inbox, newest first. Click a name to read it.',
+        text: 'Click `Messages` in the side menu. Every message from the contact form lands here as well as in the race inbox, newest first. Click a name to read it.',
       },
       {
         kind: 'bullets',

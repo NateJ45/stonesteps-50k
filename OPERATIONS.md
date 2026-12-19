@@ -189,13 +189,18 @@ repo variable, and skips with a warning if either goes missing. By hand:
 
 ### The Studio kit (PORTS.md cards 106 to 120)
 
-The Studio is the race's own admin: Home (the race checklist, Is it live?, the Fix-it list, Visitors, Your pages),
-Quick update (a race-week notice from a phone), Content, Live preview, Messages (the contact form inbox), Site Guide
+The Studio is the race's own admin: a green side menu with the race's lists in it by name, Home (the race-year sign,
+the race checklist, Needs you, Your website, results, visits), Quick update (a race-week notice from a phone), Content, Live preview, Messages (the contact form inbox), Site Guide
 and Checkup, in the race's paper, rust and forest green. Everything site-specific is in `src/sanity/kit.config.ts`
 (Home, the checklist, Quick update, the tour), `src/sanity/raceCheckup.ts` (the race's Checkup rules),
 `src/sanity/structure.ts` (the desk), `src/sanity/brandIconArt.tsx` (the plate icons in `src/assets/brand/`),
 `src/sanity/studioEdges.config.ts` (the sign-in line) and `brand/brand.config.json` `studio` (forest chrome, icon
 meanings). Full detail: `docs/agent/studio-kit.md`.
+
+The frame around it (side menu, Home, tables, the focused editor) is the family's shared interface (starter card 241,
+`docs/agent/studio-interface.md`). This site's choices are `src/sanity/studioInterface.config.ts` and `src/sanity/race/`,
+and why they are what they are is `docs/agent/studio-design.md`. To put Sanity's own frame back in a hurry, set
+`enabled: false` at the top of `studioInterface.config.ts` and deploy; nothing else has to change.
 
 **Race results** (starter card 202, the race's own card in Home's rail through `kitConfig.homeRail`). "Fetch the latest
 results" is for the day a timer corrects a time or a finisher on RunSignUp: it POSTs to `/api/race/results-import/`
@@ -241,7 +246,7 @@ Until the Worker has three settings, the card says "Not set up yet". Once:
 
 ### Field comments
 
-Sanity Studio includes a built-in Comments feature (the speech-bubble icon that appears next to field labels when you hover). Available by default in Sanity v5, no plugin or config needed.
+Sanity Studio includes a built-in Comments feature (the speech-bubble icon that appears next to field labels when you hover). No plugin or config needed. (Sanity's Tasks are switched off in `sanity.config.ts`; Comments are not.)
 
 **How to use it:**
 

@@ -264,9 +264,13 @@ export const race = defineType({
       group: 'people',
       description: 'Written as it should read, for example "$2,000".',
     }),
-    confirmedField(
-      'Tick this once the race director has confirmed the date, start area and fees for this edition.',
-    ),
+    // On Basics, or it only shows under "All fields" (2026-12-19).
+    {
+      ...confirmedField(
+        'Tick this once the race director has confirmed the date, start area and fees for this edition.',
+      ),
+      group: 'basics',
+    },
   ],
   preview: {
     select: { title: 'name', date: 'raceDate', confirmed: 'confirmed' },

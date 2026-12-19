@@ -14,6 +14,20 @@ sequence).
 
 ---
 
+## In progress
+
+### 1y. The new Studio interface: what is left (2026-12-19)
+
+Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left over:
+
+- The guide pictures and the two clips on Home still show the old top bar. Retake them with `tools/guide-shots` and
+  `tools/tutorial-videos`, which need a signed-in Studio.
+- The menu's mark is the stone steps from the favicon. The race's new logo goes in `src/sanity/race/Lockup.tsx` when it
+  arrives.
+- Visitor numbers on Home stay off until the Worker has its Cloudflare keys.
+
+---
+
 ## Waiting on a human
 
 ### 1x. The 2027 race date and fee tiers are not in yet (2026-12-06)
