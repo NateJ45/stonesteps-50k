@@ -23,6 +23,8 @@ Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left ov
 - The written guides are rewritten as a wiki (`docs/agent/studio-guides.md`). Written from the code and still to be
   followed signed in, because the test bench never finished loading them: the Race day form, a page's editor, Menus and
   footer, and Live preview.
+- Pictures for the guides: none for now. Wanted from the test bench: Home's green sign, the top of the editor, the
+  race-day schedule list, and Quick update on a phone in race week.
 - The menu's mark is the stone steps from the favicon. The race's new logo goes in `src/sanity/race/Lockup.tsx` when it
   arrives.
 - Visitor numbers on Home stay off until the Worker has its Cloudflare keys.

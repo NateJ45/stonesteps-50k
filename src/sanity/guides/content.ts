@@ -150,7 +150,6 @@ export const guides: Guide[] = [
         kind: 'p',
         text: 'Home changes nothing by itself. Everything on it takes you to the thing it names.',
       },
-      { kind: 'shot', key: 'home-sign' },
       {
         kind: 'p',
         text: 'The **green sign** says where the race year stands and what comes next, with four jobs for the season along the bottom. Click the date on the bib to open the race itself.',
@@ -299,7 +298,6 @@ export const guides: Guide[] = [
     diy: 'self',
     checked: CHECKED,
     body: [
-      { kind: 'shot', key: 'editor-top' },
       {
         kind: 'steps',
         items: [
@@ -531,7 +529,6 @@ export const guides: Guide[] = [
           'Tap the button at the bottom. It is published straight away.',
         ],
       },
-      { kind: 'shot', key: 'quick-update-tiles' },
       { kind: 'h', text: 'Which job shows when' },
       {
         kind: 'table',
@@ -855,7 +852,6 @@ export const guides: Guide[] = [
         ],
       },
       { kind: 'h', text: 'Add, move or remove one' },
-      { kind: 'shot', key: 'schedule-list' },
       {
         kind: 'bullets',
         items: [
