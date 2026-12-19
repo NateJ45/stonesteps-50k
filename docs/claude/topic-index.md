@@ -28,6 +28,7 @@ Read these on demand. They are NOT auto-loaded, and they are referenced as plain
 | Analytics: GA4 hostname guard + goal events                                                              | `docs/agent/analytics.md`                                            |
 | Content data + Sanity integration                                                                        | `docs/agent/sanity.md`                                               |
 | The Studio plan: who edits, their jobs by season, the surface for each (and video scripts)               | `docs/agent/studio-plan.md`, `docs/agent/studio-videos.md`           |
+| The Studio design: menu, Home, tables, editor, colors (written 2026-12-18, not built yet)                | `docs/agent/studio-design.md`                                        |
 | Course map: what each source (Parks map, OSM, Google, the old race map) can give it                      | `docs/agent/course-map-sources.md`                                   |
 | Deployment + env vars + rebuild model                                                                    | `docs/agent/deployment.md`                                           |
 | Editor-driven vs hardcoded                                                                               | `docs/agent/editor-vs-hardcoded.md`                                  |

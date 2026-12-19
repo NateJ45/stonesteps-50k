@@ -14,6 +14,16 @@ sequence).
 
 ---
 
+## In progress
+
+### 1y. The new Studio interface (2026-12-18)
+
+Designed in `docs/agent/studio-design.md`, not built. It waits on the shared Studio code landing in
+`ncs-astro-sanity-starter`; then copy those files in, fill in this site's config to match the design, and update the
+tours, guides and `docs/agent/studio-kit.md` references in the same PR.
+
+---
+
 ## Waiting on a human
 
 ### 1x. The 2027 race date and fee tiers are not in yet (2026-12-06)
