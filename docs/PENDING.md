@@ -27,6 +27,8 @@ Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left ov
   sign, the top of the editor and the race-day schedule list.
 - The menu's mark is the stone steps from the favicon. The race's new logo goes in `src/sanity/race/Lockup.tsx` when it
   arrives.
+- Large drawings (starter card 249, 2026-12-20) are in. The test bench cannot show an empty Race results list (it reads
+  the real results) or Quick update's finished screen, so check those two signed in on the live Studio.
 - Visitor numbers on Home stay off until the Worker has its Cloudflare keys.
 
 ---
