@@ -258,6 +258,13 @@ screen region, everything else flat with a hairline.
 | Downloads                 | Pine      | "No downloads yet. Course maps and the waiver go here."                             | Add a download           |
 | Messages                  | Runner    | "No messages. The contact form lands here."                                         | none                     |
 
+**Large drawings** (starter card 249). Six sketched objects (a stopwatch, steps, and four more) are in
+`public/studio-art/large/`, four files each (light, dark, and a 48px cut of both). `largeArt` in
+`src/sanity/studioInterface.config.ts` places them: one large drawing beside Home's greeting, the Checkup with nothing to fix,
+an empty list, the welcome window and the finished screen of Quick update. The stopwatch stands for an empty Race results
+list (`{ raceResult: 'edit' }`); without that entry it never shows. How the slot works: `docs/agent/studio-interface.md`,
+"Large drawings". The SVGs come from the craft-studio brand graphics set and are not edited here.
+
 Loading is gray bars at the height of what is coming, never a blank card. A failed read says so in a sentence and keeps
 the rest of the screen.
 

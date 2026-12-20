@@ -13,6 +13,7 @@
 // =============================================================================
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
 import { site } from '../data/site';
+import { largeArtFrom } from '../lib/studio-large-art';
 import { BRAND_ICON_ART } from './brandIconArt';
 import { Lockup } from './race/Lockup';
 import { RaceDayCard } from './race/RaceDayCard';
@@ -442,4 +443,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
 
   // The race's icon plates where a screen has nothing to show.
   emptyArt: BRAND_ICON_ART,
+
+  // One large drawing a screen (card 249). The stopwatch stands for the empty Race results list.
+  largeArt: largeArtFrom('/studio-art/large', undefined, { raceResult: 'edit' }),
 };
