@@ -21,6 +21,8 @@ import { layoutAttrs, hasFlow, type SiteLayout } from '@/lib/site-layout';
 import FlowMotion from '@/components/FlowMotion.astro';
 // The routes that really have an OG image, written by `npm run og:pages`.
 import OG_PAGES from '@/data/ogPages.json';
+// Which of those are JPEGs, because they carry a race photograph.
+import OG_PHOTO_PAGES from '@/data/ogPhotoPages.json';
 import { urlFor } from '@/lib/sanity';
 import { localBusinessSchema } from '@/lib/schemas';
 import { getActiveAnnouncement } from '@/lib/queries';
@@ -86,7 +88,7 @@ const flowFull = flow === 'full' && pageLayout.motion === 'flow';
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 
 // Per-page OG image: convention is /og/<route-slug>.png generated at build time.
-// `/` → /og/home.png, `/contact` → /og/contact.png, `/results/2025` → /og/results-2025.png.
+// `/` → /og/home.jpg, `/contact` → /og/contact.jpg, `/results/2025` → /og/results-2025.png.
 //
 // IT CHECKS THE MANIFEST, and that is the whole point of this comment. The
 // convention used to be assumed: whatever the route, emit the URL and trust a
@@ -100,7 +102,8 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
 function ogPathForRoute(pathname: string): string {
   const trimmed = pathname.replace(/^\/|\/$/g, '');
   const slug = trimmed ? trimmed.replace(/\//g, '-') : 'home';
-  return OG_PAGES.includes(slug) ? `/og/${slug}.png` : site.assets.ogDefault;
+  if (!OG_PAGES.includes(slug)) return site.assets.ogDefault;
+  return `/og/${slug}.${OG_PHOTO_PAGES.includes(slug) ? 'jpg' : 'png'}`;
 }
 
 // Resolve a raw Sanity image object to a 1200x630 OG URL through the image

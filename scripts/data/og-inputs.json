@@ -2,27 +2,37 @@
   {
     "slug": "home",
     "headline": "Stone Steps 50K and 27K Trail Run",
-    "strap": "Mt. Airy Forest, Cincinnati"
+    "strap": "Mt. Airy Forest, Cincinnati",
+    "photo": "https://cdn.sanity.io/images/7iynvqq6/production/dbd1a1c522b7942964b5822b506387e9f8d379de-1081x2048.jpg",
+    "position": "40% 40%"
   },
   {
     "slug": "contact",
     "headline": "Contact",
-    "strap": "Mt. Airy Forest, Cincinnati"
+    "strap": "Mt. Airy Forest, Cincinnati",
+    "photo": "https://cdn.sanity.io/images/7iynvqq6/production/62bd7ee8d3fcd33ea9a075d79660e6f605d92ed3-1536x1152.jpg",
+    "position": "50% 50%"
   },
   {
     "slug": "course",
     "headline": "The Course",
-    "strap": "Mt. Airy Forest, Cincinnati"
+    "strap": "Mt. Airy Forest, Cincinnati",
+    "photo": "https://cdn.sanity.io/images/7iynvqq6/production/b27a7b16969285e8d9624a4f79c1d174162623bd-2560x1707.webp",
+    "position": "65% 50%"
   },
   {
     "slug": "records",
     "headline": "All-Time Records",
-    "strap": "Mt. Airy Forest, Cincinnati"
+    "strap": "Mt. Airy Forest, Cincinnati",
+    "photo": "https://cdn.sanity.io/images/7iynvqq6/production/a8ce4efc06920110e9926237057e3e4a8c9bfe35-1200x1811.jpg",
+    "position": "50% 45%"
   },
   {
     "slug": "results",
     "headline": "Every Stone Steps 50K result on file",
-    "strap": "Mt. Airy Forest, Cincinnati"
+    "strap": "Mt. Airy Forest, Cincinnati",
+    "photo": "https://cdn.sanity.io/images/7iynvqq6/production/bed1fa28d34c6aefbd4c7c02087f4e8991242556-1152x1536.jpg",
+    "position": "60% 40%"
   },
   {
     "slug": "results-2026",

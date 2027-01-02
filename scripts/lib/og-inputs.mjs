@@ -60,6 +60,27 @@ export function strapFor(race, now = new Date()) {
 }
 
 /**
+ * The race photograph on each page's card: a file already on the site, named as
+ * it was uploaded, and where the crop sits ("across% down%"). Chosen by eye:
+ * adults only, no face cut by an edge or under the words. Year cards get none,
+ * because no picture on the site is known to be from a given year.
+ */
+export const CARD_PHOTOS = {
+  home: { file: 'stone-steps-climb.jpg', position: '40% 40%' },
+  course: { file: 'mt-airy-forest.webp', position: '65% 50%' },
+  records: { file: 'golden-singletrack.jpg', position: '50% 45%' },
+  results: { file: 'runners-line-singletrack.jpg', position: '60% 40%' },
+  contact: { file: 'stone-steps-crest.jpg', position: '50% 50%' },
+};
+
+/** The photo fields for one card, or nothing when the file is not on the site. */
+export function photoFor(slug, assets) {
+  const pick = Object.hasOwn(CARD_PHOTOS, slug) ? CARD_PHOTOS[slug] : null;
+  const asset = pick && (assets ?? []).find((a) => a?.originalFilename === pick.file);
+  return asset?.url ? { photo: asset.url, position: pick.position } : {};
+}
+
+/**
  * Every card the site ships, with the exact strings it is drawn from, in the
  * order they are rendered.
  *
@@ -67,10 +88,10 @@ export function strapFor(race, now = new Date()) {
  * of them and they fall back to og-default.png, which is the right trade.
  *
  * @param {import('@sanity/client').SanityClient} client
- * @returns {Promise<Array<{ slug: string, headline: string, strap: string }>>}
+ * @returns {Promise<Array<{ slug: string, headline: string, strap: string, photo?: string, position?: string }>>}
  */
 export async function collectOgInputs(client) {
-  const [home, race, pages, years] = await Promise.all([
+  const [home, race, pages, years, assets] = await Promise.all([
     client.fetch(`*[_type == "homePage"][0]{ seoTitle }`).catch(() => null),
     client.fetch(`*[_type == "race"][0]{ name, venue, city, raceDate }`).catch(() => null),
     client
@@ -79,11 +100,18 @@ export async function collectOgInputs(client) {
       )
       .catch(() => []),
     client.fetch(`array::unique(*[_type == "raceResult"].year) | order(@ desc)`).catch(() => []),
+    client
+      .fetch(
+        `*[_type == "sanity.imageAsset" && originalFilename in $files] | order(_id asc){ originalFilename, url }`,
+        { files: Object.values(CARD_PHOTOS).map((p) => p.file) },
+      )
+      .catch(() => []),
   ]);
 
   const strap = strapFor(race);
   const rows = [];
-  const add = (slug, title) => rows.push({ slug, headline: headlineFor(title), strap });
+  const add = (slug, title) =>
+    rows.push({ slug, headline: headlineFor(title), strap, ...photoFor(slug, assets) });
 
   add('home', home?.seoTitle || "Cincinnati's longest running ultra marathon");
   for (const p of pages ?? []) add(p.slug, p.seoTitle || p.title || p.slug);
