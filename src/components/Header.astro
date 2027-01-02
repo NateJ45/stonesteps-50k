@@ -24,6 +24,8 @@ import logoDarkAsset from '@/assets/logo-dark.svg';
 import { resolveSiteSettings, type RawChromeSettings } from '@/lib/siteSettings';
 import { urlFor } from '@/lib/sanity';
 import { getRace } from '@/lib/queries';
+import { raceButton } from '@/lib/race-cta';
+import { getRaceState } from '@/lib/race-state';
 import { externalLinkAttrs } from '@/lib/links';
 
 // THE IMPORTED ASSET'S OWN URL, NOT getImage(). These used to run through
@@ -81,7 +83,10 @@ const chrome = resolveSiteSettings(siteSettings);
 // chrome rather than only the footer. Same fetch the footer makes.
 const race = await getRace().catch(() => null);
 const facebookGroupUrl = race?.facebookUrl ?? '';
-const headerCta = chrome.headerCta;
+// Between races the header's Register button is the results button (race-cta.ts).
+const raceState = await getRaceState(race);
+const headerCta = raceButton(chrome.headerCta, raceState, 'header');
+const phoneCta = raceButton(chrome.headerCta, raceState, 'phone');
 const logo = chrome.logo;
 // The logo box is 48px tall (h-12), so 280w covers a wide wordmark at 1x and
 // 560w covers it at 2x. Built with urlFor() rather than <SanityImage> because
@@ -235,7 +240,7 @@ function isGroupActive(items: { href: string }[]) {
           isActive(headerCta.href) && 'btn-plate--is-current',
         ]}
       >
-        {headerCta.label}
+        {phoneCta.label}
       </a>
     )}
 
