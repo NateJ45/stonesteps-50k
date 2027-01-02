@@ -1,5 +1,7 @@
 # Change history
 
+_2027-01-02: The 2026 results page has its own share picture._ CI's saved copy of the content (`ci/sanity-snapshot.ndjson.gz`) predated the 2026 results, so `/results/2026/` had no card of its own. The copy is refreshed and `public/og/results-2026.png` added. CI's pinned clock stays at October 1, 2026.
+
 _2027-01-01: Share card names, and the card generator works again._ A card takes the words before the bar in a page's search title, and the strap shows the race date only while it is still to come. `scripts/generate-og-pages.mjs` is this race's own again: a starter sync had replaced it with a copy that imports a file this repo does not have, so `npm run og:pages` could not run. It is not a shared file; do not copy the starter's over it.
 
 _2027-01-01: Unused code removed (PENDING entry 5)._ The 17 eslint no-unused-vars warnings are gone (unused imports and bindings in Header, PageHeader, BaseLayout and five others, and two unused helpers in build-course-map). Nothing on a page changed.
