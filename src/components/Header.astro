@@ -15,15 +15,13 @@
 // even before Sanity content is wired up.
 
 import { site } from '@/data/site';
-import { Mail, Phone } from 'lucide-react';
-import { IconBrandInstagram, IconBrandFacebook } from '@tabler/icons-react';
+import { IconBrandFacebook } from '@tabler/icons-react';
 import ThemeToggle from './ThemeToggle';
 import MobileNav from './MobileNav';
 import { ChevronDown } from 'lucide-react';
 import logoLightAsset from '@/assets/logo-light.svg';
 import logoDarkAsset from '@/assets/logo-dark.svg';
 import { resolveSiteSettings, type RawChromeSettings } from '@/lib/siteSettings';
-import { telHref } from '@/lib/phone';
 import { urlFor } from '@/lib/sanity';
 import { getRace } from '@/lib/queries';
 import { externalLinkAttrs } from '@/lib/links';
@@ -95,15 +93,6 @@ const logoSrcset = logo
       .map((w) => `${urlFor(logo).width(w).quality(80).auto('format').url()} ${w}w`)
       .join(', ')
   : undefined;
-
-// Utility toggles (Site Settings -> Navigation). Both read "unset means yes",
-// so an untouched site is unchanged. Turning one off is expressed by handing
-// the markup an empty value rather than a new flag, which keeps the existing
-// `{email && ...}` guards as the single place that decides.
-const email = chrome.showEmail ? (siteSettings?.email ?? '') : '';
-const phone = siteSettings?.phone ?? '';
-const ig = chrome.showSocials ? (siteSettings?.socialInstagram ?? '') : '';
-const fb = chrome.showSocials ? (siteSettings?.socialFacebook ?? '') : '';
 
 // Subset of siteSettings the mobile menu needs. Pass as a plain object so the
 // React island doesn't try to serialize the whole Sanity document graph.

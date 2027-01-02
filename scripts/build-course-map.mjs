@@ -202,24 +202,6 @@ const ROAD_CLASSES = {
 const PATH_CLASSES = new Set(['path', 'footway', 'track', 'cycleway', 'bridleway', 'steps']);
 
 /**
- * The point features a runner actually wants, and nothing else.
- *
- * Deliberately short. Every marker competes with the course line, and a map
- * that shows bus stops and benches is a map you cannot find the toilets on.
- */
-function poiKind(tags) {
-  if (!tags) return null;
-  if (tags.amenity === 'toilets') return 'toilets';
-  if (tags.amenity === 'drinking_water') return 'water';
-  if (tags.amenity === 'shelter') return 'shelter';
-  if (tags.tourism === 'picnic_site') return 'picnic';
-  if (tags.amenity === 'parking') return 'parking';
-  if (tags.highway === 'trailhead') return 'trailhead';
-  if (tags.tourism === 'viewpoint') return 'viewpoint';
-  return null;
-}
-
-/**
  * The park's own published trail lengths, transcribed from the 2017 Cincinnati
  * Parks "Mt. Airy Forest East Section" sheet.
  *
@@ -308,19 +290,6 @@ function landmarkName(tags) {
   if (tags.amenity === 'community_centre' || tags.amenity === 'shelter') return tags.name;
   if (tags.building && tags.name) return tags.name;
   if (tags.leisure === 'disc_golf_course') return tags.name;
-  return null;
-}
-
-/** Which filled area, if any, a way represents. Order matters: first match wins. */
-function areaKind(tags) {
-  if (!tags) return null;
-  if (tags.natural === 'water' || tags.water || tags.landuse === 'reservoir') return 'water';
-  if (tags.natural === 'wood' || tags.landuse === 'forest') return 'wood';
-  if (tags.leisure === 'nature_reserve' || tags.boundary === 'protected_area') return 'reserve';
-  if (tags.leisure === 'park' || tags.leisure === 'garden') return 'park';
-  if (tags.leisure === 'pitch' || tags.leisure === 'playground') return 'pitch';
-  if (tags.amenity === 'parking') return 'parking';
-  if (tags.building) return 'building';
   return null;
 }
 
