@@ -235,7 +235,8 @@ const SECTION_ARMS = `
         blurb, includes, startTime, trekkerNote, entryCap, runSignUpEventId, featured,
         confirmed, feeTiers[]{ label, amount, endsOn }
       },
-      "race": *[_type == "race"][0]{ registerUrl, feeTiers }
+      "race": *[_type == "race"][0]{ registerUrl, feeTiers },
+      "closes": *[_type == "scheduleItem" && label == "Course closes"][0].time
     },
     // The records board hands the component the RAW result set per distance and
     // gender, plus the transcribed historical rows, and the derivation happens

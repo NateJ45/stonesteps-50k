@@ -16,12 +16,16 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { sendContactSubmission } from '@/lib/contact-transport';
+import { validateSubmission } from '@/lib/contact-submission';
 import { trackContactSent } from '@/lib/ga-events';
 
 const ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
 
 // The site's own /api/contact endpoint is tried first; Web3Forms is only the
 // fallback for a build with no Worker. See src/lib/contact-transport.ts.
+
+const OFFLINE = 'That did not send. Check your connection and try again.';
+const FIELDS = ['name', 'email', 'message'] as const;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -43,6 +47,8 @@ const DEFAULT_SUBJECTS = [
 export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string | null>(null);
+  // What is wrong with each box, in the server's own words.
+  const [problems, setProblems] = useState<Record<string, string>>({});
   // When the form was rendered, for the endpoint's timing check. A ref, because
   // reading it must never cause a re-render.
   const renderedAtRef = useRef<number>(Date.now());
@@ -56,10 +62,20 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
     e.preventDefault();
     if (!configured) return;
 
-    setStatus('sending');
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    // The server's own check, run before anything leaves the page.
+    const { errors } = validateSubmission(data);
+    setProblems(errors);
     setError(null);
+    const first = FIELDS.find((f) => errors[f]);
+    if (first) {
+      setStatus('idle');
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
 
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    setStatus('sending');
     const subject = String(data.subject ?? 'website inquiry');
 
     try {
@@ -77,7 +93,8 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
         },
         async () => {
           if (!ACCESS_KEY) {
-            return { ok: false, error: 'This form is not connected yet. Please try again later.' };
+            // Reached only when /api/contact/ could not be: a dropped connection.
+            return { ok: false, error: OFFLINE };
           }
           const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
@@ -104,7 +121,8 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
       // Say what went wrong and leave the typed message on screen. Clearing a
       // form someone just wrote into is the cruellest possible failure mode.
       setStatus('error');
-      setError(err instanceof Error ? err.message : 'Something went wrong.');
+      // fetch throws a TypeError when nothing was reached.
+      setError(err instanceof TypeError || !(err instanceof Error) ? OFFLINE : err.message);
     }
   }
 
@@ -144,11 +162,18 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
           <input
             className="rounded-md border-2 border-black bg-card px-3 py-2 text-card-foreground"
             id="name"
+            aria-invalid={Boolean(problems.name)}
+            aria-describedby={problems.name ? 'name-problem' : undefined}
             name="name"
             type="text"
             autoComplete="name"
             required
           />
+          {problems.name && (
+            <p id="name-problem" className="text-sm font-semibold text-[color:var(--primary)]">
+              {problems.name}
+            </p>
+          )}
         </div>
         <div className="grid gap-2">
           <label className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase" htmlFor="email">
@@ -157,11 +182,18 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
           <input
             className="rounded-md border-2 border-black bg-card px-3 py-2 text-card-foreground"
             id="email"
+            aria-invalid={Boolean(problems.email)}
+            aria-describedby={problems.email ? 'email-problem' : undefined}
             name="email"
             type="email"
             autoComplete="email"
             required
           />
+          {problems.email && (
+            <p id="email-problem" className="text-sm font-semibold text-[color:var(--primary)]">
+              {problems.email}
+            </p>
+          )}
         </div>
       </div>
 
@@ -187,10 +219,17 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
         <textarea
           className="rounded-md border-2 border-black bg-card px-3 py-2 text-card-foreground"
           id="message"
+          aria-invalid={Boolean(problems.message)}
+          aria-describedby={problems.message ? 'message-problem' : undefined}
           name="message"
           rows={6}
           required
         />
+        {problems.message && (
+          <p id="message-problem" className="text-sm font-semibold text-[color:var(--primary)]">
+            {problems.message}
+          </p>
+        )}
       </div>
 
       {/* Web3Forms' own honeypot. Bots fill it, people never see it. */}
@@ -203,7 +242,7 @@ export default function RaceContactForm({ subjects, fallbackUrl }: Props) {
         </button>
         {status === 'error' && (
           <p className="text-sm text-[color:var(--primary)]" role="alert">
-            {error} Your message is still here, so you can try again.
+            {error} Your message is still here.
           </p>
         )}
       </div>

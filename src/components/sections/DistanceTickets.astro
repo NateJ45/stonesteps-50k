@@ -24,6 +24,8 @@ import { buildNow } from '@/lib/build-clock';
 import { currentFeeTier, dayAfterLabel, isoDay } from '@/lib/race-cta';
 import { site } from '@/data/site';
 import { getRaceState } from '@/lib/race-state';
+import { climbLine, cutoffLine } from '@/lib/distance-facts';
+import courseProfile from '../../../scripts/data/course-profile.json';
 
 type Props = {
   /** The variant the main button draws. SectionRenderer's accent budget (src/lib/cta-budget.ts,
@@ -35,6 +37,8 @@ type Props = {
   note?: string;
   distances?: ProjectedDistanceTicketsSection['distances'];
   race?: ProjectedDistanceTicketsSection['race'];
+  /** The schedule's "Course closes" time, e.g. "4:30 pm". */
+  closes?: string;
   headingId?: string;
 };
 
@@ -44,6 +48,7 @@ const {
   note,
   distances = [],
   race,
+  closes,
   headingId = 'distances-heading',
   primaryVariant = 'primary',
 } = Astro.props as Props;
@@ -119,6 +124,15 @@ function registerHref(eventId?: number): string | undefined {
                 </p>
               )}
 
+              {climbLine(courseProfile.points, d.loopCount) && (
+                <p class="mt-3 text-sm font-semibold">
+                  {climbLine(courseProfile.points, d.loopCount)}
+                </p>
+              )}
+              {cutoffLine(d.startTime, closes, d.totalMiles) && (
+                <p class="mt-1 text-sm">{cutoffLine(d.startTime, closes, d.totalMiles)}</p>
+              )}
+
               {d.loopStructure && <p class="mt-3 text-sm">{d.loopStructure}</p>}
               {d.blurb && <p class="mt-4 text-sm leading-relaxed">{d.blurb}</p>}
 
@@ -157,7 +171,7 @@ function registerHref(eventId?: number): string | undefined {
                       days old on the day the price changes. */}
                   {!upcoming && (
                     <p class="ticket-soft mt-5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase">
-                      {year ? `${year} prices` : 'Prices'}
+                      {year ? `What ${year} cost` : 'What it last cost'}
                     </p>
                   )}
                   <dl
@@ -179,13 +193,16 @@ function registerHref(eventId?: number): string | undefined {
                             <span class="fee-row__now" aria-hidden={now ? undefined : 'true'}>
                               Now<span class="sr-only">: </span>
                             </span>
-                            {t.label}
+                            {/* With its year, so a January visitor cannot
+                                read "Through January 31" as a deadline. */}
+                            {!upcoming && year ? `${t.label}, ${year}` : t.label}
                           </dt>
                           <dd class="tabular font-bold">${t.amount}</dd>
                         </div>
                       );
                     })}
                   </dl>
+                  <p class="ticket-soft mt-2 text-xs">Plus a processing fee.</p>
                   {upcoming && (
                     <p
                       class="fee-step ticket-soft mt-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase"
@@ -243,7 +260,9 @@ function registerHref(eventId?: number): string | undefined {
 
               {!upcoming && (
                 <p class="ticket-soft mt-6 text-sm md:mt-auto md:pt-6">
-                  Entry opens when the next date is set.
+                  {year
+                    ? `${year + 1} prices come with the date, and entry opens then.`
+                    : 'Entry opens when the next date is set.'}
                 </p>
               )}
 
