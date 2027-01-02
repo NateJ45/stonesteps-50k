@@ -74,6 +74,9 @@ const slides = (images?.length ? images : image ? [image] : []).filter((i) => i?
 // Between races the typed date line says it is the last running, not the next.
 const raceState = await getRaceState();
 const dateLine = lastRunLine(eyebrow, raceState);
+// On a phone "Last run Sunday, October 25, 2026" does not fit on one line, so the
+// weekday is left out there: [whole, "Last run ", "Sunday, ", the date].
+const lastRun = !raceState.upcoming && dateLine ? /^(Last run )(\S+, )(.+)$/.exec(dateLine) : null;
 
 /* The cycle has to be shared between the markup and the CSS: each slide is
    held, then cross-faded, and the nth slide starts (n/total) of the way
@@ -195,13 +198,16 @@ const isDistanceToken = (w: string, i: number) => i === words.length - 1 && /^\d
     <div class="lg:max-w-[52%]">
       <div class="relative">
         {dateLine && (
-          <p
-            class:list={[
-              'blaze blaze--plain text-heading-accent mb-5 font-mono text-[0.75rem] font-semibold tracking-[0.22em] uppercase',
-              !raceState.upcoming && 'text-balance',
-            ]}
-          >
-            {dateLine}
+          <p class="blaze blaze--plain text-heading-accent mb-5 font-mono text-[0.75rem] font-semibold tracking-[0.22em] uppercase">
+            {lastRun ? (
+              <span>
+                {lastRun[1]}
+                <span class="max-[26rem]:hidden">{lastRun[2]}</span>
+                {lastRun[3]}
+              </span>
+            ) : (
+              dateLine
+            )}
           </p>
         )}
 

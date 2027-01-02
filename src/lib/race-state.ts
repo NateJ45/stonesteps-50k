@@ -16,7 +16,7 @@ export async function getRaceState(
 ): Promise<RaceState> {
   const [race, years] = await Promise.all([
     loaded !== undefined ? loaded : getRace().catch(() => null),
-    getResultYears().catch(() => []),
+    getResultYears().catch((): number[] => []),
   ]);
   const date = race?.raceDate ? new Date(race.raceDate) : null;
   const year = date ? Number(isoDay(date.getTime(), site.timeZone).slice(0, 4)) : null;

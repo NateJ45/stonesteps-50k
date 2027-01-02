@@ -183,11 +183,15 @@ export function raceButton<T extends { label?: string | null; href?: string | nu
 /**
  * The title area's small line. Between races, a typed line that is just the
  * race's date reads "Last run ..." instead of looking like a date still ahead.
+ * The day and year are tied to the month, so a phone breaks the line after the
+ * weekday and never inside "October 25, 2026".
  */
 export function lastRunLine<T extends string | null | undefined>(
   typed: T,
   state: Pick<RaceState, 'upcoming' | 'dateLabel'>,
 ): T | string {
   if (state.upcoming || !typed || !state.dateLabel) return typed;
-  return stegaClean(typed as string).trim() === state.dateLabel ? `Last run ${typed}` : typed;
+  return stegaClean(typed as string).trim() === state.dateLabel
+    ? `Last run ${(typed as string).replace(/ (?=\d)/g, '\u00a0')}`
+    : typed;
 }

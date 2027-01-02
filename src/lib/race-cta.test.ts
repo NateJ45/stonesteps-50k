@@ -160,7 +160,10 @@ test("the live preview's hidden characters do not hide a sign-up link", () => {
 });
 
 test('only a typed line that is the race date becomes "Last run"', () => {
-  assert.equal(lastRunLine('Sunday, October 25, 2026', AFTER), 'Last run Sunday, October 25, 2026');
+  assert.equal(
+    lastRunLine('Sunday, October 25, 2026', AFTER),
+    'Last run Sunday, October\u00a025,\u00a02026',
+  );
   assert.equal(
     lastRunLine('Every fall in Mt. Airy Forest', AFTER),
     'Every fall in Mt. Airy Forest',

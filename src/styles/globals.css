@@ -4419,7 +4419,8 @@ html.motion [data-reveal].is-visible .wx__year {
     position: relative;
     z-index: 2;
     margin-top: 1.25rem;
-    margin-bottom: -2.9rem;
+    /* Shallow enough that the stamp stays off the runner's head. */
+    margin-bottom: -1.25rem;
   }
 }
 
