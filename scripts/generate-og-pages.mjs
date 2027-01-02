@@ -13,7 +13,7 @@
 // scripts/lib/render-og.mjs. This file only joins them up and writes the two
 // manifests.
 
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, rmSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@sanity/client';
@@ -55,8 +55,11 @@ const outDir = resolve(root, 'public/og');
 
 const inputs = await collectOgInputs(client);
 
-for (const { slug, headline, strap } of inputs) {
-  await renderOg({ headline, strap, outPath: resolve(outDir, `${slug}.png`) });
+for (const { slug, headline, strap, photo, position } of inputs) {
+  const outPath = resolve(outDir, `${slug}.${photo ? 'jpg' : 'png'}`);
+  // A card that gained or lost its photograph leaves no stale twin behind.
+  rmSync(resolve(outDir, `${slug}.${photo ? 'png' : 'jpg'}`), { force: true });
+  await renderOg({ headline, strap, photo, position, outPath });
   console.log(`  ${slug}.png — ${headline.slice(0, 60)}${headline.length > 60 ? '…' : ''}`);
 }
 
@@ -66,6 +69,12 @@ for (const { slug, headline, strap } of inputs) {
 // the note in BaseLayout). Both are committed beside the PNGs.
 const slugs = inputs.map((r) => r.slug).sort();
 writeFileSync(resolve(root, 'src/data/ogPages.json'), JSON.stringify(slugs, null, 2) + '\n');
+// The cards that are JPEGs, because they carry a photograph.
+const withPhoto = inputs.filter((r) => r.photo).map((r) => r.slug);
+writeFileSync(
+  resolve(root, 'src/data/ogPhotoPages.json'),
+  JSON.stringify(withPhoto.sort(), null, 2) + '\n',
+);
 console.log(`\nManifest: ${slugs.length} slugs -> src/data/ogPages.json`);
 
 // check-og-fresh.mjs reads the INPUTS, so it can tell whether the committed

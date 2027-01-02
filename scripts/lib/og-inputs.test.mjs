@@ -1,7 +1,7 @@
 // Run: node --test scripts/lib/og-inputs.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { headlineFor, strapFor } from './og-inputs.mjs';
+import { headlineFor, photoFor, strapFor } from './og-inputs.mjs';
 
 test('a card takes the name before the bar, never the bar or what follows', () => {
   assert.equal(
@@ -20,4 +20,11 @@ test('the strap shows the race date only while it is still to come', () => {
   );
   assert.equal(strapFor(race, new Date('2027-11-01')), 'Mt. Airy Forest, Cincinnati');
   assert.equal(strapFor(null), 'Mt. Airy Forest, Cincinnati');
+});
+
+test('a page card takes its own photograph, a year card takes none', () => {
+  const assets = [{ originalFilename: 'stone-steps-climb.jpg', url: 'https://x/a.jpg' }];
+  assert.equal(photoFor('home', assets).photo, 'https://x/a.jpg');
+  assert.deepEqual(photoFor('results-2026', assets), {});
+  assert.deepEqual(photoFor('course', assets), {}, 'not on the site: lettering only');
 });

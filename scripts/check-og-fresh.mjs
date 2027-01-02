@@ -95,6 +95,9 @@ for (const [slug, row] of now) {
   if (before.headline !== row.headline) {
     problems.push(`${slug}: headline was "${before.headline}", now "${row.headline}"`);
   }
+  if (before.photo !== row.photo || before.position !== row.position) {
+    problems.push(`${slug}: the photograph or its crop changed`);
+  }
   if (before.strap !== row.strap) {
     problems.push(`${slug}: strap was "${before.strap}", now "${row.strap}"`);
   }

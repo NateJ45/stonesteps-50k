@@ -45,6 +45,13 @@ function dataUri(relPath, mime) {
   return `data:${mime};base64,${buf.toString('base64')}`;
 }
 
+/** The photograph, at a fixed size so the same asset always gives the same bytes. */
+async function photoDataUri(url) {
+  const res = await fetch(`${url}?w=1200&h=1600&fit=max&fm=jpg&q=85`);
+  if (!res.ok) throw new Error(`share card photograph: ${res.status} for ${url}`);
+  return `data:image/jpeg;base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`;
+}
+
 // The real faces, straight out of node_modules. See the note above on why.
 const FONTS = {
   display: dataUri(
@@ -91,7 +98,7 @@ const esc = (s) =>
  * The card's markup. Kept in one place so both generators draw the same thing
  * and a design change lands in a single template.
  */
-function cardHtml({ headline, strap }) {
+function cardHtml({ headline, strap, photoUri, position }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   @font-face{font-family:Staatliches;src:url(${FONTS.display}) format('woff2');font-display:block}
   @font-face{font-family:JetBrainsMono;src:url(${FONTS.mono}) format('woff2');font-display:block}
@@ -108,6 +115,13 @@ function cardHtml({ headline, strap }) {
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
   .mud--throw{-webkit-mask-image:url(${MUD_THROW});mask-image:url(${MUD_THROW})}
   .mud--trail{-webkit-mask-image:url(${MUD_TRAIL});mask-image:url(${MUD_TRAIL});opacity:.13}
+
+  /* A race photograph in the right of the card, fading into the ground the
+     way the title area's does on the site. The words keep to the left of it. */
+  .photo{position:absolute;top:0;right:0;width:580px;height:630px;object-fit:cover;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%);
+    mask-image:linear-gradient(to right,transparent 0,#000 38%)}
+  .card--photo .headline{max-width:660px}
 
   .inner{position:relative;height:100%;display:flex;flex-direction:column;
     justify-content:space-between;padding:62px 72px 58px}
@@ -137,9 +151,10 @@ function cardHtml({ headline, strap }) {
   .strap::before{content:'';width:46px;height:7px;border-radius:2px;background:${T.rust};
     transform:rotate(-6deg);flex:none}
   </style></head><body>
-  <div class="card">
+  <div class="card${photoUri ? ' card--photo' : ''}">
     <div class="mud mud--throw"></div>
     <div class="mud mud--trail"></div>
+    ${photoUri ? `<img class="photo" src="${photoUri}" style="object-position:${esc(position)}" alt="">` : ''}
     <div class="inner">
       <div class="badge"><img src="${MARK}" alt=""></div>
       <div>
@@ -176,9 +191,19 @@ export async function closeRenderer() {
  * @param {string} [opts.wordmark] - accepted for call-site compatibility.
  * @param {string|string[]} [opts.tagline] - accepted as the headline's source.
  * @param {string} [opts.strap] - the small line under it.
- * @param {string} opts.outPath - absolute path to write the PNG to.
+ * @param {string} [opts.photo] - a Sanity image URL for the right of the card.
+ * @param {string} [opts.position] - where its crop sits, as CSS object-position.
+ * @param {string} opts.outPath - absolute path to write to (.png, or .jpg).
  */
-export async function renderOg({ headline, wordmark, tagline, strap, outPath }) {
+export async function renderOg({
+  headline,
+  wordmark,
+  tagline,
+  strap,
+  photo,
+  position = '50% 50%',
+  outPath,
+}) {
   // The generators pass `tagline`; the line that matters is whichever of these
   // actually says something about the page.
   const line = headline ?? (Array.isArray(tagline) ? tagline.join(' ') : tagline) ?? wordmark ?? '';
@@ -187,11 +212,20 @@ export async function renderOg({ headline, wordmark, tagline, strap, outPath }) 
 
   const b = await getBrowser();
   const page = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await page.setContent(cardHtml({ headline: line, strap }), { waitUntil: 'load' });
+  const photoUri = photo ? await photoDataUri(photo) : null;
+  await page.setContent(cardHtml({ headline: line, strap, photoUri, position }), {
+    waitUntil: 'load',
+  });
   // Without this the card can be photographed before the faces decode, which
   // produces a card set in the fallback: the exact failure this file replaced.
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: outPath, type: 'png' });
+  // A card with a photograph is a JPEG: as a PNG it is either several hundred KB,
+  // which some link previews drop, or a reduced palette that spoils faces.
+  await page.screenshot(
+    outPath.endsWith('.jpg')
+      ? { path: outPath, type: 'jpeg', quality: 86 }
+      : { path: outPath, type: 'png' },
+  );
   await page.close();
 
   return { width: 1200, height: 630, outPath };
