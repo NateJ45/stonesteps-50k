@@ -41,6 +41,8 @@ import { getAllResults, getDistanceRefs, getSiteSettings } from '@/lib/queries';
 import { editionFor, summariseEditions, type ResultRow, type DistanceRef } from '@/lib/editions';
 import { formatRaceTime } from '@/lib/race-time';
 import { fastestByBracket } from '@/lib/bracket-leaders';
+import { AGE_BRACKETS, bracketForAge } from '@/lib/age-brackets';
+import { fieldSummary } from '@/lib/results-filter';
 import { resultsDescription } from '@/lib/results-meta';
 import raceDays from '@/data/raceDayWeather.json';
 import type { RaceDay } from '@/lib/raceWeather';
@@ -278,7 +280,65 @@ const lede =
               plus `table-layout: fixed` is what holds it, because without the
               fixed layout the browser hands every spare pixel back to the
               longest name and the gap returns. See .finishers in globals.css. */}
-              <div class="mt-7 overflow-x-auto">
+              {/* "How did people like me do". The choices only appear with
+                  script (the [hidden] comes off there); without it everybody
+                  shows, under the same line. Offered only from what the timer
+                  recorded: a year without ages has no age choice, and nothing
+                  is ever read off a name. */}
+              {(() => {
+                const genders = [
+                  { key: 'F', label: 'Women' },
+                  { key: 'M', label: 'Men' },
+                ].filter((g) => d.rows.some((r) => r.gender === g.key));
+                const ages = AGE_BRACKETS.filter((b) =>
+                  d.rows.some((r) => bracketForAge(r.age)?.id === b.id),
+                );
+                return (
+                  <div class="mt-7" data-field-filter>
+                    {(genders.length > 1 || ages.length > 1) && (
+                      <div class="flex flex-wrap gap-3" data-field-controls hidden>
+                        {genders.length > 1 && (
+                          <label class="grid gap-1 font-mono text-[0.6875rem] tracking-[0.18em] uppercase">
+                            Show
+                            <select
+                              class="min-h-[44px] rounded-md border-2 border-black bg-card px-3 text-sm tracking-normal text-card-foreground normal-case"
+                              data-gender
+                            >
+                              <option value="">Everyone</option>
+                              {genders.map((g) => (
+                                <option value={g.key}>{g.label}</option>
+                              ))}
+                            </select>
+                          </label>
+                        )}
+                        {ages.length > 1 && (
+                          <label class="grid gap-1 font-mono text-[0.6875rem] tracking-[0.18em] uppercase">
+                            Age group
+                            <select
+                              class="min-h-[44px] rounded-md border-2 border-black bg-card px-3 text-sm tracking-normal text-card-foreground normal-case"
+                              data-age
+                            >
+                              <option value="">All ages</option>
+                              {ages.map((b) => (
+                                <option value={b.id}>{b.label}</option>
+                              ))}
+                            </select>
+                          </label>
+                        )}
+                      </div>
+                    )}
+                    <p
+                      class="tabular mt-3 text-sm font-semibold"
+                      data-field-summary
+                      aria-live="polite"
+                    >
+                      {fieldSummary(d.rows)}
+                    </p>
+                  </div>
+                );
+              })()}
+
+              <div class="mt-4 overflow-x-auto">
                 <table class="finishers text-sm">
                   <caption class="pb-2 text-left font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">
                     {edition.year} {d.name}, every finisher on file
@@ -319,7 +379,12 @@ const lede =
                   </thead>
                   <tbody>
                     {d.rows.map((row) => (
-                      <tr>
+                      <tr
+                        data-gender={row.gender ?? ''}
+                        data-age={bracketForAge(row.age)?.id ?? ''}
+                        data-seconds={row.timeSeconds ?? ''}
+                        data-trekker={row.trekker ? '1' : undefined}
+                      >
                         {/* THE ROW INDEX IS NOT A PLACE. This used to read
                         `row.place ?? i + 1`, so a row the race never placed
                         still showed a number, and Marc Teismann was 3rd here in
@@ -397,3 +462,37 @@ const lede =
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { fieldSummary } from '@/lib/results-filter';
+
+  function wireFieldFilters() {
+    document.querySelectorAll<HTMLElement>('[data-field-filter]').forEach((box) => {
+      const controls = box.querySelector<HTMLElement>('[data-field-controls]');
+      const summary = box.querySelector<HTMLElement>('[data-field-summary]');
+      const rows = [...(box.parentElement?.querySelectorAll<HTMLElement>('tbody tr') ?? [])];
+      if (!controls || !summary) return;
+      controls.hidden = false;
+      const apply = () => {
+        const gender = box.querySelector<HTMLSelectElement>('select[data-gender]')?.value ?? '';
+        const age = box.querySelector<HTMLSelectElement>('select[data-age]')?.value ?? '';
+        const shown = rows.filter((row) => {
+          const on =
+            (!gender || row.dataset.gender === gender) && (!age || row.dataset.age === age);
+          row.hidden = !on;
+          return on;
+        });
+        summary.textContent = fieldSummary(
+          shown.map((row) => ({
+            timeSeconds: Number(row.dataset.seconds) || null,
+            trekker: row.dataset.trekker === '1',
+          })),
+        );
+      };
+      controls.onchange = apply;
+      apply();
+    });
+  }
+  wireFieldFilters();
+  document.addEventListener('astro:page-load', wireFieldFilters);
+</script>

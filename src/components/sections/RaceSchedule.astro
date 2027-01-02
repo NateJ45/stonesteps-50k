@@ -15,7 +15,7 @@
 
 import type { ProjectedRaceScheduleSection } from '@/lib/pageBuilder.types';
 import GhostPhoto from '@/components/race/GhostPhoto.astro';
-import { directionsUrl } from '@/lib/directions';
+import { directionsUrl, mapStreetNote } from '@/lib/directions';
 import { externalLinkAttrs } from '@/lib/links';
 
 type Props = {
@@ -108,6 +108,7 @@ const directions = directionsUrl(race?.geo);
               Get directions to The Oval
             </a>
           )}
+          {directions && mapStreetNote(race?.geo) && ` ${mapStreetNote(race?.geo)}`}
         </p>
       )}
     </div>

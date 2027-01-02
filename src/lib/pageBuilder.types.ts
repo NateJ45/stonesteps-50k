@@ -499,6 +499,8 @@ export interface ProjectedDistanceTicketsSection {
   note?: string;
   distances?: ProjectedRaceDistance[];
   race?: { registerUrl?: string; feeTiers?: ProjectedFeeTier[] } | null;
+  /** The schedule's "Course closes" time. */
+  closes?: string;
 }
 
 export interface ProjectedRecordsBoardSection {
