@@ -598,6 +598,14 @@ export async function getAllResults() {
   );
 }
 
+/** The years that have results, i.e. the years with a /results/<year>/ page. Memoized
+ *  like the site settings: every page asks, and it only moves with a rebuild. */
+let _resultYears: Promise<number[]> | null = null;
+export function getResultYears() {
+  _resultYears ??= sanityFetch<number>(`array::unique(*[_type == "raceResult"].year)`, {}, []);
+  return _resultYears;
+}
+
 /** The distances, in the order the race lists them. Drives column order. */
 export async function getDistanceRefs() {
   return sanityFetch(

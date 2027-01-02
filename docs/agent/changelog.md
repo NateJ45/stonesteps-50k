@@ -1,5 +1,7 @@
 # Change history
 
+_2027-01-02: The site reads right between two races._ Race day over (the footer's test, gun time behind the build clock) used to change only the phone bar. Now one rule, `raceButton` in `src/lib/race-cta.ts`, turns any button to the RunSignUp page into the results button (header "2026 results" / "Results", `CtaLink` "See the 2026 results", "See past results" and `/results/` while that year is not in); the title area's date line reads "Last run ..." when it is the race's own date; the clock says "Date to come" with "The Facebook group hears first"; the tickets show "2026 prices" plain, "Entry opens when the next date is set." and no note; the footer drops the Register row and the course page's chip says "Prices". Typing the next date in the Studio puts all of it back, with no code change. Before the race nothing changes. Race facts are read by `src/lib/race-state.ts`.
+
 _2027-01-01: Unused code removed (PENDING entry 5)._ The 17 eslint no-unused-vars warnings are gone (unused imports and bindings in Header, PageHeader, BaseLayout and five others, and two unused helpers in build-course-map). Nothing on a page changed.
 
 _2026-12-19: fewer false warnings in the Checkup (starter PORTS.md card 248)._ The Checkup and "Before you publish" treated a type the Checkup skips (`checkup.ignoreTypes`) as not there, so a link to one read as broken, and "redirect not in use" could never show. Both now look links up among everything published.

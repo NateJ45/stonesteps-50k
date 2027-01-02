@@ -246,7 +246,7 @@ export const siteSettings = defineType({
       type: 'object',
       group: 'navigation',
       description:
-        'The one button at the right of the header: Register, to RunSignUp. Change the words or where it goes, or switch it off.',
+        'Register, to RunSignUp. After race day it shows the results by itself; typing the next date brings Register back.',
       options: { collapsible: true, collapsed: true },
       fields: [
         defineField({

@@ -31,6 +31,10 @@ test('skips the header band and unnamed bands, labels from eyebrow then heading'
   ]);
 });
 
+test('between races the tickets chip says Prices, not Register', () => {
+  assert.equal(jumpItems(course, false).at(-1)?.label, 'Prices');
+});
+
 test(`a page with fewer than ${MIN_ITEMS} chips gets none`, () => {
   assert.deepEqual(jumpItems(course.slice(0, 4)), []);
   assert.deepEqual(jumpItems([]), []);

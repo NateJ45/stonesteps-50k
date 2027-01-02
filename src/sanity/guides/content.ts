@@ -1690,6 +1690,10 @@ export const guides: Guide[] = [
           'Press `Check again` to see what has ticked itself.',
         ],
       },
+      {
+        kind: 'p',
+        text: 'After race day the website shows the results instead of Register by itself. Typing the next date in `Race day` brings Register back.',
+      },
       { kind: 'h', text: 'Why some say "Worth checking"' },
       {
         kind: 'p',

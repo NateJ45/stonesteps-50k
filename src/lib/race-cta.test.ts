@@ -1,7 +1,16 @@
 // Safe to edit by hand
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { currentFeeTier, dayAfterLabel, isoDay, raceActionBar } from './race-cta.ts';
+import {
+  currentFeeTier,
+  dayAfterLabel,
+  isoDay,
+  isRegisterLink,
+  lastRunLine,
+  raceActionBar,
+  raceButton,
+  type RaceState,
+} from './race-cta.ts';
 
 const TIERS = [
   { label: 'Through January 31', amount: 35, endsOn: '2026-01-31' },
@@ -84,4 +93,76 @@ test('after race day the bar points at the results, except on the results', () =
 
 test('no register link, no bar', () => {
   assert.equal(raceActionBar({ ...base, upcoming: true, registerUrl: null }, '/'), null);
+});
+
+// The one rule for a typed button between races.
+const REG = 'https://runsignup.com/Race/OH/Cincinnati/StoneSteps';
+const TYPED = { label: 'Register', href: REG };
+const AFTER: RaceState = {
+  upcoming: false,
+  registerUrl: REG,
+  year: 2026,
+  hasYearResults: true,
+  dateLabel: 'Sunday, October 25, 2026',
+  facebookUrl: null,
+};
+
+test('before the race the button is left as typed', () => {
+  const state = { ...AFTER, upcoming: true };
+  assert.equal(raceButton(TYPED, state), TYPED);
+  assert.equal(lastRunLine('Sunday, October 25, 2026', state), 'Sunday, October 25, 2026');
+});
+
+test('race day: upcoming until the gun, between races from it (the footer test)', () => {
+  const gun = Date.parse('2026-10-25T12:00:00Z');
+  const at = (now: number) => raceButton(TYPED, { ...AFTER, upcoming: gun > now });
+  assert.equal(at(gun - 60_000).href, REG);
+  assert.equal(at(gun).href, '/results/2026/');
+});
+
+test('the day after, each place words the results button its own way', () => {
+  assert.deepEqual(raceButton(TYPED, AFTER, 'header'), {
+    label: '2026 results',
+    href: '/results/2026/',
+  });
+  assert.equal(raceButton(TYPED, AFTER, 'phone').label, 'Results');
+  assert.equal(raceButton(TYPED, AFTER).label, 'See the 2026 results');
+  // A deep link to one distance's event is a sign-up link too.
+  assert.equal(
+    raceButton({ label: '50K', href: `${REG}?eventId=1` }, AFTER).href,
+    '/results/2026/',
+  );
+});
+
+test('no date: nothing to register for, so the results index', () => {
+  const state = { ...AFTER, year: null, hasYearResults: false, dateLabel: null };
+  assert.deepEqual(raceButton(TYPED, state), { label: 'See past results', href: '/results/' });
+  assert.equal(lastRunLine('Sunday, October 25, 2026', state), 'Sunday, October 25, 2026');
+});
+
+test('no results for that year yet: past results', () => {
+  const state = { ...AFTER, hasYearResults: false };
+  assert.deepEqual(raceButton(TYPED, state), { label: 'See past results', href: '/results/' });
+  assert.equal(raceButton(TYPED, state, 'header').label, 'Results');
+});
+
+test('a button that goes somewhere else is left alone', () => {
+  for (const href of ['/course/', 'https://example.com/', `${REG}Volunteer`]) {
+    const button = { label: 'Go', href };
+    assert.equal(raceButton(button, AFTER), button);
+  }
+  assert.equal(isRegisterLink(REG, null), false);
+});
+
+test("the live preview's hidden characters do not hide a sign-up link", () => {
+  const hidden = '\u200b\u200c\u200d\ufeff'.repeat(3);
+  assert.equal(isRegisterLink(`${REG}${hidden}`, REG), true);
+});
+
+test('only a typed line that is the race date becomes "Last run"', () => {
+  assert.equal(lastRunLine('Sunday, October 25, 2026', AFTER), 'Last run Sunday, October 25, 2026');
+  assert.equal(
+    lastRunLine('Every fall in Mt. Airy Forest', AFTER),
+    'Every fall in Mt. Airy Forest',
+  );
 });
