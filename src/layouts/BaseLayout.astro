@@ -547,7 +547,6 @@ const announcementStyle = ANNOUNCEMENT_STYLES[announcement?.style ?? 'info'] ?? 
           (header as any).__polishWired = true;
           let lastY = window.scrollY;
           let ticking = false;
-          const SHOW_THRESHOLD = 80; // small jitter buffer
           const HIDE_AFTER = 120;    // don't hide until past hero band
 
           const onScroll = () => {

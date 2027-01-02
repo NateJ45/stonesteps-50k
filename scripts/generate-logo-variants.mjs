@@ -43,7 +43,6 @@ const assetsDir = resolve(root, 'src', 'assets');
 // used directly by Header.astro / Footer.astro.
 const sourceArg = process.argv[2];
 const src = sourceArg ? resolve(process.cwd(), sourceArg) : resolve(assetsDir, 'logo-source.jpg');
-const sourceFile = src.split(/[\\/]/).pop();
 console.log(`Source logo: ${src}`);
 
 if (!existsSync(src)) {

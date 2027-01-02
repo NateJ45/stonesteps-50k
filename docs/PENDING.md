@@ -553,15 +553,6 @@ against a real `wrangler dev` and a real deploy. There is now a second reason to
 adapter carries the upstream fix for withastro/astro#17834, which would let the dep
 pre-bundling workaround in `vite.environments.ssr` come back out (entry 0b).
 
-### 5. Seven eslint warnings, all unused bindings
-
-`npm run lint` is a CI step now (2026-09-06) and exits clean, but it still prints seven
-`@typescript-eslint/no-unused-vars` warnings: unused imports in `Footer.astro`,
-`BusinessOverview.tsx`, the journal index and a couple of others, plus one unused
-`SHOW_THRESHOLD` in `BaseLayout.astro`. Warnings do not fail the run. Triage them in a
-slop sweep (card 16); each is either a dead import to delete or a binding that was meant
-to be used and is not, which is the more interesting kind.
-
 ### 7. Two PORTABLE scripts are excluded from prettier
 
 `scripts/sync-check.mjs` and `scripts/page-parity.mjs` are the only marked files whose

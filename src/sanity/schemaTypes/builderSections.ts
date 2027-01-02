@@ -46,7 +46,6 @@
 // =============================================================================
 
 import { defineArrayMember, defineField, defineType } from 'sanity';
-import { BellIcon } from '@sanity/icons/Bell';
 import { ChartUpwardIcon } from '@sanity/icons/ChartUpward';
 import { MobileDeviceIcon } from '@sanity/icons/MobileDevice';
 import { SyncIcon } from '@sanity/icons/Sync';
