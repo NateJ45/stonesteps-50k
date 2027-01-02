@@ -18,6 +18,8 @@ export function fieldSummary(rows: readonly FieldRow[]): string {
     .filter((r): r is FieldRow & { timeSeconds: number } => (r.timeSeconds ?? 0) > 0)
     .sort((a, b) => a.timeSeconds - b.timeSeconds);
   if (!timed.length) return count;
+  // One finisher has nothing to compare, and two have no middle.
+  if (rows.length === 1) return `${count} · ${formatRaceTime(timed[0].timeSeconds)}`;
   const mid = (timed.length - 1) / 2;
   const middle = Math.round(
     (timed[Math.floor(mid)].timeSeconds + timed[Math.ceil(mid)].timeSeconds) / 2,
@@ -26,7 +28,7 @@ export function fieldSummary(rows: readonly FieldRow[]): string {
   return [
     count,
     fastest && `fastest ${formatRaceTime(fastest.timeSeconds)}`,
-    `middle time ${formatRaceTime(middle)}`,
+    timed.length > 2 && `middle time ${formatRaceTime(middle)}`,
     `last ${formatRaceTime(timed[timed.length - 1].timeSeconds)}`,
   ]
     .filter(Boolean)
