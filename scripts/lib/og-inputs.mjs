@@ -26,32 +26,37 @@
 // =============================================================================
 
 /**
- * An seoTitle is written for a browser TAB, so it usually ends in the site
- * name: "The course | Stone Steps 50K". The card already carries the race's
- * painted mark, so leaving that on spends the largest type on the card saying
- * what the logo directly above it just said.
+ * An seoTitle is written for a browser TAB: "The Course | Stone Steps 50K", or
+ * on the home page "Stone Steps 50K and 27K Trail Run | Mt. Airy Forest,
+ * Cincinnati". The card takes the part before the bar only. What follows is the
+ * site name (the painted mark already says it) or the place (the strap says it).
  */
-export const SITE_SUFFIX = /\s*[|·–—-]\s*Stone Steps 50K\s*$/i;
+export const headlineFor = (title) =>
+  String(title)
+    .split(/\s+\|\s+/)[0]
+    .trim();
 
-export const headlineFor = (title) => String(title).replace(SITE_SUFFIX, '').trim();
+const dayOf = (iso) =>
+  new Date(iso).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'America/New_York',
+  });
 
 /**
- * The small line under every headline.
+ * The small line under every headline: the next race date, then the place.
  *
- * NO DATE HERE, AND THAT IS THE DECISION. It carried "· 25 October 2026" for
- * about an hour on 2026-09-13. A baked date is wrong the moment the race date
- * changes in the Studio, not merely when the day passes, and nothing
- * regenerates these on a publish: a deploy runs typegen, tests, build and
- * wrangler. So the site would have said one date and all twenty-eight cards
- * another, with no signal. Regenerating in CI instead would put a 120MB
- * Chromium download in the deploy path of a workflow that now fires on every
- * content publish, which is a steep price for a line nobody clicks for. The
- * site itself states the date in three places on the home page alone; a share
- * card's job is to make someone click, not to brief them.
+ * The date is drawn only while it is still to come, so a finished race is never
+ * advertised. Cards are committed pictures, so after entering a new date in the
+ * Studio (or once race day has gone by) run `npm run og:pages`; `og:check`
+ * names the cards that are behind.
  */
-export function strapFor(race) {
-  const where = [race?.venue, race?.city].filter(Boolean).join(', ');
-  return where || 'Mt. Airy Forest, Cincinnati';
+export function strapFor(race, now = new Date()) {
+  const where =
+    [race?.venue, race?.city].filter(Boolean).join(', ') || 'Mt. Airy Forest, Cincinnati';
+  const upcoming = race?.raceDate && new Date(race.raceDate) >= now;
+  return upcoming ? `${dayOf(race.raceDate)} · ${where}` : where;
 }
 
 /**
@@ -67,7 +72,7 @@ export function strapFor(race) {
 export async function collectOgInputs(client) {
   const [home, race, pages, years] = await Promise.all([
     client.fetch(`*[_type == "homePage"][0]{ seoTitle }`).catch(() => null),
-    client.fetch(`*[_type == "race"][0]{ name, venue, city }`).catch(() => null),
+    client.fetch(`*[_type == "race"][0]{ name, venue, city, raceDate }`).catch(() => null),
     client
       .fetch(
         `*[_type == "page" && defined(slug.current)]{ "slug": slug.current, seoTitle, title } | order(slug asc)`,
