@@ -1,5 +1,7 @@
 # Change history
 
+_2027-01-01: Share card names, and the card generator works again._ A card takes the words before the bar in a page's search title, and the strap shows the race date only while it is still to come. `scripts/generate-og-pages.mjs` is this race's own again: a starter sync had replaced it with a copy that imports a file this repo does not have, so `npm run og:pages` could not run. It is not a shared file; do not copy the starter's over it.
+
 _2027-01-01: Unused code removed (PENDING entry 5)._ The 17 eslint no-unused-vars warnings are gone (unused imports and bindings in Header, PageHeader, BaseLayout and five others, and two unused helpers in build-course-map). Nothing on a page changed.
 
 _2026-12-19: fewer false warnings in the Checkup (starter PORTS.md card 248)._ The Checkup and "Before you publish" treated a type the Checkup skips (`checkup.ignoreTypes`) as not there, so a link to one read as broken, and "redirect not in use" could never show. Both now look links up among everything published.
