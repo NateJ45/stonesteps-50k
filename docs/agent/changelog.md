@@ -1,5 +1,7 @@
 # Change history
 
+_2027-01-02: An email box for the gap between races, switched off._ The Race has "Email box between races". On, the home page takes an address under the countdown for one message when the next date is set, confirmed by link (the family list: `/api/subscribe/`, `/email/[state]/`). Off by default, so the live site is unchanged. Before switching it on, see PENDING.
+
 _2027-01-02: What a first-time runner could not find._ Year results pages have a women, men and age group filter (only for what the timer recorded) and a line with the finisher count, fastest, middle and last time. The distance tickets state climbing (from the recorded run, `src/lib/distance-facts.ts`) and the closing pace, say "What 2026 cost" with a processing fee between races, and the contact form checks its boxes before sending and says a dropped connection is a dropped connection. Contact says "Last run" under Start line, and the directions links note that maps call the road Trail Ridge Road.
 
 _2027-01-02: Race photographs on the page share cards._ Home, course, records, results and contact now carry one picture already on the site (`CARD_PHOTOS` in `scripts/lib/og-inputs.mjs` picks the file and crop). Those five are JPEGs, listed in `src/data/ogPhotoPages.json`; the rest stay lettering-only PNGs. Year cards have no picture, because no photograph on the site is known to be from a given year.

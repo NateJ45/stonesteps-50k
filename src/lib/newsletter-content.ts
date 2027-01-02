@@ -20,7 +20,8 @@ import { brandFromConfig, type MailItem } from '@/lib/mail-template';
 import type { IssueContent } from '@/lib/mail-newsletter';
 
 /** The list's name in sentences: "signed up for <LIST_NAME>". */
-export const LIST_NAME = `the ${site.name} newsletter`;
+// The one list here: a single message when the next date is set.
+export const LIST_NAME = `one email when the next ${site.name} date is set`;
 
 /** Dates in emails (RSVP confirmations) are shown in this time zone (site.timeZone). */
 export const TIME_ZONE = site.timeZone;

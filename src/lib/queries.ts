@@ -640,7 +640,7 @@ export async function getRace() {
     `*[_type == "race"][0]{
       name, tagline, editionNumber, raceDate, venue, startArea,
       streetAddress, city, region, postalCode, geo,
-      registerUrl, resultsUrl, facebookUrl, gpxUrl,
+      registerUrl, resultsUrl, facebookUrl, gpxUrl, dateAlert,
       feeTiers[]{ label, amount, processingFee, endsOn },
       elevationProfile{ source, sampledAt, miles, gainFt, lossFt, aidMiles, lowFt, highFt, points[]{ mile, ft } },
       directorName, directorNote, parksDonation, confirmed

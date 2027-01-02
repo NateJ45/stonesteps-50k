@@ -18,6 +18,7 @@
 // still sees a correct countdown as of build time rather than four zeros.
 
 import ForecastLoader from '@/components/race/ForecastLoader.astro';
+import DateAlert from '@/components/race/DateAlert.astro';
 import { buildNow } from '@/lib/build-clock';
 
 interface Props {
@@ -215,6 +216,8 @@ const srText = !valid
       )}
       {!inline && <p class="clock__forecast font-mono" data-forecast="brief" hidden />}
     </div>
+    {/* Under the clock that says "Date to come"; renders only with its switch on. */}
+    {!inline && <DateAlert />}
   </div>
 )}
 <ForecastLoader />

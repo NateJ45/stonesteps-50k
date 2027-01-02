@@ -154,6 +154,15 @@ export const race = defineType({
       group: 'links',
     }),
     defineField({
+      name: 'dateAlert',
+      title: 'Email box between races',
+      type: 'boolean',
+      group: 'links',
+      initialValue: false,
+      description:
+        'On: after race day the home page takes email addresses, for one message when the next date is set.',
+    }),
+    defineField({
       name: 'gpxUrl',
       title: 'Course GPX file',
       type: 'url',
