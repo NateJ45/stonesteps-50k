@@ -125,7 +125,7 @@ function cardHtml({ headline, strap }) {
 
   .headline{font-family:Staatliches,sans-serif;color:${T.cream};
     font-size:88px;line-height:.96;letter-spacing:.005em;text-transform:uppercase;
-    text-shadow:4px 5px 0 rgb(0 0 0 / .75);max-width:1010px;
+    text-shadow:4px 5px 0 rgb(0 0 0 / .75);max-width:1010px;text-wrap:balance;
     /* Never more than three lines: the fourth is always the one nobody reads. */
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .headline--long{font-size:70px}
