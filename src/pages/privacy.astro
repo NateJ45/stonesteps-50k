@@ -22,6 +22,7 @@
 // it is added there so a custom Sanity page called "privacy" cannot take over
 // the URL and replace the policy with marketing copy.
 
+import { getRace } from '@/lib/queries';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
 import { getSiteSettings } from '@/lib/queries';
@@ -44,6 +45,7 @@ const lastReviewed = 'November 2026';
 // The kinds of click the shared event layer counts, worked out from
 // src/config/events.ts (card 217) so this page cannot fall behind what is sent.
 const eventsLine = eventsSentence(eventsConfig);
+const race = await getRace().catch(() => null);
 ---
 
 <BaseLayout
@@ -223,7 +225,14 @@ const eventsLine = eventsSentence(eventsConfig);
             <ul class="list-disc space-y-1 pl-l text-foreground/80">
               <li>Nothing is sold to anybody, ever.</li>
               <li>There is no advertising on this site and no ad-tracking pixels.</li>
-              <li>There is no newsletter, so there is no list to be added to.</li>
+              {race?.dateAlert ? (
+                <li>
+                  If you ask to hear when the next date is set, your email address is kept for that
+                  one message, and only after you press the link that confirms it is yours.
+                </li>
+              ) : (
+                <li>There is no newsletter, so there is no list to be added to.</li>
+              )}
               <li>No account, no login, no password. There is nothing here to sign up for.</li>
             </ul>
           </div>

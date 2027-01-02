@@ -452,6 +452,7 @@ export type Race = {
   registerUrl?: string;
   resultsUrl?: string;
   facebookUrl?: string;
+  dateAlert?: boolean;
   gpxUrl?: string;
   elevationProfile?: {
     source?: string;

@@ -16,6 +16,12 @@ sequence).
 
 ## In progress
 
+### Email box between races: built, OFF (2027-01-02)
+
+Waiting on Dave saying yes. Before ticking "Email box between races" on The Race: apply the list's tables (`npx wrangler d1 migrations apply stonesteps-contact --remote`, includes `0003_mail.sql`), set the
+Worker secret `MAIL_SECRET` (32+ random characters), then publish and sign up once with your own address to see the confirmation arrive. The box stays hidden until the site can send. Nothing here sends the one
+message yet: when the date is set, send it by hand to the confirmed addresses (D1 table `subscribers`), or switch on the Newsletter tool first.
+
 ### 1y. The new Studio interface: what is left (2026-12-19)
 
 Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left over:

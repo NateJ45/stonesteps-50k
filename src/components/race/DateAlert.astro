@@ -1,0 +1,88 @@
+---
+// Safe to edit by hand
+//
+// "One email when the date is set." The box for the gap between races: the
+// Facebook group needs a sign-in, and a runner without one had no way to hear.
+//
+// OFF UNLESS THE STUDIO SWITCH SAYS SO (The Race, "Email box between races").
+// It also stays hidden until the site's own list answers that it can take a
+// sign-up, so a box that cannot send is never shown. The list is the family's
+// (src/lib/mail-subscribe.ts): the address is confirmed by a link first.
+
+import { getRace } from '@/lib/queries';
+import { getRaceState } from '@/lib/race-state';
+
+const race = await getRace().catch(() => null);
+const { upcoming } = await getRaceState(race);
+const show = !upcoming && race?.dateAlert === true;
+---
+
+{show && (
+  <form class="date-alert mt-4 max-w-[22rem] text-left" data-date-alert novalidate hidden>
+    <label class="block text-sm font-semibold" for="date-alert-email">
+      One email when the date is set. Nothing else.
+    </label>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <input
+        id="date-alert-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="Your email"
+        class="min-h-[44px] min-w-0 flex-1 rounded-md border-2 border-black bg-card px-3 text-base text-card-foreground"
+      />
+      <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+      <button class="btn-plate btn-plate--cream" type="submit">
+        Email me
+      </button>
+    </div>
+    <p class="mt-2 text-sm" role="status" aria-live="polite" data-date-alert-status />
+    <a class="tap-pad text-xs text-link underline underline-offset-2" href="/privacy/">
+      What happens to your address
+    </a>
+  </form>
+)}
+
+<script>
+  function wireDateAlert() {
+    document.querySelectorAll<HTMLFormElement>('form[data-date-alert]').forEach((form) => {
+      const status = form.querySelector<HTMLElement>('[data-date-alert-status]');
+      const button = form.querySelector<HTMLButtonElement>('button');
+      if (!status || !button) return;
+      fetch('/api/subscribe/', { headers: { Accept: 'application/json' } })
+        .then((res) => res.json())
+        .then((body) => {
+          if (body?.ready === true) form.hidden = false;
+        })
+        .catch(() => undefined);
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email ?? '').trim())) {
+          status.textContent = 'Please enter a valid email address.';
+          form.querySelector('input')?.focus();
+          return;
+        }
+        button.disabled = true;
+        status.textContent = '';
+        try {
+          const res = await fetch('/api/subscribe/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data),
+          });
+          const body = await res.json().catch(() => ({}));
+          status.textContent =
+            res.ok && body.ok
+              ? 'Nearly there: check your inbox and press the button to confirm.'
+              : (body.errors?.email ?? body.error ?? 'That did not work. Please try again later.');
+        } catch {
+          status.textContent = 'That did not send. Check your connection and try again.';
+        }
+        button.disabled = false;
+      };
+    });
+  }
+  wireDateAlert();
+  document.addEventListener('astro:page-load', wireDateAlert);
+</script>

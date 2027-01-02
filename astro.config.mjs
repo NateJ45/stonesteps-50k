@@ -277,6 +277,8 @@ export default defineConfig({
         // shoots. It is a real built route so Playwright can load it, and it is
         // not a page anybody should arrive at from a search.
         if (page.includes('/styleguide')) return false;
+        // The plain pages the email list's links land on (noindex).
+        if (page.includes('/email/')) return false;
         // Runner pages are deliberately noindex: 711 pages each titled with a
         // private individual's name and home city is a real escalation in
         // findability over a results table, and the race gains nothing from
