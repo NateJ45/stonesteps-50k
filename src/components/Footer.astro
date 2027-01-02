@@ -49,7 +49,15 @@ import { externalLinkAttrs } from '@/lib/links';
 import Countdown from '@/components/race/Countdown.astro';
 import { buildNow } from '@/lib/build-clock';
 import { getDistanceFees, getRace } from '@/lib/queries';
-import { currentFeeTier, dayAfterLabel, isoDay, raceActionBar } from '@/lib/race-cta';
+import {
+  currentFeeTier,
+  dayAfterLabel,
+  isoDay,
+  isRegisterLink,
+  raceActionBar,
+  raceButton,
+} from '@/lib/race-cta';
+import { getRaceState } from '@/lib/race-state';
 // THE SVG, NOT THE PNG. The .png files in src/assets were the REID DESIGN
 // wordmark, inherited from the repo this project was forked from, and this
 // footer was still importing them: another client's logo sat at the bottom of
@@ -212,7 +220,16 @@ const BUILT_IN_COLUMNS = [
     ],
   },
 ];
-const columns = chrome.footerColumns.length > 0 ? chrome.footerColumns : BUILT_IN_COLUMNS;
+const typedColumns = chrome.footerColumns.length > 0 ? chrome.footerColumns : BUILT_IN_COLUMNS;
+// Between races there is nothing to register for, so that row is not drawn.
+const columns = raceIsUpcoming
+  ? typedColumns
+  : typedColumns
+      .map((col) => ({
+        ...col,
+        links: col.links.filter((l) => !isRegisterLink(l.href, race?.registerUrl)),
+      }))
+      .filter((col) => col.links.length > 0);
 
 // WHICH ROW IS STRUCK. The rows carry `aria-current="page"` the way the mobile
 // menu's do, so the footer says where you are instead of listing five places
@@ -244,8 +261,10 @@ const rowClass = (label: string) =>
 // The live path, so the draft preview draws the bar of the page it previews.
 const herePath = publicPath(Astro.url.pathname);
 const editorBar = pickActionBar(siteSettings?.actionBars, herePath);
+// A bar an editor typed follows the same between-races rule as every button.
+const typedBar = editorBar ? raceButton(editorBar, await getRaceState(race)) : null;
 const actionBar =
-  editorBar ??
+  typedBar ??
   raceActionBar(
     {
       upcoming: raceIsUpcoming,

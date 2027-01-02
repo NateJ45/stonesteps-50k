@@ -13,10 +13,17 @@
 //      Register for a race that already happened is worse than no bar, so it
 //      points at the results instead.
 //
+// The same question decides every Register button on the site, not only the
+// bar: between races (race day is over, the footer's raceIsUpcoming test) a
+// button that goes to the RunSignUp page is drawn as the results button
+// instead (raceButton below). Typing the next date brings Register back.
+//
 // The site is statically built, so "today" is the build's idea of now
 // (build-clock.ts, which CI pins). DistanceTickets also re-checks in the
 // browser, because a build can be a few days old when the price steps up.
 // =============================================================================
+
+import { stegaClean } from '@sanity/client/stega';
 
 export interface DatedTier {
   label?: string | null;
@@ -121,4 +128,70 @@ export function raceActionBar(input: RaceBarInput, here: string): RaceBar | null
     label: 'See results',
     href: '/results/',
   };
+}
+
+export interface RaceState {
+  /** Is race day still ahead (by the build clock)? */
+  upcoming: boolean;
+  registerUrl: string | null;
+  /** Calendar year of the race on file, in the race's time zone. */
+  year: number | null;
+  /** Does /results/<year>/ exist, i.e. are that year's results in? */
+  hasYearResults: boolean;
+  /** "Sunday, October 25, 2026", the race's own date. */
+  dateLabel: string | null;
+  facebookUrl: string | null;
+}
+
+/** How the button is worded: the header plate, the phone plate, or a page's own button. */
+export type ButtonPlace = 'header' | 'phone' | 'page';
+
+/** Does this link go to the race's RunSignUp sign-up page (or an event on it)? */
+export function isRegisterLink(href: unknown, registerUrl: string | null | undefined): boolean {
+  if (typeof href !== 'string' || !registerUrl) return false;
+  // The Studio's live preview hides characters inside strings.
+  const link = stegaClean(href).trim();
+  const base = stegaClean(registerUrl).trim().replace(/\/+$/, '');
+  if (!base || !link.startsWith(base)) return false;
+  return ['', '/', '?', '#'].includes(link.charAt(base.length));
+}
+
+/** Where the results button goes: that year's page when it exists. */
+export function resultsHref(state: Pick<RaceState, 'year' | 'hasYearResults'>): string {
+  return state.year && state.hasYearResults ? `/results/${state.year}/` : '/results/';
+}
+
+/**
+ * The button to draw for a typed one. Before the race, and for any button that
+ * goes somewhere else, that is the button as typed (the same object).
+ */
+export function raceButton<T extends { label?: string | null; href?: string | null }>(
+  button: T,
+  state: RaceState,
+  place: ButtonPlace = 'page',
+): T | (T & { label: string; href: string }) {
+  if (state.upcoming || !isRegisterLink(button.href, state.registerUrl)) return button;
+  const year = state.year && state.hasYearResults ? state.year : null;
+  const label = {
+    header: year ? `${year} results` : 'Results',
+    phone: 'Results',
+    page: year ? `See the ${year} results` : 'See past results',
+  }[place];
+  return { ...button, label, href: resultsHref(state) };
+}
+
+/**
+ * The title area's small line. Between races, a typed line that is just the
+ * race's date reads "Last run ..." instead of looking like a date still ahead.
+ * The day and year are tied to the month, so a phone breaks the line after the
+ * weekday and never inside "October 25, 2026".
+ */
+export function lastRunLine<T extends string | null | undefined>(
+  typed: T,
+  state: Pick<RaceState, 'upcoming' | 'dateLabel'>,
+): T | string {
+  if (state.upcoming || !typed || !state.dateLabel) return typed;
+  return stegaClean(typed as string).trim() === state.dateLabel
+    ? `Last run ${(typed as string).replace(/ (?=\d)/g, '\u00a0')}`
+    : typed;
 }

@@ -39,10 +39,11 @@ Built (`docs/agent/studio-interface.md`, `docs/agent/studio-design.md`). Left ov
 
 The UX pass made the date and the fee tiers drive the conversion pieces: the phone action bar,
 the tickets' "Now" price and the footer's last call (`src/lib/race-cta.ts`). While The Race still
-says Sunday, October 25, 2026 and every tier's `endsOn` is in 2026, the site is in its after-race
-state: the bar says "The 2026 results are in", every price is struck through, and the footer band
-is hidden. Nothing is broken; it switches back to Register the day Dave enters the 2027 date and
-the new tiers (with `endsOn` dates) in the Studio and the site rebuilds. Blocked on Dave.
+says Sunday, October 25, 2026, the site is in its between-races state (`raceButton`,
+`src/lib/race-cta.ts`): buttons show the results instead of Register, the tickets show "2026
+prices" with no entry button, the sign says "Date to come" and the footer band is hidden. Nothing is
+broken; it switches back to Register the day Dave enters the 2027 date (and the new tiers with
+`endsOn` dates) in the Studio and the site rebuilds. Blocked on Dave.
 
 The per-page follow-up from the same pass is built (2026-12-06): "Find a runner" on /results/,
 on every runner page and on the 404; "On this page" chips on long builder pages (/course/); and

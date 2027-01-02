@@ -39,13 +39,16 @@ type Row = { block: unknown; headingId: string; named: boolean };
 const text = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
 
 /** The chips for a page, or an empty list when the page is too short to need them. */
-export function jumpItems(rows: readonly Row[]): JumpItem[] {
+export function jumpItems(rows: readonly Row[], entryOpen = true): JumpItem[] {
   const items: JumpItem[] = [];
   for (const { block, headingId, named } of rows) {
     const b = (block ?? {}) as Record<string, unknown>;
     const type = typeof b._type === 'string' ? b._type : '';
     if (!named || SKIP_TYPES.has(type)) continue;
-    const label = TYPE_LABELS[type] ?? text(b.eyebrow) ?? text(b.heading) ?? text(b.headline);
+    // Between races there is nothing to register for; the tickets show prices.
+    const typeLabel =
+      !entryOpen && type === 'distanceTicketsSection' ? 'Prices' : TYPE_LABELS[type];
+    const label = typeLabel ?? text(b.eyebrow) ?? text(b.heading) ?? text(b.headline);
     if (label) items.push({ id: headingId, label });
   }
   return items.length >= MIN_ITEMS ? items : [];

@@ -23,6 +23,7 @@ import type { ProjectedDistanceTicketsSection } from '@/lib/pageBuilder.types';
 import { buildNow } from '@/lib/build-clock';
 import { currentFeeTier, dayAfterLabel, isoDay } from '@/lib/race-cta';
 import { site } from '@/data/site';
+import { getRaceState } from '@/lib/race-state';
 
 type Props = {
   /** The variant the main button draws. SectionRenderer's accent budget (src/lib/cta-budget.ts,
@@ -51,9 +52,14 @@ const {
 const today = isoDay(buildNow(), site.timeZone);
 const tierNow = (tiers: Parameters<typeof currentFeeTier>[0]) => currentFeeTier(tiers, today);
 
+// BETWEEN RACES (race day over, the footer's test): last year's prices stand
+// plain under a "2026 prices" label, nothing is marked or struck, and there is
+// no register button. Typing the next date puts all of it back.
+const { upcoming, year } = await getRaceState();
+
 /** Deep-link to this distance's own event where we know its id. */
 function registerHref(eventId?: number): string | undefined {
-  if (!race?.registerUrl) return undefined;
+  if (!upcoming || !race?.registerUrl) return undefined;
   return eventId ? `${race.registerUrl}?eventId=${eventId}` : race.registerUrl;
 }
 ---
@@ -85,7 +91,17 @@ function registerHref(eventId?: number): string | undefined {
               {/* The kicker is repeated as real text because the corner flag is
                   aria-hidden: a screen reader would otherwise announce it twice. */}
               <p class="ticket-soft font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
-                {d.kicker}
+                {/* The ribbon already says it on a featured ticket, and at 320 the two
+                    ran into each other. The line keeps its height, so the two
+                    tickets' names stay level. */}
+                {d.featured && d.kicker ? (
+                  <>
+                    <span class="sr-only">{d.kicker}</span>
+                    <span aria-hidden="true">&nbsp;</span>
+                  </>
+                ) : (
+                  d.kicker
+                )}
               </p>
               <h3 class="display on-light mt-1 text-[clamp(3rem,7vw,4.5rem)]">
                 <span class="lc">{d.name}</span>
@@ -131,7 +147,7 @@ function registerHref(eventId?: number): string | undefined {
                   is where this used to be) could only ever be right for one of
                   them. Each ticket carries its own. */}
               {Array.isArray(d.feeTiers) && d.feeTiers.length > 0 && (
-                <div class="fee-ladder" data-fee-ladder>
+                <div class="fee-ladder" data-fee-ladder={upcoming ? true : undefined}>
                   {/* TODAY'S PRICE (UX pass, 2026-12-06). The tier on sale is
                       marked "Now", the ones that have ended are struck through
                       (same ink, no opacity: DESIGN.md section 2), and a line
@@ -139,10 +155,20 @@ function registerHref(eventId?: number): string | undefined {
                       at build time from each tier's endsOn, then re-checked by
                       the script below, because a static build can be a few
                       days old on the day the price changes. */}
-                  <dl class="mt-5 grid gap-1 border-t border-dashed border-current/30 pt-4 text-sm">
+                  {!upcoming && (
+                    <p class="ticket-soft mt-5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase">
+                      {year ? `${year} prices` : 'Prices'}
+                    </p>
+                  )}
+                  <dl
+                    class:list={[
+                      'grid gap-1 border-t border-dashed border-current/30 text-sm',
+                      upcoming ? 'mt-5 pt-4' : 'mt-2 pt-3',
+                    ]}
+                  >
                     {d.feeTiers.map((t, i) => {
-                      const now = tierNow(d.feeTiers)?.index === i;
-                      const ended = !!t.endsOn && t.endsOn < today;
+                      const now = upcoming && tierNow(d.feeTiers)?.index === i;
+                      const ended = upcoming && !!t.endsOn && t.endsOn < today;
                       return (
                         <div
                           class:list={['fee-row', now && 'fee-row--now', ended && 'fee-row--ended']}
@@ -160,14 +186,16 @@ function registerHref(eventId?: number): string | undefined {
                       );
                     })}
                   </dl>
-                  <p
-                    class="fee-step ticket-soft mt-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase"
-                    data-fee-step
-                  >
-                    {tierNow(d.feeTiers)?.next
-                      ? `Goes to $${tierNow(d.feeTiers)?.next?.amount} on ${dayAfterLabel(tierNow(d.feeTiers)!.next!.startsAfter)}`
-                      : ''}
-                  </p>
+                  {upcoming && (
+                    <p
+                      class="fee-step ticket-soft mt-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase"
+                      data-fee-step
+                    >
+                      {tierNow(d.feeTiers)?.next
+                        ? `Goes to $${tierNow(d.feeTiers)?.next?.amount} on ${dayAfterLabel(tierNow(d.feeTiers)!.next!.startsAfter)}`
+                        : ''}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
@@ -213,6 +241,12 @@ function registerHref(eventId?: number): string | undefined {
                 </a>
               )}
 
+              {!upcoming && (
+                <p class="ticket-soft mt-6 text-sm md:mt-auto md:pt-6">
+                  Entry opens when the next date is set.
+                </p>
+              )}
+
               <Provisional
                 confirmed={d.confirmed}
                 what="These times and the entry cap have not been confirmed for this year."
@@ -227,7 +261,8 @@ function registerHref(eventId?: number): string | undefined {
     {/* The ladders moved onto the tickets (see above); the race-level tiers now
       only feed the JSON-LD offers. The note stays: it is where the director
       says what the early price is. */}
-    {note && <p class="mt-8 text-center text-sm text-muted-foreground">{note}</p>}
+    {/* Hidden between races: "earlybird runs through ..." reads as if entry were open. */}
+    {upcoming && note && <p class="mt-8 text-center text-sm text-muted-foreground">{note}</p>}
   </div>
 </section>
 

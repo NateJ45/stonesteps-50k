@@ -26,6 +26,8 @@ import Topo from '@/components/race/Topo.astro';
 import Countdown from '@/components/race/Countdown.astro';
 import type { ProjectedRaceHeroSection } from '@/lib/pageBuilder.types';
 import { displayWords } from '@/lib/display-words';
+import { lastRunLine } from '@/lib/race-cta';
+import { getRaceState } from '@/lib/race-state';
 
 type Props = {
   /** The variant the main button draws. SectionRenderer's accent budget (src/lib/cta-budget.ts,
@@ -68,6 +70,13 @@ const {
 // block below are skipped entirely at a length of one, so the common case pays
 // nothing for the feature.
 const slides = (images?.length ? images : image ? [image] : []).filter((i) => i?.asset);
+
+// Between races the typed date line says it is the last running, not the next.
+const raceState = await getRaceState();
+const dateLine = lastRunLine(eyebrow, raceState);
+// On a phone "Last run Sunday, October 25, 2026" does not fit on one line, so the
+// weekday is left out there: [whole, "Last run ", "Sunday, ", the date].
+const lastRun = !raceState.upcoming && dateLine ? /^(Last run )(\S+, )(.+)$/.exec(dateLine) : null;
 
 /* The cycle has to be shared between the markup and the CSS: each slide is
    held, then cross-faded, and the nth slide starts (n/total) of the way
@@ -188,9 +197,17 @@ const isDistanceToken = (w: string, i: number) => i === words.length - 1 && /^\d
   <div class="hero-copy hero-copy--a z-10 mx-auto w-full max-w-content px-6">
     <div class="lg:max-w-[52%]">
       <div class="relative">
-        {eyebrow && (
+        {dateLine && (
           <p class="blaze blaze--plain text-heading-accent mb-5 font-mono text-[0.75rem] font-semibold tracking-[0.22em] uppercase">
-            {eyebrow}
+            {lastRun ? (
+              <span>
+                {lastRun[1]}
+                <span class="max-[26rem]:hidden">{lastRun[2]}</span>
+                {lastRun[3]}
+              </span>
+            ) : (
+              dateLine
+            )}
           </p>
         )}
 
@@ -279,7 +296,7 @@ const isDistanceToken = (w: string, i: number) => i === words.length - 1 && /^\d
           you have. */
         showCountdown && race?.raceDate && (
           <div class="border-heading-accent mx-auto mt-10 max-w-[30rem] border-t-2 pt-5 lg:mx-0">
-            <Countdown target={race.raceDate} />
+            <Countdown target={race.raceDate} groupUrl={raceState.facebookUrl} />
           </div>
         )
       }

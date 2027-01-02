@@ -63,6 +63,7 @@ import { classifySections } from '@/lib/sectionCadence';
 import { sectionAnchors, sectionHeadingText } from '@/lib/section-anchors';
 import { primaryBudget, repeatsHeaderCta } from '@/lib/cta-budget';
 import { ctaHref, type CtaTarget } from '@/lib/cta-href';
+import { getRaceState } from '@/lib/race-state';
 import { withTrailingSlash } from '@/lib/href';
 import { getSiteSettings } from '@/lib/queries';
 import { resolveSiteSettings } from '@/lib/siteSettings';
@@ -149,6 +150,8 @@ const anchorIds =
       )
     : classified.map(({ headingId }) => headingId);
 const rows = classified.map((row, i) => ({ ...row, headingId: anchorIds[i] }));
+// Where the race year stands: between races the tickets have no button.
+const raceState = await getRaceState();
 // "On this page" chips (src/lib/jump-nav.ts): drawn under the first band when it is
 // the page header and enough later bands have a named anchor. A band is named when
 // its anchor differs from the numbered fallback.
@@ -161,6 +164,7 @@ const jump =
           headingId: anchorIds[i],
           named: anchorIds[i] !== headingId,
         })),
+        raceState.upcoming,
       )
     : [];
 
@@ -206,7 +210,8 @@ const ctaVariant = primaryBudget(classified, ({ block }) => {
     case 'communitySection':
       return (b.cta as Cta)?.label ? own(b.cta as Cta) : true;
     case 'distanceTicketsSection':
-      return !!(b.race as { registerUrl?: string } | null)?.registerUrl;
+      // Between races the tickets draw no button, so they cannot hold the accent.
+      return raceState.upcoming && !!(b.race as { registerUrl?: string } | null)?.registerUrl;
     case 'coursePosterSection':
       return !repeatsHeaderCta('/course/', headerCta);
     case 'mapSection':
